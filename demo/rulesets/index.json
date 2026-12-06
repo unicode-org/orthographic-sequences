@@ -1,0 +1,114 @@
+{
+  "rulesets": [
+    {
+      "id": "und_Deva",
+      "file": "und_Deva.CLDR.xml",
+      "label": "Deva (pan-Devanagari)",
+      "system": "CLDR",
+      "lang": "und_Deva",
+      "group": "Proposal",
+      "parent": null,
+      "description": "The proposal's script-wide baseline: the most accepting akshara grammar (including Nepali R5a गर्‍यो), lossless visual repairs for joiners and split stems, and a <skeleton> fold for UTS #39 identifier confusables."
+    },
+    {
+      "id": "hi_Deva",
+      "file": "hi_Deva.CLDR.xml",
+      "label": "hi (Hindi)",
+      "system": "CLDR",
+      "lang": "hi_Deva",
+      "group": "Proposal",
+      "parent": "und_Deva",
+      "description": "The proposal's Hindi child, which narrows the repertoire and cluster bound, standardizes eyelash RA on R5 ऱ्, and adds reading and search-key rules."
+    },
+    {
+      "id": "mr_Deva",
+      "file": "mr_Deva.CLDR.xml",
+      "label": "mr (Marathi)",
+      "system": "CLDR",
+      "lang": "mr_Deva",
+      "group": "Proposal",
+      "parent": "und_Deva",
+      "description": "A Marathi child that narrows the repertoire to Marathi letters and standardizes eyelash RA on R5 ऱ्."
+    },
+    {
+      "id": "sat_Deva",
+      "file": "sat_Deva.CLDR.xml",
+      "label": "sat (Santali)",
+      "system": "CLDR",
+      "lang": "sat_Deva",
+      "group": "Proposal",
+      "parent": "und_Deva",
+      "description": "A Santali child that narrows the repertoire and shows that Santali vowels with a nukta, such as आ़, need a change to Deva."
+    },
+    {
+      "id": "sd_Deva",
+      "file": "sd_Deva.CLDR.xml",
+      "label": "sd (Sindhi)",
+      "system": "CLDR",
+      "lang": "sd_Deva",
+      "group": "Proposal",
+      "parent": "und_Deva",
+      "description": "The proposal's Sindhi child, which composes the implosives ॻ ॼ ॾ ॿ typed with the anudatta sign."
+    },
+    {
+      "id": "snippet_keep_with",
+      "file": "und_Deva.Snippet_keep_with.xml",
+      "label": "With <keep> (Slide 24)",
+      "system": "Snippet",
+      "lang": "With <keep>",
+      "group": "Proposal snippets",
+      "parent": null,
+      "description": "Slide 24's one-keep version of keeping the ZWJ in प्‍र while stripping every other ZWJ after Devanagari."
+    },
+    {
+      "id": "snippet_keep_without",
+      "file": "und_Deva.Snippet_keep_without.xml",
+      "label": "Without <keep> (Slide 24)",
+      "system": "Snippet",
+      "lang": "Without <keep>",
+      "group": "Proposal snippets",
+      "parent": null,
+      "description": "Slide 24's version without a keep, four replaces and four complement sets that still differ on प + ZWJ + ◌् + ZWJ + र."
+    },
+    {
+      "id": "snippet_compile_example",
+      "file": "und_Deva.Snippet_compile_example.xml",
+      "label": "Worked example (Section 6.9.B)",
+      "system": "Snippet",
+      "lang": "Worked example",
+      "group": "Proposal snippets",
+      "parent": null,
+      "description": "Section 6.9.B's worked example of one keep and three replaces that the proposal compiles to ICU and Pynini."
+    },
+    {
+      "id": "nisaba_Deva",
+      "file": "und_Deva.Nisaba.xml",
+      "label": "Nisaba Devanagari",
+      "system": "Nisaba",
+      "lang": "Devanagari",
+      "group": "References",
+      "parent": null,
+      "description": "Google Nisaba's Devanagari validation acceptor and visual normalization, converted rule by rule."
+    },
+    {
+      "id": "akshar_hi_Deva",
+      "file": "hi_Deva.Akshar.xml",
+      "label": "BIS AKSHAR Hindi (draft)",
+      "system": "Akshar",
+      "lang": "Hindi",
+      "group": "References",
+      "parent": null,
+      "description": "The composition rules of the BIS AKSHAR Hindi draft LITD 20 (26504), with its search-only joiner stripping."
+    },
+    {
+      "id": "lgr_Deva",
+      "file": "und_Deva.LGR.xml",
+      "label": "ICANN LGR-5 Devanagari",
+      "system": "ICANN LGR",
+      "lang": "Devanagari",
+      "group": "References",
+      "parent": null,
+      "description": "The repertoire and whole-label rules of ICANN's Root Zone LGR-5 for Devanagari domain labels."
+    }
+  ]
+}

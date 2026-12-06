@@ -1,0 +1,1528 @@
+[
+  {
+    "id": "stem_aa_zwj_kha",
+    "cps": "0916 094D 200D 093E",
+    "source": "Proposal §4.1.B / UCD DoNotEmit.txt",
+    "category": "Visual spoofs (stem reconstruction)",
+    "note": "Half-form ख्‍ा [KHA VIRAMA ZWJ SIGN_AA] visually fuses into ख [KHA] without showing a virama; repaired to ख [KHA] in visual and refused in validation."
+  },
+  {
+    "id": "stem_aa_bare_kha",
+    "cps": "0916 094D 093E",
+    "source": "Proposal §4.1.B / UCD DoNotEmit.txt",
+    "category": "Visual spoofs (stem reconstruction)",
+    "note": "Joiner-less ख + ◌् + ◌ा [KHA VIRAMA SIGN_AA] reconstructs to atomic ख [KHA] in visual and is refused in validation."
+  },
+  {
+    "id": "stem_aa_zwj_dha",
+    "cps": "0927 094D 200D 093E",
+    "source": "Proposal §4.1.B / UCD DoNotEmit.txt",
+    "category": "Visual spoofs (stem reconstruction)",
+    "note": "Right-stem ध्‍ा [DHA VIRAMA ZWJ SIGN_AA] visually forges ध [DHA]; repaired to ध [DHA] in visual and refused in validation."
+  },
+  {
+    "id": "non_stem_da_zwj_aa",
+    "cps": "0926 094D 200D 093E",
+    "source": "Proposal Doc & Slides",
+    "category": "Visual spoofs (stem reconstruction)",
+    "note": "Non-stem द [DA] lacks a full right vertical bar, so द्‍ा [DA VIRAMA ZWJ SIGN_AA] strips only ZWJ without reconstructing द [DA]."
+  },
+  {
+    "id": "stem_aa_nukta_zwj_khha",
+    "cps": "0916 093C 094D 200D 093E",
+    "source": "Proposal Doc & Slides",
+    "category": "Visual spoofs (stem reconstruction)",
+    "note": "Nukta stem spoof ख़्‍ा [KHA NUKTA VIRAMA ZWJ SIGN_AA] repairs to NFC ख़ [KHA NUKTA] in Proposal visual vs non-NFC ख़ [KHHA] in Nisaba."
+  },
+  {
+    "id": "stem_aa_nukta_bare_khha",
+    "cps": "0916 093C 094D 093E",
+    "source": "Proposal Doc & Slides",
+    "category": "Visual spoofs (stem reconstruction)",
+    "note": "Joiner-less ख + ◌़ + ◌् + ◌ा [KHA NUKTA VIRAMA SIGN_AA] yields NFC ख़ [KHA NUKTA] in Proposal visual vs composition-excluded ख़ [KHHA] in Nisaba."
+  },
+  {
+    "id": "stem_aa_conjunct_skha_zwj",
+    "cps": "0938 094D 0916 094D 200D 093E",
+    "source": "Proposal Doc & Slides",
+    "category": "Visual spoofs (stem reconstruction)",
+    "note": "Cluster-internal spoof स्ख्‍ा [SA VIRAMA KHA VIRAMA ZWJ SIGN_AA] repairs to स्ख [SA VIRAMA KHA] in visual and fails validation."
+  },
+  {
+    "id": "stem_aa_conjunct_skha_bare",
+    "cps": "0938 094D 0916 094D 093E",
+    "source": "Proposal Doc & Slides",
+    "category": "Visual spoofs (stem reconstruction)",
+    "note": "Joiner-less स + ◌् + ख + ◌् + ◌ा [SA VIRAMA KHA VIRAMA SIGN_AA] repairs to स्ख [SA VIRAMA KHA] inside a conjunct."
+  },
+  {
+    "id": "stem_aa_repeated_kha",
+    "cps": "0916 094D 093E 094D 093E",
+    "source": "Proposal Doc & Slides",
+    "category": "Visual spoofs (stem reconstruction)",
+    "note": "Repeated ख + ◌् + ◌ा + ◌् + ◌ा [KHA VIRAMA SIGN_AA VIRAMA SIGN_AA] collapses to ख [KHA] in one Proposal pass while Nisaba leaves a residual tail."
+  },
+  {
+    "id": "stem_aa_zwj_before_nukta",
+    "cps": "0916 094D 200D 093C 093E",
+    "source": "Proposal Doc & Slides",
+    "category": "Visual spoofs (stem reconstruction)",
+    "note": "Joiner-interleaved ख + ◌् + ZWJ + ◌़ + ◌ा [KHA VIRAMA ZWJ NUKTA SIGN_AA] strips ZWJ, NFC-reorders ◌़ [NUKTA], and reconstructs ख़ [KHA NUKTA]."
+  },
+  {
+    "id": "stem_aa_zws_kha",
+    "cps": "0916 200B 094D 093E",
+    "source": "Proposal Doc & Slides",
+    "category": "Visual spoofs (stem reconstruction)",
+    "note": "ZWSP-interleaved ख + ZWSP + ◌् + ◌ा [KHA ZWSP VIRAMA SIGN_AA] strips ZWSP first and then reconstructs atomic ख [KHA]."
+  },
+  {
+    "id": "stem_aa_double_nukta_ja",
+    "cps": "091C 093C 093C 094D 093E",
+    "source": "Proposal Doc & Slides",
+    "category": "Visual spoofs (stem reconstruction)",
+    "note": "Doubled-nukta ज + ◌़ + ◌़ + ◌् + ◌ा [JA NUKTA NUKTA VIRAMA SIGN_AA] tests cross-block idempotence so Hindi matching folds cleanly to ज [JA]."
+  },
+  {
+    "id": "worked_example_prakha",
+    "cps": "092A 094D 200D 0930 0916 094D 200D 093E",
+    "source": "Proposal Doc & Slides",
+    "category": "Joiners & <keep> exceptions",
+    "note": "Section 6.9.B worked example प्‍रख्‍ा [PA VIRAMA ZWJ RA KHA VIRAMA ZWJ SIGN_AA] keeps rakar ZWJ while repairing ख्‍ा [KHA VIRAMA ZWJ SIGN_AA] to प्‍रख [PA VIRAMA ZWJ RA KHA]."
+  },
+  {
+    "id": "zwj_contrastive_kssa",
+    "cps": "0915 094D 200D 0937",
+    "source": "Proposal Doc & Slides",
+    "category": "Joiners & <keep> exceptions",
+    "note": "Contrastive half-form क्‍ष [KA VIRAMA ZWJ SSA] is accepted and kept in Proposal rulesets, rejected and stripped in Nisaba, and refused in ICANN LGR-5."
+  },
+  {
+    "id": "zwj_contrastive_dva",
+    "cps": "0926 094D 200D 0935",
+    "source": "Proposal Doc & Slides",
+    "category": "Joiners & <keep> exceptions",
+    "note": "Contrastive half-form द्‍व [DA VIRAMA ZWJ VA] keeps ZWJ on ligating द [DA] in Proposal visual while Nisaba strips it."
+  },
+  {
+    "id": "zwj_nukta_c1_zya",
+    "cps": "091C 093C 094D 200D 092F",
+    "source": "Proposal Doc & Slides",
+    "category": "Joiners & <keep> exceptions",
+    "note": "Nukta half-form ज़्‍य [JA NUKTA VIRAMA ZWJ YA] exercises ligating_nukta_base so ZWJ stays protected after ज़ [JA NUKTA]."
+  },
+  {
+    "id": "zwj_rakar_pra",
+    "cps": "092A 094D 200D 0930",
+    "source": "Proposal Doc & Slides",
+    "category": "Joiners & <keep> exceptions",
+    "note": "Half-form प्‍र [PA VIRAMA ZWJ RA] before र [RA] is accepted and protected by <keep> before र [RA] in Proposal rulesets yet stripped in Nisaba."
+  },
+  {
+    "id": "zwj_rakar_phra_nukta",
+    "cps": "092B 093C 094D 200D 0930",
+    "source": "Proposal Doc & Slides",
+    "category": "Joiners & <keep> exceptions",
+    "note": "Nukta half-form फ़्‍र [PHA NUKTA VIRAMA ZWJ RA] keeps ZWJ before र [RA] in Proposal rulesets while AKSHAR refuses ◌़ [NUKTA] on फ [PHA]."
+  },
+  {
+    "id": "zwnj_shrimanko",
+    "cps": "0936 094D 0930 0940 092E 093E 0928 094D 200C 0915 094B",
+    "source": "Proposal Doc & Slides",
+    "category": "Joiners & <keep> exceptions",
+    "note": "Explicit-halant श्रीमान्‌को retains ZWNJ in Proposal and Nisaba, strips ZWNJ in AKSHAR matching, and fails ICANN LGR-5."
+  },
+  {
+    "id": "zwnj_explicit_kssa",
+    "cps": "0915 094D 200C 0937",
+    "source": "Proposal Doc & Slides",
+    "category": "Joiners & <keep> exceptions",
+    "note": "Explicit-halant क्‌ष [KA VIRAMA ZWNJ SSA] keeps ZWNJ across Proposal and Nisaba while ICANN LGR-5 forbids all joiners."
+  },
+  {
+    "id": "zwj_redundant_khka",
+    "cps": "0916 094D 200D 0915",
+    "source": "Proposal Doc & Slides",
+    "category": "Joiners & <keep> exceptions",
+    "note": "Non-contrastive ख्‍क [KHA VIRAMA ZWJ KA] is refused in Proposal validation and stripped to ख्क [KHA VIRAMA KA] in visual, yet accepted by AKSHAR."
+  },
+  {
+    "id": "zwj_doubled_pra",
+    "cps": "092A 094D 200D 200D 0930",
+    "source": "Proposal Doc & Slides",
+    "category": "Joiners & <keep> exceptions",
+    "note": "Doubled ZWJ in प + ◌् + ZWJ + ZWJ + र collapses repeated ZWJ to one so <keep> still preserves प्‍र [PA VIRAMA ZWJ RA]."
+  },
+  {
+    "id": "zwnj_doubled_kssa",
+    "cps": "0915 094D 200C 200C 0937",
+    "source": "Proposal Doc & Slides",
+    "category": "Joiners & <keep> exceptions",
+    "note": "Doubled ZWNJ in क + ◌् + ZWNJ + ZWNJ + ष collapses repeated ZWNJ to one so <keep> still preserves क्‌ष [KA VIRAMA ZWNJ SSA]."
+  },
+  {
+    "id": "slide18_pa_zwj_virama_zwj_ra",
+    "cps": "092A 200D 094D 200D 0930",
+    "source": "Proposal Doc & Slides",
+    "category": "Joiners & <keep> exceptions",
+    "note": "Slide 24 प + ZWJ + ◌् + ZWJ + र strips both ZWJ controls with <keep> (प्र) yet forges प्‍र [PA VIRAMA ZWJ RA] in the 4-replace workaround."
+  },
+  {
+    "id": "slide18_ka_zwj_ra",
+    "cps": "0915 200D 0930",
+    "source": "Proposal Doc & Slides",
+    "category": "Joiners & <keep> exceptions",
+    "note": "Misplaced ZWJ without virama in क + ZWJ + र [KA ZWJ RA] exercises Slide 24's deva_non_virama complement rule."
+  },
+  {
+    "id": "slide18_santali_nukta_zwj_ra",
+    "cps": "0906 093C 094D 200D 0930",
+    "source": "Proposal Doc & Slides",
+    "category": "Joiners & <keep> exceptions",
+    "note": "Sequence आ + ◌़ + ◌् + ZWJ + र [AA NUKTA VIRAMA ZWJ RA] exercises Slide 24's fourth complement replace after a non-consonant nukta."
+  },
+  {
+    "id": "zws_before_virama_kssa",
+    "cps": "0915 200B 094D 200D 0937",
+    "source": "Proposal Doc & Slides",
+    "category": "Joiners & <keep> exceptions",
+    "note": "Stray ZWSP in क + ZWSP + ◌् + ZWJ + ष is stripped first so contrastive-half <keep> still protects क्‍ष [KA VIRAMA ZWJ SSA]."
+  },
+  {
+    "id": "zws_leading_ka",
+    "cps": "200B 0915",
+    "source": "Proposal Doc & Slides",
+    "category": "Joiners & <keep> exceptions",
+    "note": "Leading ZWSP before क [KA] is refused in validation and removed before Devanagari in visual."
+  },
+  {
+    "id": "zwj_leading_ka",
+    "cps": "200D 0915",
+    "source": "Proposal Doc & Slides",
+    "category": "Joiners & <keep> exceptions",
+    "note": "Leading ZWJ before क [KA] is refused in validation and removed before Devanagari in visual."
+  },
+  {
+    "id": "zwj_trailing_dead_ka",
+    "cps": "0915 094D 200D",
+    "source": "Proposal Doc & Slides",
+    "category": "Joiners & <keep> exceptions",
+    "note": "Word-final half-form क्‍ [KA VIRAMA ZWJ] is refused in validation and stripped to dead consonant क् [KA VIRAMA] in visual."
+  },
+  {
+    "id": "eyelash_ra_zwj_rya",
+    "cps": "0930 094D 200D 092F",
+    "source": "Proposal Doc & Slides",
+    "category": "Eyelash RA & Marathi",
+    "note": "Eyelash RA र्‍य [RA VIRAMA ZWJ YA] (Nepali R5a) is accepted and preserved in und_Deva visual (keeping L(ne_Deva) ⊆ L(und_Deva) and Visual(S) == S), folded to ऱ्य [RRA VIRAMA YA] in und_Deva skeleton, and rejected/rewritten in hi_Deva and mr_Deva."
+  },
+  {
+    "id": "nepali_garyo_eyelash",
+    "cps": "0917 0930 094D 200D 092F 094B",
+    "source": "Proposal Doc & Slides",
+    "category": "Eyelash RA & Marathi",
+    "note": "Standard Nepali गर्‍यो [GA RA VIRAMA ZWJ YA SIGN_O] (TUS §12.2 R5a) passes und_Deva validation and stays unchanged in und_Deva visual, while folding to गऱ्यो [GA RRA VIRAMA YA SIGN_O] in <skeleton> so UTS #39 skeletons match Marathi R5."
+  },
+  {
+    "id": "eyelash_ra_zwj_ryaa",
+    "cps": "0930 094D 200D 092F 093E",
+    "source": "Proposal Doc & Slides",
+    "category": "Eyelash RA & Marathi",
+    "note": "Eyelash sequence र्‍या [RA VIRAMA ZWJ YA SIGN_AA] stays unchanged in und_Deva visual, folds to ऱ्या [RRA VIRAMA YA SIGN_AA] in und_Deva skeleton, and repairs to ऱ्या in hi_Deva and mr_Deva visual."
+  },
+  {
+    "id": "eyelash_ra_zwj_rra",
+    "cps": "0930 094D 200D 0930",
+    "source": "Proposal Doc & Slides",
+    "category": "Eyelash RA & Marathi",
+    "note": "Eyelash sequence र्‍र [RA VIRAMA ZWJ RA] is accepted in und_Deva, folded to ऱ्र [RRA VIRAMA RA] in und_Deva skeleton, and refused/rewritten to ऱ्र in hi_Deva and mr_Deva."
+  },
+  {
+    "id": "eyelash_ra_zws_zwj_rya",
+    "cps": "0930 094D 200B 200D 092F",
+    "source": "Proposal Doc & Slides",
+    "category": "Eyelash RA & Marathi",
+    "note": "Sequence र + ◌् + ZWSP + ZWJ + य strips ZWSP to र्‍य in und_Deva visual, then folds to ऱ्य [RRA VIRAMA YA] in und_Deva skeleton and hi_Deva/mr_Deva visual."
+  },
+  {
+    "id": "marathi_baryach_eyelash",
+    "cps": "092C 0931 094D 092F 093E 091A",
+    "source": "Proposal Doc & Slides",
+    "category": "Eyelash RA & Marathi",
+    "note": "Marathi बऱ्याच with ऱ्य [RRA VIRAMA YA] is valid in und_Deva, hi_Deva, mr_Deva, Nisaba, and ICANN LGR-5, yet refused in sat_Deva and AKSHAR."
+  },
+  {
+    "id": "marathi_baryach_reph",
+    "cps": "092C 0930 094D 092F 093E 091A",
+    "source": "Proposal Doc & Slides",
+    "category": "Eyelash RA & Marathi",
+    "note": "Reph spelling बर्याच with र्य [RA VIRAMA YA] is valid everywhere and illustrates why Marathi eyelash restoration needs a lexicon."
+  },
+  {
+    "id": "marathi_karyacha_reph",
+    "cps": "0915 093E 0930 094D 092F 093E 091A 093E",
+    "source": "Proposal Doc & Slides",
+    "category": "Eyelash RA & Marathi",
+    "note": "Marathi कार्याचा genuinely requires reph र्य [RA VIRAMA YA], contrasting lexically with eyelash-RA words like बऱ्याच."
+  },
+  {
+    "id": "marathi_rha_eyelash",
+    "cps": "0931 094D 0939",
+    "source": "Proposal Doc & Slides",
+    "category": "Eyelash RA & Marathi",
+    "note": "Marathi and Konkani eyelash cluster ऱ्ह [RRA VIRAMA HA] is accepted in und_Deva, hi_Deva, mr_Deva, Nisaba, and ICANN LGR-5, yet refused in sat_Deva and AKSHAR."
+  },
+  {
+    "id": "marathi_lla_bala",
+    "cps": "092C 093E 0933",
+    "source": "Proposal Doc & Slides",
+    "category": "Eyelash RA & Marathi",
+    "note": "Marathi retroflex बाळ with ळ [LLA] passes und_Deva, hi_Deva, mr_Deva, Nisaba, and ICANN LGR-5, while failing sat_Deva and AKSHAR."
+  },
+  {
+    "id": "marathi_candra_a_whatsapp",
+    "cps": "0935 094D 0939 0949 091F 094D 0938 0972 092A",
+    "source": "Proposal Doc & Slides",
+    "category": "Eyelash RA & Marathi",
+    "note": "Marathi loanword व्हॉट्सॲप with ॲ [CANDRA_A] passes und_Deva, mr_Deva, Nisaba, and ICANN LGR-5, while failing hi_Deva and AKSHAR."
+  },
+  {
+    "id": "cluster_3virama_vartsya",
+    "cps": "0935 0930 094D 0924 094D 0938 094D 092F",
+    "source": "Proposal Doc & Slides",
+    "category": "Validation & cluster bounds",
+    "note": "Three-virama cluster वर्त्स्य passes all Devanagari grammars including hi_Deva and AKSHAR."
+  },
+  {
+    "id": "cluster_4virama_kartsnya",
+    "cps": "0915 093E 0930 094D 0924 094D 0938 094D 0928 094D 092F",
+    "source": "Proposal Doc & Slides",
+    "category": "Validation & cluster bounds",
+    "note": "Four-virama Sanskrit कार्त्स्न्य passes und_Deva, mr_Deva, Nisaba, and ICANN LGR-5, yet fails hi_Deva and AKSHAR (max 3 viramas)."
+  },
+  {
+    "id": "cluster_5virama_synthetic",
+    "cps": "0915 094D 0916 094D 0917 094D 0918 094D 0919 094D 091A",
+    "source": "Proposal Doc & Slides",
+    "category": "Validation & cluster bounds",
+    "note": "Five-virama cluster क्ख्ग्घ्ङ्च triggers excess_cluster_viramas in und_Deva and hi_Deva while passing unbounded Nisaba and ICANN LGR-5."
+  },
+  {
+    "id": "wf_two_matras_kau",
+    "cps": "0915 093E 0941",
+    "source": "Proposal Doc & Slides",
+    "category": "Validation & cluster bounds",
+    "note": "Double vowel sign काु [KA SIGN_AA SIGN_U] is refused across every grammar (by <accept> in Proposal rulesets and by matra-after-non-consonant <reject> in AKSHAR and ICANN LGR-5)."
+  },
+  {
+    "id": "wf_leading_two_matras",
+    "cps": "093E 0941",
+    "source": "Proposal Doc & Slides",
+    "category": "Validation & cluster bounds",
+    "note": "Word-initial ◌ा + ◌ु [SIGN_AA SIGN_U] fails <accept> in Proposal rulesets and fires multiple checks simultaneously in AKSHAR and ICANN LGR-5."
+  },
+  {
+    "id": "wf_mark_after_space",
+    "cps": "0915 0020 093E",
+    "source": "Proposal Doc & Slides",
+    "category": "Validation & cluster bounds",
+    "note": "Combining matra ◌ा [SIGN_AA] after a space in क ◌ा fails <accept> in Proposal rulesets and triggers matra-after-non-consonant <reject> in AKSHAR."
+  },
+  {
+    "id": "wf_virama_indep_vowel",
+    "cps": "0915 094D 0905",
+    "source": "Proposal Doc & Slides",
+    "category": "Validation & cluster bounds",
+    "note": "Independent vowel अ [A] directly after virama ◌् [VIRAMA] in क्अ fails <accept> in Proposal rulesets and triggers ICANN LGR-5 WLE 7."
+  },
+  {
+    "id": "repertoire_kashmiri_ca_nukta",
+    "cps": "091A 093C",
+    "source": "Proposal Doc & Slides",
+    "category": "Repertoire & language narrowing",
+    "note": "Kashmiri च़ [CA NUKTA] is valid in pan-Devanagari und_Deva, mr_Deva, Nisaba (where ◌़ [NUKTA] also counts as a coda mark), and ICANN LGR-5, yet narrowed out in hi_Deva, sat_Deva, and AKSHAR."
+  },
+  {
+    "id": "repertoire_hindi_ya_nukta",
+    "cps": "092F 093C",
+    "source": "Proposal Doc & Slides",
+    "category": "Repertoire & language narrowing",
+    "note": "Letter य़ [YA NUKTA] passes und_Deva, hi_Deva, and Nisaba, yet fails mr_Deva, sat_Deva, ICANN LGR-5 WLE 1, and AKSHAR Clause 12.4."
+  },
+  {
+    "id": "reading_nasal_velar_ganga",
+    "cps": "0917 0919 094D 0917 093E",
+    "source": "Proposal Doc & Slides",
+    "category": "Reading variants (Hindi)",
+    "note": "Homorganic velar गङ्गा unifies ङ् [NGA VIRAMA] to गंगा [GA ANUSVARA GA SIGN_AA] in hi_Deva reading and matching profiles."
+  },
+  {
+    "id": "reading_nasal_velar_congress",
+    "cps": "0915 093E 0919 094D 0917 094D 0930 0947 0938",
+    "source": "Proposal Doc & Slides",
+    "category": "Reading variants (Hindi)",
+    "note": "After a matra, काङ्ग्रेस unifies ङ् [NGA VIRAMA] before ग [GA] to कांग्रेस in hi_Deva reading and matching profiles."
+  },
+  {
+    "id": "reading_nasal_palatal_sanchay",
+    "cps": "0938 091E 094D 091A 092F",
+    "source": "Proposal Doc & Slides",
+    "category": "Reading variants (Hindi)",
+    "note": "Homorganic palatal सञ्चय unifies ञ् [NYA VIRAMA] before च [CA] to संचय in hi_Deva reading and matching profiles."
+  },
+  {
+    "id": "reading_nasal_retroflex_kanth",
+    "cps": "0915 0923 094D 0920",
+    "source": "Proposal Doc & Slides",
+    "category": "Reading variants (Hindi)",
+    "note": "Homorganic retroflex कण्ठ unifies ण् [NNA VIRAMA] before ठ [TTHA] to कंठ in hi_Deva reading and matching profiles."
+  },
+  {
+    "id": "reading_nasal_dental_shant",
+    "cps": "0936 093E 0928 094D 0924",
+    "source": "Proposal Doc & Slides",
+    "category": "Reading variants (Hindi)",
+    "note": "Homorganic dental शान्त unifies न् [NA VIRAMA] before त [TA] to शांत in hi_Deva reading and matching profiles."
+  },
+  {
+    "id": "reading_nasal_labial_sambandh",
+    "cps": "0938 092E 094D 092C 0928 094D 0927",
+    "source": "Proposal Doc & Slides",
+    "category": "Reading variants (Hindi)",
+    "note": "Compound सम्बन्ध unifies both labial म् [MA VIRAMA] and dental न् [NA VIRAMA] to संबंध in hi_Deva reading and matching profiles."
+  },
+  {
+    "id": "reading_initial_velar_kept",
+    "cps": "0919 094D 0915",
+    "source": "Proposal Doc & Slides",
+    "category": "Reading variants (Hindi)",
+    "note": "Word-initial ङ्क [NGA VIRAMA KA] stays unchanged in hi_Deva reading because anusvara_host requires a preceding vowel or consonant."
+  },
+  {
+    "id": "reading_zwnj_blocks_nasal",
+    "cps": "0917 0919 094D 200C 0917 093E",
+    "source": "BIS AKSHAR Hindi Draft",
+    "category": "Reading variants (Hindi)",
+    "note": "Explicit ZWNJ in गङ्‌गा preserves the visible halant in hi_Deva reading while AKSHAR matching strips ZWNJ."
+  },
+  {
+    "id": "reading_candrabindu_main",
+    "cps": "092E 0948 0901",
+    "source": "Proposal Doc & Slides",
+    "category": "Reading variants (Hindi)",
+    "note": "Above-headline matra ◌ै [SIGN_AI] causes मैँ [MA SIGN_AI CANDRABINDU] to standardize ◌ँ [CANDRABINDU] to मैं [MA SIGN_AI ANUSVARA] in hi_Deva reading."
+  },
+  {
+    "id": "reading_candrabindu_nahin",
+    "cps": "0928 0939 0940 0901",
+    "source": "Proposal Doc & Slides",
+    "category": "Reading variants (Hindi)",
+    "note": "Above-headline matra ◌ी [SIGN_II] rewrites नहीँ [NA HA SIGN_II CANDRABINDU] to नहीं [NA HA SIGN_II ANUSVARA] in hi_Deva reading."
+  },
+  {
+    "id": "reading_candrabindu_hans_kept",
+    "cps": "0939 0901 0938",
+    "source": "Proposal Doc & Slides",
+    "category": "Reading variants (Hindi)",
+    "note": "Without an above-headline matra, हँस retains phonemic ◌ँ [CANDRABINDU] unchanged across all profiles (contrasting with हंस)."
+  },
+  {
+    "id": "index_nukta_fold_zarurat",
+    "cps": "091C 093C 0930 0942 0930 0924",
+    "source": "Proposal Doc & Slides",
+    "category": "Matching / search-key folding",
+    "note": "Perso-Arabic ज़ [JA NUKTA] in ज़रूरत folds to जरूरत only in hi_Deva matching, while AKSHAR refuses Perso-Arabic nuktas outright."
+  },
+  {
+    "id": "index_nukta_zara_contrast",
+    "cps": "091C 093C 0930 093E",
+    "source": "Proposal Doc & Slides",
+    "category": "Matching / search-key folding",
+    "note": "Hindi ज़रा ('a little') folds to जरा ('old age') only in hi_Deva matching so displayed text never blurs lexical meaning."
+  },
+  {
+    "id": "index_nukta_fold_qalam",
+    "cps": "0915 093C 0932 092E",
+    "source": "Proposal Doc & Slides",
+    "category": "Matching / search-key folding",
+    "note": "Perso-Arabic क़ [KA NUKTA] in क़लम folds to कलम in hi_Deva matching and is refused by AKSHAR Clause 12.4."
+  },
+  {
+    "id": "index_nukta_fold_ghazal",
+    "cps": "0917 093C 091C 093C 0932",
+    "source": "Proposal Doc & Slides",
+    "category": "Matching / search-key folding",
+    "note": "Perso-Arabic ग़ [GA NUKTA] and ज़ [JA NUKTA] in ग़ज़ल fold to गजल in hi_Deva matching and fail AKSHAR Clause 12.4."
+  },
+  {
+    "id": "index_nukta_fold_film",
+    "cps": "092B 093C 093F 0932 094D 092E",
+    "source": "Proposal Doc & Slides",
+    "category": "Matching / search-key folding",
+    "note": "Perso-Arabic फ़ [PHA NUKTA] in फ़िल्म folds to फिल्म in hi_Deva matching while staying intact in visual and reading."
+  },
+  {
+    "id": "index_flap_rra_kept",
+    "cps": "0921 093C",
+    "source": "Proposal Doc & Slides",
+    "category": "Matching / search-key folding",
+    "note": "Hindi retroflex flap ड़ [DDA NUKTA] keeps its ◌़ [NUKTA] even in hi_Deva matching and is one of the two nuktas allowed by AKSHAR."
+  },
+  {
+    "id": "index_flap_rha_kept",
+    "cps": "0922 093C",
+    "source": "Proposal Doc & Slides",
+    "category": "Matching / search-key folding",
+    "note": "Hindi aspirated flap ढ़ [DDHA NUKTA] preserves ◌़ [NUKTA] in hi_Deva matching and passes AKSHAR Clause 12.4."
+  },
+  {
+    "id": "index_final_halant_jagat",
+    "cps": "091C 0917 0924 094D",
+    "source": "Proposal Doc & Slides",
+    "category": "Matching / search-key folding",
+    "note": "Tatsam word-final ◌् [VIRAMA] in जगत् folds to जगत in hi_Deva matching and passes Proposal, Nisaba, ICANN LGR-5, and AKSHAR Clause 13.2.2."
+  },
+  {
+    "id": "index_final_halant_mahan",
+    "cps": "092E 0939 093E 0928 094D",
+    "source": "Proposal Doc & Slides",
+    "category": "Matching / search-key folding",
+    "note": "Sanskrit loanword महान् drops word-final ◌् [VIRAMA] to महान in hi_Deva matching while remaining intact in visual and reading."
+  },
+  {
+    "id": "index_final_halant_pha_nukta",
+    "cps": "092B 093C 094D",
+    "source": "Proposal Doc & Slides",
+    "category": "Matching / search-key folding",
+    "note": "Word-final फ़् [PHA NUKTA VIRAMA] passes Proposal, Nisaba, and ICANN LGR-5 (folding to फ [PHA] in hi_Deva matching), yet fails AKSHAR."
+  },
+  {
+    "id": "index_final_halant_za_nukta",
+    "cps": "091C 093C 094D",
+    "source": "Proposal Doc & Slides",
+    "category": "Matching / search-key folding",
+    "note": "Word-final ज़् [JA NUKTA VIRAMA] drops both ◌़ [NUKTA] and final ◌् [VIRAMA] to ज [JA] in hi_Deva matching while failing AKSHAR."
+  },
+  {
+    "id": "akshar_final_flap_halant",
+    "cps": "0921 093C 094D",
+    "source": "BIS AKSHAR Hindi Draft",
+    "category": "AKSHAR composition & halant rules",
+    "note": "Word-final ड़् [DDA NUKTA VIRAMA] isolates Clause 13.2.2 CNH prohibition; passes Proposal and ICANN LGR-5, yet is refused by AKSHAR because final ◌् [VIRAMA] cannot follow C1 + ◌़ [NUKTA]."
+  },
+  {
+    "id": "sindhi_anudatta_gga",
+    "cps": "0917 0952",
+    "source": "Proposal Doc & Slides",
+    "category": "Santali & Sindhi extensions",
+    "note": "Sequence ग + ◌॒ [GA ANUDATTA] is refused by implosive-anudatta <reject> in sd_Deva validation and composed to ॻ [GGA] in sd_Deva and Nisaba visual, while accepted and kept untouched in und_Deva for Vedic Sanskrit."
+  },
+  {
+    "id": "sindhi_anudatta_jja",
+    "cps": "091C 0952",
+    "source": "Proposal Doc & Slides",
+    "category": "Santali & Sindhi extensions",
+    "note": "Sequence ज + ◌॒ [JA ANUDATTA] is refused by implosive-anudatta <reject> in sd_Deva validation and composed to ॼ [JJA] in sd_Deva and Nisaba visual, while accepted and kept untouched in und_Deva."
+  },
+  {
+    "id": "sindhi_anudatta_ddda",
+    "cps": "0921 0952",
+    "source": "Proposal Doc & Slides",
+    "category": "Santali & Sindhi extensions",
+    "note": "Sequence ड + ◌॒ [DDA ANUDATTA] is refused by implosive-anudatta <reject> in sd_Deva validation and composed to ॾ [DDDA] in sd_Deva and Nisaba visual, while accepted and kept untouched in und_Deva."
+  },
+  {
+    "id": "sindhi_anudatta_bba",
+    "cps": "092C 0952",
+    "source": "Proposal Doc & Slides",
+    "category": "Santali & Sindhi extensions",
+    "note": "Sequence ब + ◌॒ [BA ANUDATTA] is refused by implosive-anudatta <reject> in sd_Deva validation and composed to ॿ [BBA] in sd_Deva and Nisaba visual, while accepted and kept untouched in und_Deva."
+  },
+  {
+    "id": "sindhi_implosive_word",
+    "cps": "097B 094B 0920",
+    "source": "Proposal Doc & Slides",
+    "category": "Santali & Sindhi extensions",
+    "note": "Sindhi ॻोठ with atomic ॻ [GGA] passes und_Deva, sd_Deva, and ICANN LGR-5, while failing hi_Deva, mr_Deva, sat_Deva, Nisaba, and AKSHAR."
+  },
+  {
+    "id": "sindhi_poststem_anudatta_gga",
+    "cps": "0917 094D 0952 093E 0952",
+    "source": "Proposal Doc & Slides",
+    "category": "Santali & Sindhi extensions",
+    "note": "Forged right-stem Sindhi implosive ग्॒ा॒ [GA VIRAMA ANUDATTA SIGN_AA ANUDATTA] with trailing ◌॒ [ANUDATTA] is refused in validation and collapses in one pass to ॻ [GGA] in sd_Deva visual."
+  },
+  {
+    "id": "santali_aa_nukta",
+    "cps": "0906 093C",
+    "source": "Proposal Doc & Slides",
+    "category": "Santali & Sindhi extensions",
+    "note": "Santali vowel आ़ [AA NUKTA] is accepted by ICANN LGR-5 class V1 yet refused by und_Deva and sat_Deva, exposing the pan-Devanagari vowel-nukta gap."
+  },
+  {
+    "id": "santali_o_nukta",
+    "cps": "0913 093C",
+    "source": "Proposal Doc & Slides",
+    "category": "Santali & Sindhi extensions",
+    "note": "Santali vowel ओ़ [O NUKTA] passes ICANN LGR-5 class V1 and Nisaba coda nukta yet fails und_Deva and sat_Deva."
+  },
+  {
+    "id": "santali_kaa_nukta",
+    "cps": "0915 093E 093C",
+    "source": "Proposal Doc & Slides",
+    "category": "Santali & Sindhi extensions",
+    "note": "Santali syllable का़ [KA SIGN_AA NUKTA] passes ICANN LGR-5 class M1 and Nisaba yet fails und_Deva and sat_Deva."
+  },
+  {
+    "id": "santali_ko_nukta",
+    "cps": "0915 094B 093C",
+    "source": "Proposal Doc & Slides",
+    "category": "Santali & Sindhi extensions",
+    "note": "Santali syllable को़ [KA SIGN_O NUKTA] passes ICANN LGR-5 class M1 and Nisaba yet fails und_Deva and sat_Deva."
+  },
+  {
+    "id": "santali_chd_oe_letter",
+    "cps": "0973 0932",
+    "source": "Proposal Doc & Slides",
+    "category": "Santali & Sindhi extensions",
+    "note": "Santali ॳल with ॳ [OE] passes und_Deva, sat_Deva, and ICANN LGR-5, while failing hi_Deva, mr_Deva, Nisaba, and AKSHAR."
+  },
+  {
+    "id": "santali_chd_ooe_matra",
+    "cps": "0915 093B",
+    "source": "Proposal Doc & Slides",
+    "category": "Santali & Sindhi extensions",
+    "note": "Santali कऻ with ◌ऻ [SIGN_OOE] passes und_Deva, sat_Deva, and ICANN LGR-5 while failing hi_Deva, mr_Deva, Nisaba, and AKSHAR."
+  },
+  {
+    "id": "akshar_shakti_zwj",
+    "cps": "0936 0915 094D 200D 0924 093F",
+    "source": "BIS AKSHAR Hindi Draft",
+    "category": "AKSHAR composition & halant rules",
+    "note": "AKSHAR Clause 13.1 शक्‍ति with ZWJ after क् [KA VIRAMA] passes Proposal and AKSHAR (stripping ZWJ in AKSHAR matching)."
+  },
+  {
+    "id": "akshar_annex_a_rra_cluster",
+    "cps": "0921 093C 094D 0917",
+    "source": "BIS AKSHAR Hindi Draft",
+    "category": "AKSHAR composition & halant rules",
+    "note": "Cluster ड़्ग [DDA NUKTA VIRAMA GA] exercises AKSHAR Annex A Cons-Syllable revision allowing C1 + ◌़ [NUKTA] before ◌् [VIRAMA]."
+  },
+  {
+    "id": "akshar_table19_avagraha_run",
+    "cps": "092E 093E 0901 093D 093D 093D",
+    "source": "BIS AKSHAR Hindi Draft",
+    "category": "AKSHAR composition & halant rules",
+    "note": "AKSHAR Table 19 माँऽऽऽ with repeated avagraha ऽ [AVAGRAHA] passes Proposal, Nisaba (standalone ऽ), and AKSHAR while failing ICANN LGR-5."
+  },
+  {
+    "id": "akshar_table19_abbrev",
+    "cps": "0930 0942 0970",
+    "source": "BIS AKSHAR Hindi Draft",
+    "category": "AKSHAR composition & halant rules",
+    "note": "AKSHAR Table 19 abbreviation रू॰ with ॰ [ABBREVIATION_SIGN] passes Proposal and AKSHAR while failing Nisaba and ICANN LGR-5."
+  },
+  {
+    "id": "akshar_table7_svasti",
+    "cps": "0FD5",
+    "source": "BIS AKSHAR Hindi Draft",
+    "category": "AKSHAR composition & halant rules",
+    "note": "Tibetan symbol ࿕ [RIGHT_FACING_SVASTI_SIGN] from AKSHAR Table 7 passes BIS AKSHAR Hindi alone and is rejected by every Devanagari-only grammar."
+  },
+  {
+    "id": "akshar_t20_vm_a_ii",
+    "cps": "0905 0940 0936 093E",
+    "source": "BIS AKSHAR Hindi Draft",
+    "category": "AKSHAR composition & halant rules",
+    "note": "AKSHAR Table 20(i) अीशा attaches matra ◌ी [SIGN_II] to vowel अ [A], failing AKSHAR and LGR-5 matra-after-non-consonant <reject>."
+  },
+  {
+    "id": "akshar_t20_vh_a_halant",
+    "cps": "0905 094D 0930 0924",
+    "source": "BIS AKSHAR Hindi Draft",
+    "category": "AKSHAR composition & halant rules",
+    "note": "AKSHAR Table 20(ii) अ्रत places halant ◌् [VIRAMA] after vowel अ [A], triggering AKSHAR and LGR-5 halant-after-non-consonant <reject>."
+  },
+  {
+    "id": "akshar_t20_cz_ka_zwnj",
+    "cps": "0915 200C 0930 0935 091F",
+    "source": "BIS AKSHAR Hindi Draft",
+    "category": "AKSHAR composition & halant rules",
+    "note": "AKSHAR Table 20(iv) क‌रवट places ZWNJ directly after क [KA] without ◌् [VIRAMA], failing every validation grammar."
+  },
+  {
+    "id": "akshar_t20_dh_anusvara_halant",
+    "cps": "092E 0902 094D 0926",
+    "source": "BIS AKSHAR Hindi Draft",
+    "category": "AKSHAR composition & halant rules",
+    "note": "AKSHAR Table 20(ix) मं्द places halant ◌् [VIRAMA] after anusvara ◌ं [ANUSVARA], triggering AKSHAR and LGR-5 halant-after-non-consonant <reject>."
+  },
+  {
+    "id": "akshar_t20_mh_matra_halant",
+    "cps": "0915 093F 094D 0932 093E",
+    "source": "BIS AKSHAR Hindi Draft",
+    "category": "AKSHAR composition & halant rules",
+    "note": "AKSHAR Table 20(x) कि्ला places halant ◌् [VIRAMA] after matra ◌ि [SIGN_I], triggering AKSHAR and LGR-5 halant-after-non-consonant <reject>."
+  },
+  {
+    "id": "akshar_t20_hd_halant_anusvara",
+    "cps": "091A 094D 0902 0926 0928",
+    "source": "BIS AKSHAR Hindi Draft",
+    "category": "AKSHAR composition & halant rules",
+    "note": "AKSHAR Table 20(xi) च्ंदन places anusvara ◌ं [ANUSVARA] after halant ◌् [VIRAMA], triggering AKSHAR Clause 12.4(d) and LGR-5 WLE 4–6."
+  },
+  {
+    "id": "akshar_t20_hm_halant_matra",
+    "cps": "0926 094D 0942 0924",
+    "source": "BIS AKSHAR Hindi Draft",
+    "category": "AKSHAR composition & halant rules",
+    "note": "AKSHAR Table 20(xii) द्ूत places matra ◌ू [SIGN_UU] after halant ◌् [VIRAMA], triggering AKSHAR and LGR-5 matra-after-non-consonant <reject>."
+  },
+  {
+    "id": "akshar_t20_zz_zwj_zwnj",
+    "cps": "0917 0926 094D 200D 200C 0926 0940",
+    "source": "BIS AKSHAR Hindi Draft",
+    "category": "AKSHAR composition & halant rules",
+    "note": "AKSHAR Table 20(xviii) गद्‍‌दी stacks ZWJ + ZWNJ, failing validation while Proposal visual strips ZWJ and keeps ZWNJ."
+  },
+  {
+    "id": "akshar_t20_hh_double_halant",
+    "cps": "0930 093E 091C 094D 094D 092F",
+    "source": "BIS AKSHAR Hindi Draft",
+    "category": "AKSHAR composition & halant rules",
+    "note": "AKSHAR Table 20(xx) राज््य has doubled ◌् [VIRAMA], failing validation everywhere while Nisaba mark-deduplication repairs it to राज्य."
+  },
+  {
+    "id": "akshar_t20_dd_double_diacritic",
+    "cps": "0905 0924 0902 0903",
+    "source": "BIS AKSHAR Hindi Draft",
+    "category": "AKSHAR composition & halant rules",
+    "note": "AKSHAR Table 20(xxi) अतंः stacks ◌ं [ANUSVARA] + ◌ः [VISARGA], triggering AKSHAR Clause 12.4(d) and LGR-5 WLE 4–6."
+  },
+  {
+    "id": "akshar_t20_ha_halant_avagraha",
+    "cps": "092A 0930 092E 094D 093D",
+    "source": "BIS AKSHAR Hindi Draft",
+    "category": "AKSHAR composition & halant rules",
+    "note": "Table 20(xxii) परम्ऽ places avagraha ऽ [AVAGRAHA] after dead म् [MA VIRAMA]; accepted by Nisaba (where ऽ is standalone), yet refused by Proposal, AKSHAR, and ICANN LGR-5."
+  },
+  {
+    "id": "akshar_t20_hs_halant_abbrev",
+    "cps": "092A 0930 092E 094D 0970",
+    "source": "BIS AKSHAR Hindi Draft",
+    "category": "AKSHAR composition & halant rules",
+    "note": "AKSHAR Table 20(xxiii) परम्॰ places abbreviation ॰ [ABBREVIATION_SIGN] after dead म् [MA VIRAMA], refused by Proposal, AKSHAR, Nisaba, and ICANN LGR-5."
+  },
+  {
+    "id": "akshar_chch_final_cluster",
+    "cps": "0935 093E 0915 094D 0924 094D",
+    "source": "BIS AKSHAR Hindi Draft",
+    "category": "AKSHAR composition & halant rules",
+    "note": "Sanskrit word-final consonant cluster + halant वाक्त् ends in CHCH: accepted by und_Deva, mr_Deva, Nisaba, and ICANN LGR-5, yet refused by hi_Deva and AKSHAR Clause 13.2.2."
+  },
+  {
+    "id": "dne18_vowel_0905_0946",
+    "cps": "0905 0946",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Indic_Vowel_Letter अ [A] + ◌ॆ [SIGN_SHORT_E] visually mimics ऄ [SHORT_A]; repaired upstream by DoNotEmit.txt (and by Nisaba) in visual while refused in validation."
+  },
+  {
+    "id": "dne18_vowel_0905_093e",
+    "cps": "0905 093E",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Indic_Vowel_Letter अ [A] + ◌ा [SIGN_AA] visually mimics आ [AA]; repaired upstream by DoNotEmit.txt (and by Nisaba) in visual while refused in validation."
+  },
+  {
+    "id": "dne18_vowel_0930_094d_0907",
+    "cps": "0930 094D 0907",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Indic_Vowel_Letter र [RA] + ◌् [VIRAMA] + इ [I] visually mimics ई [II]; repaired to ई in visual (via DoNotEmit.txt and Nisaba). Nisaba accepts it in validation; the Proposal, AKSHAR, and ICANN LGR-5 refuse it."
+  },
+  {
+    "id": "dne18_vowel_0909_0941",
+    "cps": "0909 0941",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Indic_Vowel_Letter उ [U] + ◌ु [SIGN_U] visually mimics ऊ [UU]; repaired upstream by DoNotEmit.txt (and by Nisaba) in visual while refused in validation."
+  },
+  {
+    "id": "dne18_vowel_090f_0945",
+    "cps": "090F 0945",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Indic_Vowel_Letter ए [E] + ◌ॅ [SIGN_CANDRA_E] visually mimics ऍ [CANDRA_E]; repaired upstream by DoNotEmit.txt (and by Nisaba) in visual while refused in validation."
+  },
+  {
+    "id": "dne18_vowel_090f_0946",
+    "cps": "090F 0946",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Indic_Vowel_Letter ए [E] + ◌ॆ [SIGN_SHORT_E] visually mimics ऎ [SHORT_E]; repaired upstream by DoNotEmit.txt (and by Nisaba) in visual while refused in validation."
+  },
+  {
+    "id": "dne18_vowel_090f_0947",
+    "cps": "090F 0947",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Indic_Vowel_Letter ए [E] + ◌े [SIGN_E] visually mimics ऐ [AI]; repaired upstream by DoNotEmit.txt (and by Nisaba) in visual while refused in validation."
+  },
+  {
+    "id": "dne18_vowel_0905_0949",
+    "cps": "0905 0949",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Indic_Vowel_Letter अ [A] + ◌ॉ [SIGN_CANDRA_O] visually mimics ऑ [CANDRA_O]; repaired upstream by DoNotEmit.txt (and by Nisaba) in visual while refused in validation."
+  },
+  {
+    "id": "dne18_vowel_0906_0945",
+    "cps": "0906 0945",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Indic_Vowel_Letter आ [AA] + ◌ॅ [SIGN_CANDRA_E] visually mimics ऑ [CANDRA_O]; repaired upstream by DoNotEmit.txt (and by Nisaba) in visual while refused in validation."
+  },
+  {
+    "id": "dne18_vowel_0905_094a",
+    "cps": "0905 094A",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Indic_Vowel_Letter अ [A] + ◌ॊ [SIGN_SHORT_O] visually mimics ऒ [SHORT_O]; repaired upstream by DoNotEmit.txt (and by Nisaba) in visual while refused in validation."
+  },
+  {
+    "id": "dne18_vowel_0906_0946",
+    "cps": "0906 0946",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Indic_Vowel_Letter आ [AA] + ◌ॆ [SIGN_SHORT_E] visually mimics ऒ [SHORT_O]; repaired upstream by DoNotEmit.txt (and by Nisaba) in visual while refused in validation."
+  },
+  {
+    "id": "dne18_vowel_0905_094b",
+    "cps": "0905 094B",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Indic_Vowel_Letter अ [A] + ◌ो [SIGN_O] visually mimics ओ [O]; repaired upstream by DoNotEmit.txt (and by Nisaba) in visual while refused in validation."
+  },
+  {
+    "id": "dne18_vowel_0906_0947",
+    "cps": "0906 0947",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Indic_Vowel_Letter आ [AA] + ◌े [SIGN_E] visually mimics ओ [O]; repaired upstream by DoNotEmit.txt (and by Nisaba) in visual while refused in validation."
+  },
+  {
+    "id": "dne18_vowel_0905_094c",
+    "cps": "0905 094C",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Indic_Vowel_Letter अ [A] + ◌ौ [SIGN_AU] visually mimics औ [AU]; repaired upstream by DoNotEmit.txt (and by Nisaba) in visual while refused in validation."
+  },
+  {
+    "id": "dne18_vowel_0906_0948",
+    "cps": "0906 0948",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Indic_Vowel_Letter आ [AA] + ◌ै [SIGN_AI] visually mimics औ [AU]; repaired upstream by DoNotEmit.txt (and by Nisaba) in visual while refused in validation."
+  },
+  {
+    "id": "dne18_vowel_0905_0945",
+    "cps": "0905 0945",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Indic_Vowel_Letter अ [A] + ◌ॅ [SIGN_CANDRA_E] visually mimics ॲ [CANDRA_A]; repaired upstream by DoNotEmit.txt (and by Nisaba) in visual while refused in validation."
+  },
+  {
+    "id": "dne18_vowel_0905_093a",
+    "cps": "0905 093A",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Indic_Vowel_Letter अ [A] + ◌ऺ [SIGN_OE] visually mimics ॳ [OE]; repaired upstream by DoNotEmit.txt (and by Nisaba) in visual while refused in validation."
+  },
+  {
+    "id": "dne18_vowel_0905_093b",
+    "cps": "0905 093B",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Indic_Vowel_Letter अ [A] + ◌ऻ [SIGN_OOE] visually mimics ॴ [OOE]; repaired upstream by DoNotEmit.txt (and by Nisaba) in visual while refused in validation."
+  },
+  {
+    "id": "dne18_vowel_0906_093a",
+    "cps": "0906 093A",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Indic_Vowel_Letter आ [AA] + ◌ऺ [SIGN_OE] visually mimics ॴ [OOE]; repaired upstream by DoNotEmit.txt (and by Nisaba) in visual while refused in validation."
+  },
+  {
+    "id": "dne18_vowel_0905_094f",
+    "cps": "0905 094F",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Indic_Vowel_Letter अ [A] + ◌ॏ [SIGN_AW] visually mimics ॵ [AW]; repaired upstream by DoNotEmit.txt (and by Nisaba) in visual while refused in validation."
+  },
+  {
+    "id": "dne18_vowel_0905_0956",
+    "cps": "0905 0956",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Indic_Vowel_Letter अ [A] + ◌ॖ [SIGN_UE] visually mimics ॶ [UE]; repaired upstream by DoNotEmit.txt (and by Nisaba) in visual while refused in validation."
+  },
+  {
+    "id": "dne18_vowel_0905_0957",
+    "cps": "0905 0957",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Indic_Vowel_Letter अ [A] + ◌ॗ [SIGN_UUE] visually mimics ॷ [UUE]; repaired upstream by DoNotEmit.txt (and by Nisaba) in visual while refused in validation."
+  },
+  {
+    "id": "dne18_conjunct_0915_094d_091a_094d_200d_093e",
+    "cps": "0915 094D 091A 094D 200D 093E",
+    "source": "Proposal §4.1.B / UCD DoNotEmit.txt",
+    "category": "Visual spoofs (stem reconstruction)",
+    "note": "Conjunct stem spoof क [KA] + ◌् [VIRAMA] + च [CA] + ◌् [VIRAMA] + ZWJ + ◌ा [SIGN_AA] visually matches क्च [KA VIRAMA CA]; repaired in Proposal and Nisaba visual and refused in validation."
+  },
+  {
+    "id": "dne18_conjunct_0915_094d_0937_094d_093e",
+    "cps": "0915 094D 0937 094D 093E",
+    "source": "Proposal §4.1.B / UCD DoNotEmit.txt",
+    "category": "Visual spoofs (stem reconstruction)",
+    "note": "Conjunct stem spoof क [KA] + ◌् [VIRAMA] + ष [SSA] + ◌् [VIRAMA] + ◌ा [SIGN_AA] visually matches क्ष [KA VIRAMA SSA]; repaired in Proposal and Nisaba visual and refused in validation."
+  },
+  {
+    "id": "dne18_conjunct_0915_094d_0937_094d_200d_093e",
+    "cps": "0915 094D 0937 094D 200D 093E",
+    "source": "Proposal §4.1.B / UCD DoNotEmit.txt",
+    "category": "Visual spoofs (stem reconstruction)",
+    "note": "Conjunct stem spoof क [KA] + ◌् [VIRAMA] + ष [SSA] + ◌् [VIRAMA] + ZWJ + ◌ा [SIGN_AA] visually matches क्ष [KA VIRAMA SSA]; repaired in Proposal and Nisaba visual and refused in validation."
+  },
+  {
+    "id": "dne18_conjunct_0924_094d_0924_094d_200d_093e",
+    "cps": "0924 094D 0924 094D 200D 093E",
+    "source": "Proposal §4.1.B / UCD DoNotEmit.txt",
+    "category": "Visual spoofs (stem reconstruction)",
+    "note": "Conjunct stem spoof त [TA] + ◌् [VIRAMA] + त [TA] + ◌् [VIRAMA] + ZWJ + ◌ा [SIGN_AA] visually matches त्त [TA VIRAMA TA]; repaired in Proposal and Nisaba visual and refused in validation."
+  },
+  {
+    "id": "dne18_conjunct_0928_094d_0924_094d_200d_093e",
+    "cps": "0928 094D 0924 094D 200D 093E",
+    "source": "Proposal §4.1.B / UCD DoNotEmit.txt",
+    "category": "Visual spoofs (stem reconstruction)",
+    "note": "Conjunct stem spoof न [NA] + ◌् [VIRAMA] + त [TA] + ◌् [VIRAMA] + ZWJ + ◌ा [SIGN_AA] visually matches न्त [NA VIRAMA TA]; repaired in Proposal and Nisaba visual and refused in validation."
+  },
+  {
+    "id": "dne18_vowel_0985_09be",
+    "cps": "0985 09BE",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Indic_Vowel_Letter অ [BENGALI_LETTER_A] + ◌া [BENGALI_VOWEL_SIGN_AA] visually mimics আ [BENGALI_LETTER_AA]; rewritten by that script's DoNotEmit.txt table (no-op under Devanagari-scoped rulesets) and refused in validation (the bundled und_Deva.Nisaba.xml port is Devanagari-only)."
+  },
+  {
+    "id": "dne18_vowel_098b_09c3",
+    "cps": "098B 09C3",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Indic_Vowel_Letter ঋ [BENGALI_LETTER_VOCALIC_R] + ◌ৃ [BENGALI_VOWEL_SIGN_VOCALIC_R] visually mimics ৠ [BENGALI_LETTER_VOCALIC_RR]; rewritten by that script's DoNotEmit.txt table (no-op under Devanagari-scoped rulesets) and refused in validation (the bundled und_Deva.Nisaba.xml port is Devanagari-only)."
+  },
+  {
+    "id": "dne18_vowel_098c_09e2",
+    "cps": "098C 09E2",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Indic_Vowel_Letter ঌ [BENGALI_LETTER_VOCALIC_L] + ◌ৢ [BENGALI_VOWEL_SIGN_VOCALIC_L] visually mimics ৡ [BENGALI_LETTER_VOCALIC_LL]; rewritten by that script's DoNotEmit.txt table (no-op under Devanagari-scoped rulesets) and refused in validation (the bundled und_Deva.Nisaba.xml port is Devanagari-only)."
+  },
+  {
+    "id": "dne18_vowel_0a73_0a41",
+    "cps": "0A73 0A41",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Indic_Vowel_Letter ੳ [GURMUKHI_URA] + ◌ੁ [GURMUKHI_VOWEL_SIGN_U] visually mimics ਉ [GURMUKHI_LETTER_U]; rewritten by that script's DoNotEmit.txt table (no-op under Devanagari-scoped rulesets) and refused in validation (the bundled und_Deva.Nisaba.xml port is Devanagari-only)."
+  },
+  {
+    "id": "dne18_vowel_0d09_0d57",
+    "cps": "0D09 0D57",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Indic_Vowel_Letter ഉ [MALAYALAM_LETTER_U] + ◌ൗ [MALAYALAM_AU_LENGTH_MARK] visually mimics ഊ [MALAYALAM_LETTER_UU]; rewritten by that script's DoNotEmit.txt table (no-op under Devanagari-scoped rulesets) and refused in validation (the bundled und_Deva.Nisaba.xml port is Devanagari-only)."
+  },
+  {
+    "id": "dne18_discouraged_0953",
+    "cps": "0915 0953",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Discouraged Devanagari accent ◌॓ [DEVANAGARI_GRAVE_ACCENT] on क [KA] prefers ◌̀ [COMBINING_GRAVE_ACCENT] and fails validation grammars."
+  },
+  {
+    "id": "dne18_discouraged_0954",
+    "cps": "0915 0954",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Discouraged Devanagari accent ◌॔ [DEVANAGARI_ACUTE_ACCENT] on क [KA] prefers ◌́ [COMBINING_ACUTE_ACCENT] and fails validation grammars."
+  },
+  {
+    "id": "dne18_stem_0917_094d_200d_093e",
+    "cps": "0917 094D 200D 093E",
+    "source": "Proposal §4.1.B / UCD DoNotEmit.txt",
+    "category": "Visual spoofs (stem reconstruction)",
+    "note": "Right-stem spoof ग्‍ा [GA VIRAMA ZWJ SIGN_AA] visually fuses into ग [GA]; repaired in Proposal and Nisaba visual and refused in validation."
+  },
+  {
+    "id": "dne18_stem_091a_094d_200d_093e",
+    "cps": "091A 094D 200D 093E",
+    "source": "Proposal §4.1.B / UCD DoNotEmit.txt",
+    "category": "Visual spoofs (stem reconstruction)",
+    "note": "Right-stem spoof च्‍ा [CA VIRAMA ZWJ SIGN_AA] visually fuses into च [CA]; repaired in Proposal and Nisaba visual and refused in validation."
+  },
+  {
+    "id": "dne18_stem_0924_094d_200d_093e",
+    "cps": "0924 094D 200D 093E",
+    "source": "Proposal §4.1.B / UCD DoNotEmit.txt",
+    "category": "Visual spoofs (stem reconstruction)",
+    "note": "Right-stem spoof त्‍ा [TA VIRAMA ZWJ SIGN_AA] visually fuses into त [TA]; repaired in Proposal and Nisaba visual and refused in validation."
+  },
+  {
+    "id": "dne18_stem_0937_094d_200d_093e",
+    "cps": "0937 094D 200D 093E",
+    "source": "Proposal §4.1.B / UCD DoNotEmit.txt",
+    "category": "Visual spoofs (stem reconstruction)",
+    "note": "Right-stem spoof ष्‍ा [SSA VIRAMA ZWJ SIGN_AA] visually fuses into ष [SSA]; repaired in Proposal and Nisaba visual and refused in validation."
+  },
+  {
+    "id": "dne18_stem_0928_093c_094d_200d_093e",
+    "cps": "0928 093C 094D 200D 093E",
+    "source": "Proposal §4.1.B / UCD DoNotEmit.txt",
+    "category": "Visual spoofs (stem reconstruction)",
+    "note": "Right-stem spoof ऩ्‍ा [NA NUKTA VIRAMA ZWJ SIGN_AA] visually fuses into ऩ [NNNA]; repaired in Proposal and Nisaba visual and refused in validation."
+  },
+  {
+    "id": "dne18_stem_097b_094d_200d_093e",
+    "cps": "097B 094D 200D 093E",
+    "source": "Proposal §4.1.B / UCD DoNotEmit.txt",
+    "category": "Visual spoofs (stem reconstruction)",
+    "note": "Right-stem spoof ॻ्‍ा [GGA VIRAMA ZWJ SIGN_AA] visually fuses into ॻ [GGA]; repaired in Proposal and Nisaba visual and refused in validation."
+  },
+  {
+    "id": "cdac_ka_093e_0945",
+    "cps": "0915 093E 0945",
+    "source": "C-DAC DoNotEmit Submission",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "C-DAC split-matra candidate क [KA] + ◌ा [SIGN_AA] + ◌ॅ [SIGN_CANDRA_E] visually mimics क [KA] + ◌ॉ [SIGN_CANDRA_O]; rewritten by Nisaba visual and fails validation."
+  },
+  {
+    "id": "cdac_bare_0945_093e",
+    "cps": "0945 093E",
+    "source": "C-DAC DoNotEmit Submission",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "C-DAC DoNotEmit candidate ◌ॅ [SIGN_CANDRA_E] + ◌ा [SIGN_AA] targets ◌ॉ [SIGN_CANDRA_O]; rewritten by Nisaba visual and refused as bare marks or trailing joiner in validation."
+  },
+  {
+    "id": "cdac_ka_0945_093e",
+    "cps": "0915 0945 093E",
+    "source": "C-DAC DoNotEmit Submission",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "C-DAC split-matra candidate क [KA] + ◌ॅ [SIGN_CANDRA_E] + ◌ा [SIGN_AA] visually mimics क [KA] + ◌ॉ [SIGN_CANDRA_O]; rewritten by Nisaba visual and fails validation."
+  },
+  {
+    "id": "cdac_ka_093e_0946",
+    "cps": "0915 093E 0946",
+    "source": "C-DAC DoNotEmit Submission",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "C-DAC split-matra candidate क [KA] + ◌ा [SIGN_AA] + ◌ॆ [SIGN_SHORT_E] visually mimics क [KA] + ◌ॊ [SIGN_SHORT_O]; rewritten by Nisaba visual and fails validation."
+  },
+  {
+    "id": "cdac_ka_0946_093e",
+    "cps": "0915 0946 093E",
+    "source": "C-DAC DoNotEmit Submission",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "C-DAC split-matra candidate क [KA] + ◌ॆ [SIGN_SHORT_E] + ◌ा [SIGN_AA] visually mimics क [KA] + ◌ॊ [SIGN_SHORT_O]; rewritten by Nisaba visual and fails validation."
+  },
+  {
+    "id": "cdac_bare_093e_0947",
+    "cps": "093E 0947",
+    "source": "C-DAC DoNotEmit Submission",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "C-DAC DoNotEmit candidate ◌ा [SIGN_AA] + ◌े [SIGN_E] targets ◌ो [SIGN_O]; rewritten by Nisaba visual and refused as bare marks or trailing joiner in validation."
+  },
+  {
+    "id": "cdac_ka_093e_0947",
+    "cps": "0915 093E 0947",
+    "source": "C-DAC DoNotEmit Submission",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "C-DAC split-matra candidate क [KA] + ◌ा [SIGN_AA] + ◌े [SIGN_E] visually mimics क [KA] + ◌ो [SIGN_O]; rewritten by Nisaba visual and fails validation."
+  },
+  {
+    "id": "cdac_ka_0947_093e",
+    "cps": "0915 0947 093E",
+    "source": "C-DAC DoNotEmit Submission",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "C-DAC split-matra candidate क [KA] + ◌े [SIGN_E] + ◌ा [SIGN_AA] visually mimics क [KA] + ◌ो [SIGN_O]; rewritten by Nisaba visual and fails validation."
+  },
+  {
+    "id": "cdac_ka_093e_0948",
+    "cps": "0915 093E 0948",
+    "source": "C-DAC DoNotEmit Submission",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "C-DAC split-matra candidate क [KA] + ◌ा [SIGN_AA] + ◌ै [SIGN_AI] visually mimics क [KA] + ◌ौ [SIGN_AU]; rewritten by Nisaba visual and fails validation."
+  },
+  {
+    "id": "cdac_ka_0948_093e",
+    "cps": "0915 0948 093E",
+    "source": "C-DAC DoNotEmit Submission",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "C-DAC split-matra candidate क [KA] + ◌ै [SIGN_AI] + ◌ा [SIGN_AA] visually mimics क [KA] + ◌ौ [SIGN_AU]; rewritten by Nisaba visual and fails validation."
+  },
+  {
+    "id": "cdac_ka_093e_0947_0947",
+    "cps": "0915 093E 0947 0947",
+    "source": "C-DAC DoNotEmit Submission",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "C-DAC split-matra candidate क [KA] + ◌ा [SIGN_AA] + ◌े [SIGN_E] + ◌े [SIGN_E] visually mimics क [KA] + ◌ौ [SIGN_AU]; collapses adjacent ◌े [SIGN_E] first in Nisaba (forming को [KA SIGN_O]) rather than forming C-DAC's target and fails validation."
+  },
+  {
+    "id": "cdac_ka_0947_093e_0947",
+    "cps": "0915 0947 093E 0947",
+    "source": "C-DAC DoNotEmit Submission",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "C-DAC split-matra candidate क [KA] + ◌े [SIGN_E] + ◌ा [SIGN_AA] + ◌े [SIGN_E] visually mimics क [KA] + ◌ौ [SIGN_AU]; rewritten → कोे [KA SIGN_O SIGN_E] in Nisaba (merging ◌े [SIGN_E] + ◌ा [SIGN_AA] as ◌ो [SIGN_O] while leaving trailing ◌े [SIGN_E]) rather than forming C-DAC's target and fails validation."
+  },
+  {
+    "id": "cdac_ka_0947_0947_093e",
+    "cps": "0915 0947 0947 093E",
+    "source": "C-DAC DoNotEmit Submission",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "C-DAC split-matra candidate क [KA] + ◌े [SIGN_E] + ◌े [SIGN_E] + ◌ा [SIGN_AA] visually mimics क [KA] + ◌ौ [SIGN_AU]; collapses adjacent ◌े [SIGN_E] first in Nisaba (forming को [KA SIGN_O]) rather than forming C-DAC's target and fails validation."
+  },
+  {
+    "id": "cdac_ka_093e_0946_0946",
+    "cps": "0915 093E 0946 0946",
+    "source": "C-DAC DoNotEmit Submission",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "C-DAC split-matra candidate क [KA] + ◌ा [SIGN_AA] + ◌ॆ [SIGN_SHORT_E] + ◌ॆ [SIGN_SHORT_E] visually mimics क [KA] + ◌ॏ [SIGN_AW]; collapses adjacent ◌ॆ [SIGN_SHORT_E] first in Nisaba (forming कॊ [KA SIGN_SHORT_O]) rather than forming C-DAC's target and fails validation."
+  },
+  {
+    "id": "cdac_ka_0946_093e_0946",
+    "cps": "0915 0946 093E 0946",
+    "source": "C-DAC DoNotEmit Submission",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "C-DAC split-matra candidate क [KA] + ◌ॆ [SIGN_SHORT_E] + ◌ा [SIGN_AA] + ◌ॆ [SIGN_SHORT_E] visually mimics क [KA] + ◌ॏ [SIGN_AW]; rewritten → कॊॆ [KA SIGN_SHORT_O SIGN_SHORT_E] in Nisaba (merging ◌ॆ [SIGN_SHORT_E] + ◌ा [SIGN_AA] as ◌ॊ [SIGN_SHORT_O] while leaving trailing ◌ॆ [SIGN_SHORT_E]) rather than forming C-DAC's target and fails validation."
+  },
+  {
+    "id": "cdac_ka_0946_0946_093e",
+    "cps": "0915 0946 0946 093E",
+    "source": "C-DAC DoNotEmit Submission",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "C-DAC split-matra candidate क [KA] + ◌ॆ [SIGN_SHORT_E] + ◌ॆ [SIGN_SHORT_E] + ◌ा [SIGN_AA] visually mimics क [KA] + ◌ॏ [SIGN_AW]; collapses adjacent ◌ॆ [SIGN_SHORT_E] first in Nisaba (forming कॊ [KA SIGN_SHORT_O]) rather than forming C-DAC's target and fails validation."
+  },
+  {
+    "id": "cdac_ka_093e_093a",
+    "cps": "0915 093E 093A",
+    "source": "C-DAC DoNotEmit Submission",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "C-DAC split-matra candidate क [KA] + ◌ा [SIGN_AA] + ◌ऺ [SIGN_OE] visually mimics क [KA] + ◌ऻ [SIGN_OOE]; rewritten by Nisaba visual and fails validation."
+  },
+  {
+    "id": "cdac_ka_093a_093e",
+    "cps": "0915 093A 093E",
+    "source": "C-DAC DoNotEmit Submission",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "C-DAC split-matra candidate क [KA] + ◌ऺ [SIGN_OE] + ◌ा [SIGN_AA] visually mimics क [KA] + ◌ऻ [SIGN_OOE]; rewritten by Nisaba visual and fails validation."
+  },
+  {
+    "id": "cdac_bare_0902_0945",
+    "cps": "0902 0945",
+    "source": "C-DAC DoNotEmit Submission",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "C-DAC DoNotEmit candidate ◌ं [ANUSVARA] + ◌ॅ [SIGN_CANDRA_E] targets ◌ँ [CANDRABINDU]; rewritten by Nisaba visual and refused as bare marks or trailing joiner in validation."
+  },
+  {
+    "id": "nisaba_precomp_dddha_bade",
+    "cps": "092C 095C 0947",
+    "source": "Google Nisaba",
+    "category": "Repertoire & language narrowing",
+    "note": "Precomposed ड़ [DDDHA] in बड़े decomposes via mandatory NFC to ड + ◌़ [DDA NUKTA] and passes NFC-first validation (unlike raw Nisaba)."
+  },
+  {
+    "id": "nisaba_precomp_rha_padhai",
+    "cps": "092A 095D 093E 0908",
+    "source": "Google Nisaba",
+    "category": "Repertoire & language narrowing",
+    "note": "Precomposed ढ़ [RHA] in पढ़ाई fires Nisaba's explicit NFC rule in visual and decomposes via NFC to पढ़ाई [PA DDHA NUKTA SIGN_AA II] in validation."
+  },
+  {
+    "id": "nisaba_precomp_qa_qila",
+    "cps": "0958 093F 0932 093E",
+    "source": "Google Nisaba",
+    "category": "Repertoire & language narrowing",
+    "note": "Precomposed क़ [QA] in क़िला fires Nisaba's explicit NFC rule in visual and decomposes under NFC to क़िला [KA NUKTA SIGN_I LA SIGN_AA], passing Proposal validation while refused by AKSHAR."
+  },
+  {
+    "id": "nisaba_precomp_khha_khat",
+    "cps": "0959 0924",
+    "source": "Google Nisaba",
+    "category": "Repertoire & language narrowing",
+    "note": "Precomposed ख़ [KHHA] in ख़त fires Nisaba's explicit NFC rule in visual and decomposes under NFC to ख़त [KHA NUKTA TA], passing Proposal validation while refused by AKSHAR."
+  },
+  {
+    "id": "nisaba_precomp_ghha_ghalat",
+    "cps": "095A 0932 0924",
+    "source": "Google Nisaba",
+    "category": "Repertoire & language narrowing",
+    "note": "Precomposed ग़ [GHHA] in ग़लत fires Nisaba's explicit NFC rule in visual and decomposes under NFC to ग़लत [GA NUKTA LA TA], passing Proposal validation while refused by AKSHAR."
+  },
+  {
+    "id": "nisaba_precomp_za_zamin",
+    "cps": "095B 092E 0940 0928",
+    "source": "Google Nisaba",
+    "category": "Repertoire & language narrowing",
+    "note": "Precomposed ज़ [ZA] in ज़मीन fires Nisaba's explicit NFC rule in visual and decomposes under NFC to ज़मीन [JA NUKTA MA SIGN_II NA], passing Proposal validation while refused by AKSHAR."
+  },
+  {
+    "id": "nisaba_precomp_fa_fasal",
+    "cps": "095E 0938 0932",
+    "source": "Google Nisaba",
+    "category": "Repertoire & language narrowing",
+    "note": "Precomposed फ़ [FA] in फ़सल fires Nisaba's explicit NFC rule in visual and decomposes under NFC to फ़सल [PHA NUKTA SA LA], passing Proposal validation while refused by AKSHAR."
+  },
+  {
+    "id": "nisaba_precomp_yya_yah",
+    "cps": "095F 0939",
+    "source": "Google Nisaba",
+    "category": "Repertoire & language narrowing",
+    "note": "Precomposed य़ [YYA] in य़ह fires Nisaba's explicit NFC rule in visual and decomposes under NFC to य़ह [YA NUKTA HA], passing und_Deva and hi_Deva while refused by mr_Deva, sat_Deva, ICANN LGR-5, and AKSHAR."
+  },
+  {
+    "id": "nisaba_decomp_na_nukta",
+    "cps": "0928 093C",
+    "source": "Google Nisaba",
+    "category": "Repertoire & language narrowing",
+    "note": "Decomposed न + ◌़ [NA NUKTA] composes to ऩ [NNNA] in Nisaba visual (accepted by und_Deva and hi_Deva, refused by mr_Deva and LGR-5)."
+  },
+  {
+    "id": "nisaba_decomp_ra_nukta",
+    "cps": "0930 093C 094D 092F",
+    "source": "Google Nisaba",
+    "category": "Repertoire & language narrowing",
+    "note": "Decomposed र + ◌़ + ◌् + य [RA NUKTA VIRAMA YA] composes via NFC to Marathi ऱ्य [RRA VIRAMA YA] (valid in mr_Deva, LGR-5, and Nisaba)."
+  },
+  {
+    "id": "nisaba_decomp_lla_nukta",
+    "cps": "0933 093C",
+    "source": "Google Nisaba",
+    "category": "Repertoire & language narrowing",
+    "note": "Decomposed ळ + ◌़ [LLA NUKTA] composes to Dravidian ऴ [LLLA] under NFC, passing und_Deva and hi_Deva while failing mr_Deva and ICANN LGR-5."
+  },
+  {
+    "id": "nisaba_dedup_uu",
+    "cps": "0915 0942 0942",
+    "source": "Google Nisaba",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "Doubled matra कूू [KA SIGN_UU SIGN_UU] collapses to कू [KA SIGN_UU] in Nisaba mark-deduplication while Proposal visual preserves invalid double matras."
+  },
+  {
+    "id": "nisaba_dedup_candrabindu",
+    "cps": "0915 0901 0901",
+    "source": "Google Nisaba",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "Doubled candrabindu कँँ [KA CANDRABINDU CANDRABINDU] collapses to कँ [KA CANDRABINDU] in Nisaba visual and fails every validation grammar."
+  },
+  {
+    "id": "nisaba_dedup_anusvara",
+    "cps": "0915 0902 0902",
+    "source": "Google Nisaba",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "Doubled anusvara कंं [KA ANUSVARA ANUSVARA] collapses to कं [KA ANUSVARA] in Nisaba visual and fails every validation grammar."
+  },
+  {
+    "id": "nisaba_combining_candrabindu",
+    "cps": "0915 0310",
+    "source": "Google Nisaba",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "Cross-script Latin combining candrabindu ◌̐ [COMBINING_CANDRABINDU] on क [KA] rewrites to कँ [KA CANDRABINDU] in Nisaba visual and fails Devanagari grammars."
+  },
+  {
+    "id": "nisaba_zwj_split_aa",
+    "cps": "0905 200D 093E",
+    "source": "Google Nisaba",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "Joiner-split vowel अ + ZWJ + ◌ा [A ZWJ SIGN_AA] rewrites to आ [AA] in both Nisaba visual and Proposal visual (where <visual> strips ZWJ to अा [A SIGN_AA] and the post-block DoNotEmit.txt pass per §5 folds 0905 093E to आ [AA])."
+  },
+  {
+    "id": "nisaba_three_piece_o",
+    "cps": "0905 093E 0947",
+    "source": "Google Nisaba",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "Three-piece vowel अ + ◌ा + ◌े [A SIGN_AA SIGN_E] rewrites to ओ [O] in Nisaba Partition 1 and fails every validation grammar."
+  },
+  {
+    "id": "nisaba_candra_o_anusvara",
+    "cps": "0911 0902",
+    "source": "Google Nisaba",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "Valid Hindi ऑं [CANDRA_O ANUSVARA] is rewritten by Nisaba visual to आँ [AA CANDRABINDU], whereas Proposal visual leaves ऑं [CANDRA_O ANUSVARA] unchanged."
+  },
+  {
+    "id": "nisaba_sign_candra_o_anusvara",
+    "cps": "0915 0949 0902",
+    "source": "Google Nisaba",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "Valid syllable कॉं [KA SIGN_CANDRA_O ANUSVARA] is rewritten by Nisaba visual to काँ [KA SIGN_AA CANDRABINDU] yet preserved intact by Proposal visual."
+  },
+  {
+    "id": "nisaba_swap_anusvara_e",
+    "cps": "0915 0902 0947",
+    "source": "Google Nisaba",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "Misordered कंे [KA ANUSVARA SIGN_E] swaps to कें [KA SIGN_E ANUSVARA] in Nisaba visual and fails every validation grammar."
+  },
+  {
+    "id": "nisaba_overshadow_e_i",
+    "cps": "0915 0947 093F",
+    "source": "Google Nisaba",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "Sequence केि [KA SIGN_E SIGN_I] drops ◌े [SIGN_E] to कि [KA SIGN_I] in Nisaba visual and fails every validation grammar."
+  },
+  {
+    "id": "nisaba_overshadow_o_e",
+    "cps": "0915 094B 0947",
+    "source": "Google Nisaba",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "Redundant कोे [KA SIGN_O SIGN_E] collapses to को [KA SIGN_O] in Nisaba visual and fails every validation grammar."
+  },
+  {
+    "id": "nisaba_reph_vocalic_r",
+    "cps": "0930 094D 090B",
+    "source": "Google Nisaba",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "Sanskrit repha + vocalic R र + ◌् + ऋ [RA VIRAMA VOCALIC_R] passes und_Deva, hi_Deva, and mr_Deva validation, rewrites to रृ [RA SIGN_VOCALIC_R] in Nisaba visual, and fails sat_Deva, AKSHAR, and ICANN LGR-5 WLE 7."
+  },
+  {
+    "id": "nisaba_virama_nukta_order",
+    "cps": "0916 094D 093C 093E",
+    "source": "Google Nisaba",
+    "category": "Visual spoofs (stem reconstruction)",
+    "note": "Non-NFC ख + ◌् + ◌़ + ◌ा [KHA VIRAMA NUKTA SIGN_AA] reorders via NFC to reconstruct ख़ [KHA NUKTA] in Proposal vs left un-reconstructed in Nisaba."
+  },
+  {
+    "id": "nisaba_vedic_jihvamuliya",
+    "cps": "1CF5",
+    "source": "Google Nisaba",
+    "category": "Repertoire & language narrowing",
+    "note": "Vedic standalone ᳵ [VEDIC_JIHVAMULIYA] passes Nisaba's standalone inventory yet fails Proposal, AKSHAR, and ICANN LGR-5."
+  },
+  {
+    "id": "nisaba_global_joiner_strip",
+    "cps": "0061 200D 0062",
+    "source": "Google Nisaba",
+    "category": "Joiners & <keep> exceptions",
+    "note": "Non-Devanagari sequence a + ZWJ + b loses ZWJ under Nisaba's global clean_joiner while Proposal scopes joiner stripping to Devanagari neighbors."
+  },
+  {
+    "id": "cdac_hans_anusvara_candra",
+    "cps": "0939 0902 0945 0938",
+    "source": "C-DAC DoNotEmit Submission",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "Word हंॅस with ◌ं + ◌ॅ [ANUSVARA SIGN_CANDRA_E] visually forges हँस [HA CANDRABINDU SA]; repaired by Nisaba visual and refused across validation grammars."
+  },
+  {
+    "id": "lgr_leading_anusvara",
+    "cps": "0902 0915",
+    "source": "ICANN RZ-LGR-5 Devanagari",
+    "category": "ICANN LGR-5 WLE rules",
+    "note": "Leading anusvara ◌ं [ANUSVARA] in ◌ंक triggers MSR-5 leading-combining-mark <reject> in ICANN LGR-5 and fails <accept> in Proposal grammars."
+  },
+  {
+    "id": "lgr_wle1_a_nukta_invalid",
+    "cps": "0905 093C",
+    "source": "ICANN RZ-LGR-5 Devanagari",
+    "category": "ICANN LGR-5 WLE rules",
+    "note": "Sequence अ़ [A NUKTA] fails ICANN LGR-5 WLE 1 (अ [A] is outside Santali V1) yet passes Nisaba via coda ◌़ [NUKTA]."
+  },
+  {
+    "id": "lgr_wle1_cha_nukta_valid",
+    "cps": "091B 093C",
+    "source": "ICANN RZ-LGR-5 Devanagari",
+    "category": "ICANN LGR-5 WLE rules",
+    "note": "Kashmiri छ़ [CHA NUKTA] passes ICANN LGR-5 class C1, pan-Devanagari und_Deva, and Nisaba (coda ◌़ [NUKTA]), while failing hi_Deva, mr_Deva, sat_Deva, and AKSHAR."
+  },
+  {
+    "id": "lgr_wle1_ku_nukta_invalid",
+    "cps": "0915 0941 093C",
+    "source": "ICANN RZ-LGR-5 Devanagari",
+    "category": "ICANN LGR-5 WLE rules",
+    "note": "Sequence कु़ [KA SIGN_U NUKTA] fails ICANN LGR-5 WLE 1 (◌ु [SIGN_U] is outside M1) and Proposal, yet passes Nisaba coda ◌़ [NUKTA]."
+  },
+  {
+    "id": "lgr_wle2_santali_nukta_halant",
+    "cps": "0906 093C 094D",
+    "source": "ICANN RZ-LGR-5 Devanagari",
+    "category": "ICANN LGR-5 WLE rules",
+    "note": "Sequence आ़् [AA NUKTA VIRAMA] triggers ICANN LGR-5 WLE 2 because ◌् [VIRAMA] follows a vowel nukta rather than C or CN."
+  },
+  {
+    "id": "lgr_wle3_santali_nukta_matra",
+    "cps": "0906 093C 093E",
+    "source": "ICANN RZ-LGR-5 Devanagari",
+    "category": "ICANN LGR-5 WLE rules",
+    "note": "Sequence आ़ा [AA NUKTA SIGN_AA] triggers ICANN LGR-5 WLE 3 because matra ◌ा [SIGN_AA] follows a vowel nukta rather than C or CN."
+  },
+  {
+    "id": "lgr_wle5_santali_nukta_anusvara",
+    "cps": "0906 093C 0902",
+    "source": "ICANN RZ-LGR-5 Devanagari",
+    "category": "ICANN LGR-5 WLE rules",
+    "note": "Santali nasalized आ़ं [AA NUKTA ANUSVARA] passes ICANN LGR-5 WLE 5 (◌ं [ANUSVARA] after N) while failing und_Deva and Nisaba (which takes one coda mark, and ◌़ [NUKTA] is already one)."
+  },
+  {
+    "id": "lgr_wle4_halant_visarga",
+    "cps": "0915 094D 0903",
+    "source": "ICANN RZ-LGR-5 Devanagari",
+    "category": "ICANN LGR-5 WLE rules",
+    "note": "Sequence क्ः [KA VIRAMA VISARGA] places visarga ◌ः [VISARGA] after ◌् [VIRAMA], failing ICANN LGR-5 WLE 4 and every akshara grammar."
+  },
+  {
+    "id": "lgr_wle6_halant_candrabindu",
+    "cps": "0915 094D 0901",
+    "source": "ICANN RZ-LGR-5 Devanagari",
+    "category": "ICANN LGR-5 WLE rules",
+    "note": "Sequence क्ँ [KA VIRAMA CANDRABINDU] places candrabindu ◌ँ [CANDRABINDU] after ◌् [VIRAMA], failing ICANN LGR-5 WLE 6 and every akshara grammar."
+  },
+  {
+    "id": "lgr_wle7_khao_halant_o",
+    "cps": "0916 093E 094D 0913",
+    "source": "ICANN RZ-LGR-5 Devanagari",
+    "category": "ICANN LGR-5 WLE rules",
+    "note": "Sequence खा्ओ (also AKSHAR Table 20 xiii) triggers ICANN LGR-5 WLE 7 and AKSHAR Clause 12.4(b) while failing <accept> in Proposal grammars."
+  },
+  {
+    "id": "lgr_rra_alone_invalid",
+    "cps": "0931",
+    "source": "ICANN RZ-LGR-5 Devanagari",
+    "category": "ICANN LGR-5 WLE rules",
+    "note": "Standalone ऱ [RRA] passes und_Deva, hi_Deva, mr_Deva, and Nisaba, yet fails sat_Deva, AKSHAR, and ICANN LGR-5 where ऱ [RRA] is admitted only inside ऱ्य and ऱ्ह."
+  },
+  {
+    "id": "lgr_digits_excluded_bharat1",
+    "cps": "092D 093E 0930 0924 0967",
+    "source": "ICANN RZ-LGR-5 Devanagari",
+    "category": "ICANN LGR-5 WLE rules",
+    "note": "Label भारत१ with Devanagari digit १ [DEVANAGARI_DIGIT_ONE] passes Proposal and AKSHAR yet fails Nisaba token acceptor and digit-free ICANN LGR-5."
+  },
+  {
+    "id": "lgr_om_excluded",
+    "cps": "0950",
+    "source": "ICANN RZ-LGR-5 Devanagari",
+    "category": "ICANN LGR-5 WLE rules",
+    "note": "Sacred symbol ॐ [OM] passes Proposal, Nisaba, and AKSHAR as a standalone sign yet is excluded from ICANN LGR-5 root-zone labels."
+  },
+  {
+    "id": "lgr_avagraha_soham",
+    "cps": "0938 094B 093D 0939 092E 094D",
+    "source": "ICANN RZ-LGR-5 Devanagari",
+    "category": "ICANN LGR-5 WLE rules",
+    "note": "Sanskrit सोऽहम् with avagraha ऽ [AVAGRAHA] passes Proposal, Nisaba, and AKSHAR while failing ICANN LGR-5 repertoire."
+  },
+  {
+    "id": "lgr_nnna_excluded",
+    "cps": "0929 0926 0940",
+    "source": "ICANN RZ-LGR-5 Devanagari",
+    "category": "ICANN LGR-5 WLE rules",
+    "note": "Dravidian transcription ऩदी with ऩ [NNNA] passes und_Deva, hi_Deva, and Nisaba while failing mr_Deva, sat_Deva, AKSHAR, and ICANN LGR-5."
+  },
+  {
+    "id": "canonical_eyelash_rra_ra",
+    "cps": "0931 094D 0930",
+    "source": "Proposal Doc & Slides",
+    "category": "Eyelash RA & Marathi",
+    "note": "Canonical eyelash sequence ऱ्र [RRA VIRAMA RA] passes und_Deva, hi_Deva, and mr_Deva validation and stays unchanged in visual (contrasting with legacy र्‍र [RA VIRAMA ZWJ RA])."
+  },
+  {
+    "id": "zwj_contrastive_nna_half",
+    "cps": "0928 094D 200D 0928",
+    "source": "Proposal Doc & Slides",
+    "category": "Joiners & <keep> exceptions",
+    "note": "Contrastive half-form न्‍न [NA VIRAMA ZWJ NA] (distinct from ligature न्न) passes Proposal validation and keeps ZWJ in visual, whereas Nisaba rejects and strips it."
+  },
+  {
+    "id": "zwj_contrastive_ssta_half",
+    "cps": "0937 094D 200D 091F",
+    "source": "Proposal Doc & Slides",
+    "category": "Joiners & <keep> exceptions",
+    "note": "Contrastive half-form ष्‍ट [SSA VIRAMA ZWJ TTA] (distinct from vertical ligature ष्ट) passes Proposal validation and keeps ZWJ in visual."
+  },
+  {
+    "id": "zwj_contrastive_pta_half",
+    "cps": "092A 094D 200D 0924",
+    "source": "Proposal Doc & Slides",
+    "category": "Joiners & <keep> exceptions",
+    "note": "Contrastive half-form प्‍त [PA VIRAMA ZWJ TA] (distinct from fused ligature प्त) passes Proposal validation and keeps ZWJ in visual."
+  },
+  {
+    "id": "reading_nasal_dental_zwj_bindu",
+    "cps": "092C 093F 0928 094D 200D 0926 0941",
+    "source": "Proposal Doc & Slides",
+    "category": "Reading variants (Hindi)",
+    "note": "Attested Hindi half-nasal spelling बिन्‍दु [BA SIGN_I NA VIRAMA ZWJ DA SIGN_U] keeps ZWJ in visual and unifies via dental homorganic-nasal <replace> (NA VIRAMA ZWJ?) to बिंदु [BA SIGN_I ANUSVARA DA SIGN_U] in hi_Deva reading and matching."
+  },
+  {
+    "id": "reading_nasal_palatal_zwj_panch",
+    "cps": "092A 091E 094D 200D 091A",
+    "source": "Proposal Doc & Slides",
+    "category": "Reading variants (Hindi)",
+    "note": "Half-palatal nasal पञ्‍च [PA NYA VIRAMA ZWJ CA] keeps ZWJ in visual and unifies via palatal homorganic-nasal <replace> (NYA VIRAMA ZWJ?) to पंच [PA ANUSVARA CA] in hi_Deva reading and matching."
+  },
+  {
+    "id": "wf_disallowed_nukta_rra",
+    "cps": "0931 093C",
+    "source": "Proposal Doc & Slides",
+    "category": "Repertoire & language narrowing",
+    "note": "Precomposed ऱ [RRA] plus extra ◌़ [NUKTA] in ऱ़ [RRA NUKTA] fails non-nukta-consonant <reject> across und_Deva, hi_Deva, mr_Deva, and sd_Deva, while refused by the word-stream <accept> repertoire in sat_Deva, as well as ICANN LGR-5 and AKSHAR."
+  },
+  {
+    "id": "wf_disallowed_nukta_tta",
+    "cps": "091F 093C",
+    "source": "Proposal Doc & Slides",
+    "category": "Repertoire & language narrowing",
+    "note": "Non-nukta retroflex ट + ◌़ [TTA NUKTA] fails non-nukta-consonant <reject> across und_Deva and all child locales, ICANN LGR-5 WLE 1, and AKSHAR Clause 12.4."
+  },
+  {
+    "id": "sanskrit_repha_vocalic_r_nairrti",
+    "cps": "0928 0948 0930 094D 090B 0924 0940",
+    "source": "Proposal Doc & Slides",
+    "category": "Validation & cluster bounds",
+    "note": "Sanskrit नैर्ऋती with repha र् [RA VIRAMA] on vocalic ऋ [VOCALIC_R] passes und_Deva, hi_Deva, mr_Deva, and Nisaba while failing sat_Deva, AKSHAR, and ICANN LGR-5 WLE 7."
+  },
+  {
+    "id": "sanskrit_final_cluster_ity",
+    "cps": "0907 0924 094D 092F 094D",
+    "source": "Proposal Doc & Slides",
+    "category": "Validation & cluster bounds",
+    "note": "Sanskrit word-final cluster इत्य् [I TA VIRAMA YA VIRAMA] passes und_Deva, mr_Deva, Nisaba, and ICANN LGR-5, while failing hi_Deva (single dead_consonant coda) and AKSHAR."
+  },
+  {
+    "id": "vedic_tones_agnimile",
+    "cps": "0905 0952 0917 094D 0928 093F 092E 0940 0951 0933 0947",
+    "source": "Proposal Doc & Slides",
+    "category": "Santali & Sindhi extensions",
+    "note": "Rigveda 1.1.1 अ॒ग्निमी॑ळे with Vedic tones ◌॒ [ANUDATTA] and ◌॑ [UDATTA] passes und_Deva, hi_Deva, mr_Deva, and sd_Deva, while failing sat_Deva, Nisaba, AKSHAR, and ICANN LGR-5."
+  },
+  {
+    "id": "wf_initial_avagraha_refused",
+    "cps": "093D 092A 093F",
+    "source": "Proposal Doc & Slides",
+    "category": "Validation & cluster bounds",
+    "note": "Word-initial avagraha ऽपि [AVAGRAHA PA SIGN_I] is refused by und_Deva, hi_Deva, AKSHAR, and ICANN LGR-5 (medial सोऽहम् is used in Devanagari), while accepted by Nisaba standalone ऽ."
+  },
+  {
+    "id": "dne18_khanda_ta_09a4_09cd_200d",
+    "cps": "09A4 09CD 200D",
+    "source": "UCD DoNotEmit.txt 17.0",
+    "category": "Visual spoofs (split vowels & marks)",
+    "note": "UCD DoNotEmit Bengali_Khanda_Ta ত [BENGALI_LETTER_TA] + ◌্ [BENGALI_SIGN_VIRAMA] + ZWJ visually mimics ৎ [BENGALI_LETTER_KHANDA_TA]; rewritten by that script's DoNotEmit.txt table (no-op under Devanagari-scoped rulesets) and refused in validation (the bundled und_Deva.Nisaba.xml port is Devanagari-only)."
+  },
+  {
+    "id": "sat_glottal_word",
+    "cps": "0926 093E 097D",
+    "source": "Proposal Doc & Slides",
+    "category": "Validation & cluster bounds",
+    "note": "Santali glottal word दाॽ [DA SIGN_AA GLOTTAL_STOP] passes und_Deva and sat_Deva, while failing hi_Deva, mr_Deva, Nisaba, AKSHAR, and ICANN LGR-5."
+  }
+]

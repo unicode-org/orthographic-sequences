@@ -1,0 +1,70 @@
+<orthography id="Deva" unicodeVersion="17.0">
+  <!-- Source: BIS Draft Indian Standard LITD 20 (26504), "AKSHAR: Coded Character Set and Composition Rules, Language: Hindi"
+       (April 2026 draft prepared by C-DAC for MeitY), Clauses 6–10, 12.1–12.4, 13.1–13.3, and Annex A. -->
+
+  <definitions>
+    <!-- Clause 6, Table 2 Hindi consonants क—न, प—र, ल, व—ह: admits कमल, excludes Marathi ळ [LLA] (बाळ) and eyelash ऱ [RRA] (बऱ्याच) -->
+    <set id="consonant" value="[KA - NA PA - RA LA VA - HA]"/>
+    <!-- Clause 12.4 a) set C1: ड ढ [DDA DDHA] are the ONLY bases allowed before ◌़ [NUKTA] (admits सड़क & पढ़ाई, refuses ज़मानत & फ़ायदा) -->
+    <set id="nukta_base" value="[DDA DDHA]"/>
+    <!-- Tables 2 & 3 independent vowels अ—ऋ, ए—ऑ, ओ औ: admits ऑक्सीजन [ऑ CANDRA_O] and ऋषि, refuses Marathi ॲ [CANDRA_A] and Sanskrit ॠ [VOCALIC_RR] -->
+    <set id="vowel" value="[A - VOCALIC_R E - CANDRA_O O AU]"/>
+    <!-- Tables 2 & 3 matras ◌ा—◌ृ, ◌े—◌ॉ, ◌ो—◌ौ: admits कृपा [◌ृ SIGN_VOCALIC_R] and कॉलेज [◌ॉ SIGN_CANDRA_O], refuses ◌ॅ [SIGN_CANDRA_E] in बॅंक -->
+    <set id="matra" value="[SIGN_AA - SIGN_VOCALIC_R SIGN_E - SIGN_CANDRA_O SIGN_O SIGN_AU]"/>
+    <!-- Table 2 diacritics ◌ँ ◌ं ◌ः [CANDRABINDU—VISARGA], e.g. चाँद, हिंदी, अतः (at most one per syllable, refusing मेंः [MA SIGN_E ANUSVARA VISARGA]) -->
+    <set id="diacritic" value="[CANDRABINDU - VISARGA]"/>
+    <!-- Clause 8, Table 4 joiners ZWNJ and ZWJ, permitted after any C + ◌् (admits क्‌ष, क्‍ष, and even ख्‍क [KHA VIRAMA ZWJ KA]) -->
+    <set id="joiner" value="[ZWNJ ZWJ]"/>
+    <!-- Clause 10, Table 7 standalone symbols, digits, punctuation, and whitespace, e.g. “₹१००।”, ॐ [OM], and ࿕ [RIGHT_FACING_SVASTI_SIGN] -->
+    <set id="standalone" value="[TAB LF CR SPACE - QUOTATION_MARK APOSTROPHE - RIGHT_PARENTHESIS COMMA - SEMICOLON QUESTION_MARK LEFT_SQUARE_BRACKET RIGHT_SQUARE_BRACKET LEFT_CURLY_BRACKET RIGHT_CURLY_BRACKET DANDA DOUBLE_DANDA ZERO - NINE OM INDIAN_RUPEE_SIGN LEFT_SINGLE_QUOTATION_MARK - RIGHT_DOUBLE_QUOTATION_MARK RIGHT_FACING_SVASTI_SIGN]"/>
+
+    <!-- Clause 12.3 a) Full-Cons: nukta_base + ◌़ (ड़ [DDA NUKTA] in सड़क, ढ़ in पढ़ाई) or plain consonant (क in कमल) -->
+    <pattern id="full_consonant" match="nukta_base NUKTA | consonant"/>
+    <!-- Annex A C[N]H[Z] link: plain स् (स्त्री), nukta ड़् (ड़्ग [DDA NUKTA VIRAMA GA]), ZWNJ (क्‌ष), or ZWJ (क्‍ष) -->
+    <pattern id="cons_halant" match="full_consonant VIRAMA joiner?"/>
+    <!-- Clause 12.3 b) 1 to 3 cons_halant links: 1 link क्त, 2 links स्त्र, max 3 links वर्त्स्य (र् + त् + स् before य; 4-link कार्त्स्न्य fails) -->
+    <pattern id="cluster_prefix" match="cons_halant cons_halant? cons_halant?"/>
+    <!-- Vowel marks after a consonant: diacritic alone (◌ं in हंस), matra alone (◌ी in स्त्री), or matra + diacritic (◌े + ◌ं in में) -->
+    <pattern id="vowel_marks" match="diacritic | matra diacritic?"/>
+    <!-- Clause 12.3 c): bare क (full_consonant), हंस (+ diacritic), स्त्री (cluster_prefix + full_consonant + matra), or में (+ matra + diacritic) -->
+    <pattern id="consonant_akshara" match="cluster_prefix? full_consonant vowel_marks?"/>
+    <!-- Clause 12.3 d): bare vowel अ [A] or vowel + diacritic आँ [AA CANDRABINDU] & अं [A ANUSVARA] -->
+    <pattern id="vowel_akshara" match="vowel diacritic?"/>
+    <!-- Sign closing an akshara: ॰ [ABBREVIATION_SIGN] in डॉ॰ or one or more ऽ [AVAGRAHA] in कोऽऽ -->
+    <pattern id="akshara_tail" match="ABBREVIATION_SIGN | AVAGRAHA+"/>
+    <!-- Clause 12.3 syllable: आँ (vowel_akshara), श्री (consonant_akshara), or डॉ॰ [DDA SIGN_CANDRA_O ABBREVIATION_SIGN] and कोऽऽ (akshara_tail) -->
+    <pattern id="akshara" match="vowel_akshara akshara_tail? | consonant_akshara akshara_tail?"/>
+    <!-- Clause 12.3 CH & Table 14 plain consonant + halant: admits जगत् and वाक्, refuses nukta ड़् [CNH] and cluster क्त् [CHCH] -->
+    <pattern id="dead_consonant" match="consonant VIRAMA"/>
+    <!-- Word: कमल (akshara+), साक्षात् (akshara+ dead_consonant), or standalone उत् / क् [KA VIRAMA] (dead_consonant) -->
+    <pattern id="word" match="akshara+ dead_consonant? | dead_consonant"/>
+    <!-- Word followed by one or more standalone separators: “सड़क ” in “सड़क ₹१०।” -->
+    <pattern id="separated_word" match="word standalone+"/>
+  </definitions>
+
+  <validation>
+    <!-- Clause 12.4 a): shields ◌़ [NUKTA] after nukta_base (ड ढ [DDA DDHA] in सड़क & पढ़ाई) -->
+    <keep lookbehind="nukta_base" match="NUKTA"/>
+    <!-- Refuses every unshielded ◌़ [NUKTA], whether at the start of the text (◌़ड) or after another character (ज़मानत [ज + ◌़], फ़िल्म [फ + ◌़], आ़ [आ + ◌़]) -->
+    <reject match="NUKTA"/>
+    <!-- Clause 12.4 b): shields ◌् [VIRAMA] after consonant + optional ◌़ [NUKTA] (क्त, ड़्ग [DDA NUKTA VIRAMA GA]) -->
+    <keep lookbehind="consonant NUKTA?" match="VIRAMA"/>
+    <!-- Refuses every unshielded ◌् [VIRAMA], whether at the start of the text (◌्क) or after vowels/matras/halant (अ् [A VIRAMA], का् [KA SIGN_AA VIRAMA], क््) -->
+    <reject match="VIRAMA"/>
+    <!-- Clause 12.4 c): shields matra after consonant + optional ◌़ [NUKTA] (कृपा, कॉलेज, ड़ा [DDA NUKTA SIGN_AA]) -->
+    <keep lookbehind="consonant NUKTA?" match="matra"/>
+    <!-- Refuses every unshielded matra, whether at the start of the text (◌ाक) or after vowels/matras/halant (आा [AA SIGN_AA], काु [KA SIGN_AA SIGN_U], क्ा) -->
+    <reject match="matra"/>
+    <!-- Clause 12.4 d): shields diacritic after vowel, consonant (+ optional ◌़ [NUKTA]), or matra (आँ, हंस, ड़ं [DDA NUKTA ANUSVARA], में) -->
+    <keep lookbehind="vowel | consonant NUKTA? | matra" match="diacritic"/>
+    <!-- Refuses every unshielded diacritic, whether at the start of the text (◌ंक) or after halant/diacritic (क्ं [KA VIRAMA ANUSVARA], अंः [A ANUSVARA VISARGA]) -->
+    <reject match="diacritic"/>
+    <!-- Clause 12.3 phrase of standalone separators and words: accepts “सड़क ₹१०।” and श्रीमान्‌को, refuses कार्त्स्न्य and बऱ्याच -->
+    <accept match="standalone* separated_word* word?"/>
+  </validation>
+
+  <matching>
+    <!-- Clause 13.1 search/indexing rule: strips both ZWNJ (क्‌ष → क्ष) and ZWJ (क्‍ष → क्ष, प्‍र → प्र) -->
+    <replace match="joiner+"/>
+  </matching>
+</orthography>

@@ -1,0 +1,34 @@
+<orthography id="Deva" unicodeVersion="17.0">
+  <!-- Proposal snippet (§6.1.1 & Slide 24 "Without <keep>: 4 <replace>s + 4 complement <set>s"):
+       manual De Morgan complement expansion without <keep>, scoped to a Devanagari neighborhood
+       (not_ra and not_consonant assume neighboring characters lie in deva_char | [ZWSP - ZWJ] | SPACE,
+       so before ASCII punctuation such as क्‍, [KA VIRAMA ZWJ COMMA] this snippet retains ZWJ whereas <keep> drops it),
+       and which still diverges on प + ZWJ + ◌् + ZWJ + र [PA ZWJ VIRAMA ZWJ RA] by stripping the first ZWJ and forging प्‍र! -->
+
+  <definitions>
+    <!-- Pan-Devanagari consonants क—ह [KA—HA] & ॸ—ॿ [MARWARI_DDA—BBA], e.g. प [PA] and क [KA] -->
+    <set id="consonant" value="[KA - HA MARWARI_DDA - BBA]"/>
+    <!-- Devanagari block ◌ऀ—ॿ [INVERTED_CANDRABINDU—BBA], e.g. प [PA], आ [AA], ◌् [VIRAMA] -->
+    <set id="deva_char" value="[INVERTED_CANDRABINDU - BBA]"/>
+
+    <!-- Devanagari, invisible characters, or SPACE, except र [RA]: क [KA] in ख्‍क or ◌् [VIRAMA] after the first ZWJ in प + ZWJ + ◌् + ZWJ + र -->
+    <set id="not_ra" value="deva_char | [ZWSP - ZWJ] | SPACE - RA"/>
+    <!-- Devanagari characters except ◌् [VIRAMA], e.g. क [KA] in क + ZWJ + र [KA ZWJ RA] -->
+    <set id="deva_non_virama" value="deva_char - VIRAMA"/>
+    <!-- Devanagari, invisible characters, or SPACE, except consonant, e.g. आ [AA] in आ़्‍र [AA NUKTA VIRAMA ZWJ RA] -->
+    <set id="not_consonant" value="deva_char | [ZWSP - ZWJ] | SPACE - consonant"/>
+    <!-- Everything in not_consonant except ◌़ [NUKTA], e.g. आ [AA] in आ्‍र [AA VIRAMA ZWJ RA] -->
+    <set id="not_cons_or_nukta" value="not_consonant - NUKTA"/>
+  </definitions>
+
+  <visual>
+    <!-- Strips ZWJ after deva_char before not_ra or string EDGE: ख्‍क → ख्क, प + ZWJ + ◌् + ZWJ + र → प्‍र, and क्‍ → क् -->
+    <replace lookbehind="deva_char" match="ZWJ" lookahead="not_ra | EDGE"/>
+    <!-- Strips ZWJ after deva_non_virama even before र: क + ZWJ + र [KA ZWJ RA] → कर -->
+    <replace lookbehind="deva_non_virama" match="ZWJ"/>
+    <!-- Strips ZWJ after not_cons_or_nukta + ◌् or at string EDGE before ◌्: ◌् + ZWJ + र → ◌्र and आ्‍र [AA VIRAMA ZWJ RA] → आ्र -->
+    <replace lookbehind="not_cons_or_nukta VIRAMA | EDGE VIRAMA" match="ZWJ"/>
+    <!-- Strips ZWJ after not_consonant + ◌़ + ◌् or at string EDGE before ◌़ + ◌्: ◌़्‍र → ◌़्र and आ़्‍र [AA NUKTA VIRAMA ZWJ RA] → आ़्र -->
+    <replace lookbehind="not_consonant NUKTA VIRAMA | EDGE NUKTA VIRAMA" match="ZWJ"/>
+  </visual>
+</orthography>

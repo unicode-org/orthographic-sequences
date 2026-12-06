@@ -1,0 +1,61 @@
+<orthography id="hi" parent="Deva">
+  <!-- Modern Standard Hindi (hi_Deva.xml), inheriting pan-Devanagari und_Deva.xml:
+       narrows repertoire & cluster depth, folds homorganic nasals & constrained candrabindu in reading, and folds loanword nukta & final halant in matching. -->
+
+  <definitions>
+    <!-- Hindi consonants: drops Sindhi implosives & Marwari extensions ॸ—ॿ [MARWARI_DDA—BBA]; retains क—ह including ऱ [RRA] and ळ [LLA] -->
+    <set id="consonant" value="consonant - [MARWARI_DDA - BBA]"/>
+    <!-- Hindi nukta bases क ख ग ज ड ढ फ य [KA—GA, JA, DDA—DDHA, PHA, YA] (क़लम, ख़बर, ग़लत, ज़मीन, सड़क, पढ़ाई, फ़िल्म, य़); drops Kashmiri च छ [CA CHA] and झ [JHA] -->
+    <set id="nukta_consonant" value="nukta_consonant - [CA CHA JHA]"/>
+    <!-- Hindi independent vowels अ—ऋ, ऍ, ए—ऑ, ओ—औ: admits औरत and ऑक्सीजन [ऑ CANDRA_O]; drops Dravidian ऎ ऒ, vocalic ऌ ॠ ॡ, Marathi ॲ [CANDRA_A], Kashmiri ॳ—ॷ -->
+    <set id="independent_vowel" value="independent_vowel - [SHORT_A VOCALIC_L SHORT_E SHORT_O VOCALIC_RR VOCALIC_LL CANDRA_A - UUE]"/>
+    <!-- Hindi vowel signs ◌ा—◌ृ, ◌ॅ, ◌े—◌ॉ, ◌ो—◌ौ: admits कृपा [◌ृ SIGN_VOCALIC_R] and कॉलेज [◌ॉ SIGN_CANDRA_O]; drops archaic/regional ◌ऺ ◌ऻ ◌ॄ ◌ॆ ◌ॊ ◌ॎ ◌ॏ ◌ॕ—◌ॗ ◌ॢ ◌ॣ -->
+    <set id="matra" value="matra - [SIGN_OE SIGN_OOE SIGN_VOCALIC_RR SIGN_SHORT_E SIGN_SHORT_O SIGN_PRISHTHAMATRA_E SIGN_AW SIGN_CANDRA_LONG_E - SIGN_UUE SIGN_VOCALIC_L SIGN_VOCALIC_LL]"/>
+    <!-- Hindi syllable modifiers ◌ँ ◌ं ◌ः [CANDRABINDU—VISARGA], e.g. चाँद, हिंदी, अतः; drops Vedic ◌ऀ [INVERTED_CANDRABINDU] -->
+    <set id="syllable_modifier" value="syllable_modifier - INVERTED_CANDRABINDU"/>
+
+    <!-- Vowel-bearing character before homorganic nasal: consonant (ग in गङ्गा), nukta (ग़ in पैग़म्बर [PA SIGN_AI GA NUKTA MA VIRAMA BA RA]), matra (◌ा in काङ्ग्रेस, लैंप), or independent_vowel (अ in अङ्क); excludes English candra vowels ऍ ऑ ◌ॅ ◌ॉ [CANDRA_E CANDRA_O SIGN_CANDRA_E SIGN_CANDRA_O] (keeps बॉम्बे, प्रॉम्प्ट, कॅम्प, ऑन्कोलॉजी) and word-initial ङ्क -->
+    <set id="anusvara_host" value="consonant | NUKTA | matra | independent_vowel - [CANDRA_E CANDRA_O SIGN_CANDRA_E SIGN_CANDRA_O]"/>
+
+    <!-- Hindi word-final coda: single dead consonant such as जगत् [JA GA TA VIRAMA] and महान् (refuses multi-consonant Sanskrit coda वाक्त्) -->
+    <pattern id="word_coda" match="dead_consonant"/>
+    <!-- Tightens und_Deva's cluster limit to 3 viramas: admits 3-virama वर्त्स्य (and क्‍ख्‌ग्य), refuses 4-virama कार्त्स्न्य [KA SIGN_AA RA VIRAMA TA VIRAMA SA VIRAMA NA VIRAMA YA] -->
+    <pattern id="excess_cluster_viramas" match="cluster_onset cluster_onset cluster_onset dead_consonant"/>
+  </definitions>
+
+  <validation>
+    <!-- Refuses legacy Unicode 2.0 eyelash-RA र + ◌् + ZWJ [RA VIRAMA ZWJ] in Hindi, where eyelash-RA uses R5 ऱ + ◌् [RRA VIRAMA]: र्‍य and र्‍र (admitted in und_Deva for Nepali R5a गर्‍यो so L(ne_Deva) ⊆ L(und_Deva) holds) -->
+    <reject match="RA VIRAMA ZWJ"/>
+  </validation>
+
+  <visual>
+    <!-- Transcodes legacy Unicode 2.0 eyelash-RA र + ◌् + ZWJ [RA VIRAMA ZWJ] before consonant to R5 ऱ + ◌् [RRA VIRAMA]: र्‍या → ऱ्या and र्‍र [RA VIRAMA ZWJ RA] → ऱ्र -->
+    <replace match="RA VIRAMA ZWJ" lookahead="consonant" to="RRA VIRAMA"/>
+  </visual>
+
+  <reading>
+    <!-- Shields म् [MA VIRAMA] before loanword फ़ [PHA NUKTA] so सिम्फ़ेरोपोल [SA SIGN_I MA VIRAMA PHA NUKTA SIGN_E RA SIGN_O PA SIGN_O LA], पैग़म्फ़र, and अम्फ़ा stay unchanged in reading while गुम्फन → गुंफन -->
+    <keep lookbehind="anusvara_host" match="MA VIRAMA" lookahead="PHA NUKTA"/>
+    <!-- Velar ङ् / ङ्‍ → ◌ं [ANUSVARA] before velar stops क—घ [KA - GHA]: गङ्गा & गङ्‍गा → गंगा, अङ्क → अंक (ङ is a ligating_consonant so visual keeps ZWJ) -->
+    <replace lookbehind="anusvara_host" match="NGA VIRAMA ZWJ?" lookahead="[KA - GHA]" to="ANUSVARA"/>
+    <!-- Palatal ञ् / ञ्‍ → ◌ं [ANUSVARA] before palatal stops च—झ [CA - JHA]: चञ्चल → चंचल, पञ्च & पञ्‍च [PA NYA VIRAMA ZWJ CA] → पंच (preserves अन्य and जन्म) -->
+    <replace lookbehind="anusvara_host" match="NYA VIRAMA ZWJ?" lookahead="[CA - JHA]" to="ANUSVARA"/>
+    <!-- Retroflex ण् → ◌ं [ANUSVARA] before retroflex stops ट—ढ [TTA - DDHA]: ठण्डा → ठंडा, पण्डित → पंडित, घण्टा → घंटा (preserves पुण्य and कण्व; visual already strips ZWJ after ण) -->
+    <replace lookbehind="anusvara_host" match="NNA VIRAMA" lookahead="[TTA - DDHA]" to="ANUSVARA"/>
+    <!-- Dental न् / न्‍ → ◌ं [ANUSVARA] before dental stops त—ध [TA - DHA]: हिन्दी → हिंदी, सन्त → संत, बिन्‍दु [BA SIGN_I NA VIRAMA ZWJ DA SIGN_U] → बिंदु (preserves जन्म, गन्ना, स्नान) -->
+    <replace lookbehind="anusvara_host" match="NA VIRAMA ZWJ?" lookahead="[TA - DHA]" to="ANUSVARA"/>
+    <!-- Labial म् → ◌ं [ANUSVARA] before labial stops प—भ [PA - BHA] (with फ़ [PHA NUKTA] shielded by <keep> above): सम्बन्ध → संबंध, चम्पा → चंपा, पैग़म्बर → पैग़ंबर, गुम्फन → गुंफन (preserves मम्मी, अम्ल, and सिम्फ़ेरोपोल; visual already strips ZWJ after म) -->
+    <replace lookbehind="anusvara_host" match="MA VIRAMA" lookahead="[PA - BHA]" to="ANUSVARA"/>
+    <!-- Above-headstroke ◌ँ [CANDRABINDU] → ◌ं [ANUSVARA] after above-shirorekha matras (◌ि ◌ी ◌े ◌ै ◌ो ◌ौ) and ई ऐ ओ औ [II AI O AU] (as in में, नहीं, भैंस): मेँ → में, मैँ → मैं, भैँस → भैंस, गोँद → गोंद, ईँट → ईंट, ऐँठ → ऐंठ, ओँठ → ओंठ, औँधा → औंधा (preserves लताएँ, चाँद, हँसना, मुँह) -->
+    <replace lookbehind="[SIGN_I SIGN_II SIGN_E SIGN_AI SIGN_O SIGN_AU II AI O AU]" match="CANDRABINDU" to="ANUSVARA"/>
+  </reading>
+
+  <matching>
+    <!-- Drops single or repeated ◌़+ [NUKTA] after loanword nukta bases क ख ग ज फ [KA - GA JA PHA] for search recall: क़लम → कलम, ख़बर → खबर, ग़लत → गलत, ज़रूरत & ज़़रूरत → जरूरत, फ़िल्म → फिल्म (keeps phonemic flaps ड़/ढ़ in सड़क/पढ़ाई) -->
+    <replace lookbehind="[KA - GA JA PHA]" match="NUKTA+"/>
+    <!-- Folds म् → ◌ं [ANUSVARA] before फ [PHA] exposed after dropping loanword nukta above so सिम्फ़ेरोपोल and सिंफ़ेरोपोल both match सिंफेरोपोल -->
+    <replace lookbehind="anusvara_host" match="MA VIRAMA" lookahead="PHA" to="ANUSVARA"/>
+    <!-- Drops word-final ◌् [VIRAMA] after consonant + NUKTA* before standalone or at string EDGE: जगत् → जगत, जगत्। → जगत।, गाड़् → गाड़ [NUKTA], and माफ़् → माफ -->
+    <replace lookbehind="consonant NUKTA*" match="VIRAMA" lookahead="standalone | EDGE"/>
+  </matching>
+</orthography>

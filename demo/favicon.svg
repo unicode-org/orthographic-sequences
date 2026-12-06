@@ -1,0 +1,14 @@
+<!--
+  Copyright 2026 Google LLC
+
+  SPDX-License-Identifier: Unicode-3.0
+  Licensed under the Unicode License v3 (see LICENSE at the repository root
+  or https://www.unicode.org/license.txt).
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#16213A"/>
+  <rect x="10" y="9" width="44" height="4.5" rx="2" fill="#E09F3E"/>
+  <text x="32" y="48" text-anchor="middle" fill="#FAF7F2"
+        font-family="'Noto Sans Devanagari', 'Tiro Devanagari Hindi', serif"
+        font-size="34" font-weight="600">क्ष</text>
+</svg>

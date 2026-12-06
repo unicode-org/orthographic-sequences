@@ -1,0 +1,29 @@
+<orthography id="Deva" unicodeVersion="17.0">
+  <!-- Proposal snippet (§6.9.B "Worked Example: Three Rules and an Exception"):
+       turns प्‍रख्‍ा [PA VIRAMA ZWJ RA KHA VIRAMA ZWJ SIGN_AA] into प्‍रख [PA VIRAMA ZWJ RA KHA]
+       and र्‍य [RA VIRAMA ZWJ YA] into ऱ्य [RRA VIRAMA YA]. -->
+
+  <definitions>
+    <!-- Right-stem consonants whose half-form + ◌ा [SIGN_AA] visually forges the bare letter, e.g. ख्‍ा → ख [KHA] vs stemless द्‍ा and ॾ [DDDA] (not reconstructed) -->
+    <set id="right_stem_consonant" value="[KHA - GHA CA JA - NYA NNA - THA DHA - PA BA - YA LA VA - SA ZHA - JJA BBA]"/>
+    <!-- Pan-Devanagari consonants क—ह [KA—HA] & ॸ—ॿ [MARWARI_DDA—BBA], e.g. प [PA], ख [KHA], य [YA] -->
+    <set id="consonant" value="[KA - HA MARWARI_DDA - BBA]"/>
+    <!-- Devanagari block ◌ऀ—ॿ [INVERTED_CANDRABINDU—BBA], e.g. ख् [KHA VIRAMA] before ZWJ in प्‍रख्‍ा -->
+    <set id="deva_char" value="[INVERTED_CANDRABINDU - BBA]"/>
+    <!-- Forged right-stem pair ◌् + ◌ा [VIRAMA SIGN_AA], e.g. ्ा in ख्ा [KHA VIRAMA SIGN_AA], which looks like ख [KHA] -->
+    <pattern id="virama_aa" match="VIRAMA SIGN_AA"/>
+    <!-- Left context where a contrastive joiner is shielded: consonant (+ optional ◌़ [NUKTA]) + ◌् [VIRAMA], e.g. प् [PA VIRAMA] in प्‍रख्‍ा and फ़् [PHA NUKTA VIRAMA] in फ़्‍र -->
+    <pattern id="joiner_host" match="consonant NUKTA? VIRAMA"/>
+  </definitions>
+
+  <visual>
+    <!-- Rewrites र + ◌् + ZWJ [RA VIRAMA ZWJ] before consonant to ऱ + ◌् [RRA VIRAMA]: र्‍य → ऱ्य and र्‍र [RA VIRAMA ZWJ RA] → ऱ्र -->
+    <replace match="RA VIRAMA ZWJ" lookahead="consonant" to="RRA VIRAMA"/>
+    <!-- Shields ZWJ after joiner_host before र [RA] from the rules below: प्‍र in प्‍रख्‍ा and फ़्‍र (eyelash र्‍र was already rewritten above) -->
+    <keep lookbehind="joiner_host" match="ZWJ" lookahead="RA"/>
+    <!-- Strips unshielded invisibles [ZWSP - ZWJ]+ (ZWSP, ZWNJ, ZWJ) after deva_char: प्‍रख्‍ा → प्‍रख्ा, क्‌ष → क्ष, क + ZWSP → क -->
+    <replace lookbehind="deva_char" match="[ZWSP - ZWJ]+"/>
+    <!-- Deletes one or more virama_aa pairs (◌् + ◌ा) after right_stem_consonant + NUKTA*: प्‍रख्ा → प्‍रख, ख़्ा → ख़ [KHA NUKTA], and ख्ा्ा → ख -->
+    <replace lookbehind="right_stem_consonant NUKTA*" match="virama_aa+"/>
+  </visual>
+</orthography>

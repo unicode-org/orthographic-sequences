@@ -1,0 +1,19 @@
+<orthography id="Deva" unicodeVersion="17.0">
+  <!-- Proposal snippet (§6.1.1 & Slide 24 "With <keep>: 1 exception + 1 <replace>"):
+       protects ZWJ in प्‍र [PA VIRAMA ZWJ RA] and फ़्‍र while stripping every other ZWJ after Devanagari,
+       including both ZWJs in प + ZWJ + ◌् + ZWJ + र [PA ZWJ VIRAMA ZWJ RA] → प्र. -->
+
+  <definitions>
+    <!-- Pan-Devanagari consonants क—ह [KA—HA] & ॸ—ॿ [MARWARI_DDA—BBA], e.g. प [PA] in प्‍र and ख [KHA] in ख्‍क -->
+    <set id="consonant" value="[KA - HA MARWARI_DDA - BBA]"/>
+    <!-- Devanagari block ◌ऀ—ॿ [INVERTED_CANDRABINDU—BBA], matching any Devanagari character before a stray ZWJ -->
+    <set id="deva_char" value="[INVERTED_CANDRABINDU - BBA]"/>
+  </definitions>
+
+  <visual>
+    <!-- Shields ZWJ after consonant (+ optional ◌़ [NUKTA]) + ◌् before र [RA]: प्‍र and फ़्‍र [PHA NUKTA VIRAMA ZWJ RA] (not प + ZWJ + ◌् + ZWJ + र) -->
+    <keep lookbehind="consonant NUKTA? VIRAMA" match="ZWJ" lookahead="RA"/>
+    <!-- Strips every unshielded ZWJ after deva_char: ख्‍क → ख्क and प + ZWJ + ◌् + ZWJ + र → प्र [PA VIRAMA RA] -->
+    <replace lookbehind="deva_char" match="ZWJ"/>
+  </visual>
+</orthography>

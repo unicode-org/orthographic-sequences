@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<!--
+  Copyright 2026 Google LLC
+
+  SPDX-License-Identifier: Unicode-3.0
+  Licensed under the Unicode License v3 (see LICENSE at the repository root
+  or https://www.unicode.org/license.txt).
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CLDR &lt;orthography&gt; Demo · Contextual Sequence Validation &amp; Normalization</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Inconsolata:wght@400;500;700&amp;family=Noto+Sans+Devanagari:wght@400;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Inconsolata:wght@400;500;700&amp;family=Noto+Sans+Devanagari:wght@400;600&amp;display=swap" rel="stylesheet"></noscript>
+  <!-- Multi-font Devanagari comparison fonts (loaded on demand by app.js) -->
+  <link id="deva-fonts-link-1" rel="stylesheet" media="print">
+  <link id="deva-fonts-link-2" rel="stylesheet" media="print">
+  <link rel="stylesheet" href="style.css?v=r70">
+  <script>
+    try {
+      if (localStorage.getItem('cldr_orthography_theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+      if (sessionStorage.getItem('cldr_orthography_wip_dismissed') === '1') {
+        document.documentElement.setAttribute('data-wip-dismissed', '1');
+      }
+    } catch (_) {}
+  </script>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- 1. Compact Editorial Header & Integrated Draft Prototype Utility Bar -->
+    <header class="site-header">
+      <div class="header-util-bar">
+        <div class="header-util-left">
+          <span class="saffron-rule" aria-hidden="true"></span>
+          <span class="wip-banner" id="wip-banner" role="note" aria-label="Work-in-progress prototype notice">
+            <button type="button" class="wip-pill-btn" id="wip-pill-btn" aria-expanded="false" aria-controls="wip-notice-popover" title="Exploratory prototype of the Unicode CLDR Orthographic Sequences Working Group — not an approved Unicode or CLDR specification. Click for details.">
+              Draft prototype
+            </button>
+            <button type="button" class="wip-banner-close" id="wip-banner-close" aria-label="Dismiss prototype notice" title="Dismiss notice">×</button>
+          </span>
+          <span class="eyebrow">
+            Unicode CLDR · Orthographic Sequences WG ·
+            <a class="eyebrow-link" href="https://docs.google.com/document/d/1H6EpG6Ry6oCcZQ9ZGOFdYBraUjAubYFFXGZx7rY-9PE/edit" target="_blank" rel="noopener">Proposal ↗</a> ·
+            <a class="eyebrow-link" href="https://github.com/unicode-org/orthographic-sequences" target="_blank" rel="noopener">GitHub ↗</a>
+          </span>
+        </div>
+        <div class="header-util-right">
+          <button type="button" class="btn-secondary btn-compact btn-permalink" id="btn-permalink" title="Copy shareable permalink with current state">Permalink</button>
+          <button type="button" class="btn-secondary btn-compact btn-shortcuts" id="btn-shortcuts" aria-expanded="false" aria-controls="shortcuts-popover" aria-label="Keyboard shortcuts and click gestures" title="Keyboard shortcuts &amp; click gestures (?)">?</button>
+          <button type="button" class="btn-secondary btn-theme-toggle" id="btn-theme-toggle" aria-pressed="false" title="Switch between light and dark theme">
+            <span class="theme-icon" id="theme-icon" aria-hidden="true">☾</span>
+            <span id="theme-label">Dark</span>
+          </button>
+        </div>
+      </div>
+      <div class="wip-notice-popover" id="wip-notice-popover" role="note" hidden>
+        <strong>Work-in-progress prototype</strong> of the Unicode CLDR Orthographic Sequences Working Group — exploratory proposal only, not an approved Unicode or CLDR specification.
+        <a class="eyebrow-link" href="https://github.com/unicode-org/orthographic-sequences" target="_blank" rel="noopener">unicode-org/orthographic-sequences ↗</a>
+      </div>
+      <h1 class="site-title">CLDR Schema for Contextual Orthographic Sequence Validation &amp; Normalization</h1>
+    </header>
+
+    <!-- 2. Upper 2-Column Workbench: Rulesets (380px) | Wide Live XML Editor (1fr) -->
+    <section class="workbench-grid" aria-label="Ruleset selector and live XML editor">
+      <!-- Column 1: Ruleset Selector, Collapsible Load / Paste Drawer, & Full-Height Docked Trace -->
+      <div class="panel panel-selector" id="panel-selector" role="region" aria-label="Rulesets">
+        <div class="panel-stripe stripe-saff" aria-hidden="true"></div>
+        <!-- Dock slot: full-height trace sidebar mode when a step is clicked from the comparison table -->
+        <div class="trace-dock" id="trace-dock" hidden></div>
+
+        <div class="panel-head selector-head">
+          <div class="selector-head-top">
+            <h2 class="panel-title">Rulesets</h2>
+            <button type="button" class="btn-secondary btn-compact" id="btn-toggle-rules-drawer" aria-expanded="false">
+              Load Rules ▾
+            </button>
+          </div>
+          <div class="selector-head-sub">
+            <p class="panel-hint">Check to compare · click to edit</p>
+            <button type="button" class="btn-subtle" id="btn-default-cols" title="Restore default checked columns">Default set</button>
+          </div>
+        </div>
+
+        <div class="rules-drawer" id="rules-drawer" hidden>
+          <div class="drawer-tabs" role="tablist" aria-label="Load ruleset method">
+            <button type="button" role="tab" aria-selected="true" class="drawer-tab is-active" data-drawer-tab="rules-url">URL / Doc</button>
+            <button type="button" role="tab" aria-selected="false" class="drawer-tab" data-drawer-tab="rules-paste">Paste XML</button>
+          </div>
+          <form id="url-load-form" class="rules-drawer-section" data-drawer-panel="rules-url">
+            <label for="url-input" class="sr-only">Load ruleset from URL or Google Doc</label>
+            <div class="url-form">
+              <input
+                type="url"
+                id="url-input"
+                class="text-input url-input"
+                placeholder="XML URL or Google Doc…"
+                aria-label="URL or Google Doc link containing orthography XML"
+              >
+              <button type="submit" class="btn-primary btn-compact" id="btn-load-url">Load</button>
+              <button type="button" class="sample-doc-chip" id="btn-load-wg-doc" title="Load live CLDR WG Proposal Google Doc">
+                WG Doc
+              </button>
+            </div>
+            <span class="url-status" id="url-status" role="status" aria-live="polite">Ready · paste XML or Google Doc URL</span>
+          </form>
+
+          <form id="rules-paste-form" class="rules-drawer-section" data-drawer-panel="rules-paste" hidden>
+            <label for="rules-paste-input" class="sr-only">Paste orthography XML</label>
+            <div class="rules-paste-row">
+              <textarea
+                id="rules-paste-input"
+                class="strings-paste-textarea rules-paste-textarea"
+                rows="2"
+                placeholder="&lt;orthography id=&quot;Deva&quot; unicodeVersion=&quot;17.0&quot;&gt; … &lt;/orthography&gt;"
+              ></textarea>
+              <button type="submit" class="btn-primary btn-compact" id="btn-add-pasted-rules">Add</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="ruleset-groups" id="ruleset-list" role="group" aria-label="Available orthography rulesets">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+
+      <!-- Draggable vertical resizer between Rulesets and Code Panel -->
+      <div class="workbench-resizer" id="workbench-resizer" role="separator" aria-orientation="vertical" aria-valuemin="20" aria-valuemax="80" aria-valuenow="34" aria-label="Drag to resize rulesets and code panels" tabindex="0" title="Drag to resize panels (double-click to reset)"></div>
+
+      <!-- Column 2: Wide Syntax-Highlighted DoNotEmit + CLDR -> ICU / Pynini / LGR Panel -->
+      <div class="panel panel-editor" id="xml-editor-panel">
+        <div class="panel-stripe stripe-teal" aria-hidden="true"></div>
+        <div class="panel-head editor-head">
+          <div class="editor-head-top">
+            <div class="view-flow" role="tablist" aria-label="UCD DoNotEmit, CLDR representation, and generated target code">
+              <div class="seg-tabs seg-tabs-pre" id="seg-pre-wrap">
+                <button type="button" role="tab" aria-selected="false" class="seg-tab" data-view="donotemit" title="UCD DoNotEmit.txt context-free substitutions (§2.2, §5)" id="tab-donotemit">DoNotEmit</button>
+              </div>
+              <span class="seg-pre-sep" id="seg-pre-plus" aria-hidden="true" title="Applied before and after CLDR normalization blocks (§5)">+</span>
+              <div class="seg-tabs seg-tabs-source">
+                <button type="button" role="tab" aria-selected="true" class="seg-tab is-active" data-view="xml" id="tab-xml">CLDR</button>
+              </div>
+              <span class="seg-deriv-arrow" aria-hidden="true" title="Generated from CLDR representation">→</span>
+              <div class="seg-tabs seg-tabs-derived">
+                <button type="button" role="tab" aria-selected="false" class="seg-tab" data-view="icu" id="tab-icu">ICU</button>
+                <button type="button" role="tab" aria-selected="false" class="seg-tab" data-view="pynini" id="tab-pynini">Pynini</button>
+                <button type="button" role="tab" aria-selected="false" class="seg-tab" data-view="lgr" id="tab-lgr">LGR</button>
+              </div>
+            </div>
+            <div class="editor-actions">
+              <button type="button" class="btn-secondary btn-compact btn-undo" id="btn-undo-xml" title="Undo XML edit (⌘Z / Ctrl+Z)" hidden>Undo</button>
+              <button type="button" class="btn-secondary btn-compact btn-reset" id="btn-reset-xml" hidden>Reset</button>
+              <button type="button" class="btn-secondary btn-compact btn-copy" id="btn-copy-code">Copy</button>
+              <button type="button" class="btn-secondary btn-compact btn-maximize" id="btn-maximize-editor" aria-pressed="false" title="Maximize the code panel (Esc restores it)">Maximize</button>
+            </div>
+          </div>
+          <div class="editor-sub-row">
+            <div class="editor-note-wrap">
+              <button type="button" class="btn-back-jump" id="btn-back-jump" hidden title="Return to previous location (Alt+←)">← Back</button>
+              <p class="panel-hint editor-note" id="editor-inheritance-note"><code>hi_Deva.CLDR.xml</code> · Inherits <code>und_Deva</code></p>
+            </div>
+            <div class="editor-view-toggles">
+              <label class="toggle-pill toggle-compact" id="wrap-toggle-native-chars" title="Show native characters instead of UPPER_SNAKE_CASE names or code points for displayable characters (CLDR and DoNotEmit views)">
+                <input type="checkbox" id="toggle-native-chars">
+                <span>Native chars</span>
+              </label>
+              <label class="toggle-pill toggle-compact" title="Show XML and generated comments">
+                <input type="checkbox" id="toggle-comments">
+                <span>Comments</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dock slot used instead when the two panels are stacked (narrow or maximized windows) -->
+        <div class="trace-dock trace-dock-editor" id="trace-dock-editor" hidden></div>
+
+        <div class="editor-body" id="editor-body">
+          <div class="line-gutter" id="line-gutter" aria-hidden="true"></div>
+          <div class="xml-editor-wrap" id="xml-editor-wrap">
+            <div class="line-wrap-probe" id="line-wrap-probe" aria-hidden="true"></div>
+            <pre class="xml-highlight" id="xml-highlight" aria-hidden="true"><code></code></pre>
+            <label for="xml-editor" class="sr-only">Active ruleset orthography XML</label>
+            <textarea id="xml-editor" class="xml-textarea" spellcheck="false" autocomplete="off" autocapitalize="off" aria-autocomplete="list" aria-controls="autocomplete-popover" readonly></textarea>
+            <pre class="codegen-view" id="codegen-output" tabindex="0" aria-hidden="true"><code></code></pre>
+          </div>
+        </div>
+
+        <!-- Non-obscuring bottom diagnostics bar (collapsible tray below editor code) -->
+        <div class="issue-box" id="issue-box" role="status" aria-live="polite" hidden>
+          <div class="issue-head" id="issue-head">
+            <span class="issue-icon" id="issue-icon" aria-hidden="true">✗</span>
+            <span class="issue-title" id="issue-title">Diagnostics</span>
+            <span class="issue-summary" id="issue-summary"></span>
+            <button type="button" class="issue-min-btn" id="issue-minimize" aria-expanded="false" aria-label="Expand diagnostics" title="Expand diagnostics">▾</button>
+          </div>
+          <div class="issue-list" id="issue-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Lower Full-Width Panel: Cross-Ruleset Comparison Table -->
+    <section class="panel panel-comparison" aria-label="Cross-ruleset operational profile comparison">
+      <div class="panel-head comparison-head">
+        <div class="comparison-head-left">
+          <h2 class="section-title">Operational Profiles (<a class="sec-link" href="https://docs.google.com/document/d/1H6EpG6Ry6oCcZQ9ZGOFdYBraUjAubYFFXGZx7rY-9PE/edit#heading=h.3vfvig4sl5uw" target="_blank" rel="noopener">§5</a>):</h2>
+          <!-- Five Operational Profile Tabs placed right beside their heading -->
+          <div class="profile-bar" role="tablist" aria-label="Operational profiles">
+            <button type="button" role="tab" aria-selected="true" class="profile-card prof-validation is-active" data-profile="validation" title="Fail-closed validation check: NFC → <validation> (§3, §5)">
+              <span class="prof-top-accent" aria-hidden="true"></span>
+              <span class="prof-name"><code>validation</code></span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="profile-card prof-visual" data-profile="visual" title="Lossless visual cleanup: NFC → DoNotEmit.txt → <visual> → DoNotEmit.txt (§4.1, §5)">
+              <span class="prof-top-accent" aria-hidden="true"></span>
+              <span class="prof-name"><code>visual</code></span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="profile-card prof-reading" data-profile="reading" title="Preferred user-visible spelling for generated text: NFC → visual → <reading> (§4.2, §5)">
+              <span class="prof-top-accent" aria-hidden="true"></span>
+              <span class="prof-name"><code>reading</code></span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="profile-card prof-matching" data-profile="matching" title="Non-displayed search and matching key: NFC → visual → reading → <matching> (§4.3, §5)">
+              <span class="prof-top-accent" aria-hidden="true"></span>
+              <span class="prof-name"><code>matching</code></span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="profile-card prof-skeleton" data-profile="skeleton" title="Identifier &amp; UTS #39 confusable skeleton key: NFC → visual → <skeleton> (§4.4, §5, §7.1)">
+              <span class="prof-top-accent" aria-hidden="true"></span>
+              <span class="prof-name"><code>skeleton</code></span>
+            </button>
+          </div>
+        </div>
+        <div class="comparison-head-right">
+          <span class="active-str-count" id="active-str-count" aria-live="polite"></span>
+          <button type="button" class="btn-diffs-only" id="btn-diffs-only" aria-pressed="false" title="Show only strings where checked rulesets disagree">Diffs only (0)</button>
+        </div>
+      </div>
+
+      <!-- Controls Toolbar: Search + Filters on left, Custom String Entry + Import on right -->
+      <div class="table-toolbar">
+        <div class="filter-group">
+          <input
+            type="search"
+            id="search-filter"
+            class="text-input search-input"
+            placeholder="Filter: KA or 0915 or क or KA ZWJ…"
+            title="Filter by native glyph, code point (0915, U+0915, \u0915), one or more Unicode character names (KA ZWJ, KA VIRAMA ZWJ SSA, SIGN AA), or note"
+            aria-label="Search test strings"
+          >
+          <select id="category-filter" class="select-input" aria-label="Filter by category">
+            <option value="">All categories</option>
+          </select>
+          <select id="source-filter" class="select-input" aria-label="Filter by source">
+            <option value="">All sources</option>
+          </select>
+        </div>
+
+        <div class="custom-strings-bar">
+          <button type="button" class="btn-clear-custom" id="btn-clear-custom" hidden>Clear custom</button>
+          <div class="add-string-group">
+            <form id="add-string-form" class="add-string-form">
+              <input
+                type="text"
+                id="custom-string-input"
+                class="text-input custom-input"
+                placeholder="Add: क्‍ष or KA VIRAMA…"
+                aria-label="Custom native string, Unicode character names, or space-separated hex code points"
+              >
+              <button type="submit" class="btn-secondary btn-add-str">Add</button>
+            </form>
+            <button type="button" class="btn-secondary btn-load-strings" id="btn-toggle-strings-drawer" aria-expanded="false" title="Import strings from a URL, Google Doc, or multi-line batch">
+              Import ▾
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabbed Batch / URL / Google Doc Custom Strings Drawer -->
+      <div class="strings-drawer" id="strings-drawer" hidden>
+        <div class="drawer-tabs" role="tablist" aria-label="Import strings method">
+          <button type="button" role="tab" aria-selected="true" class="drawer-tab is-active" data-drawer-tab="strings-url">URL / Doc</button>
+          <button type="button" role="tab" aria-selected="false" class="drawer-tab" data-drawer-tab="strings-paste">Paste batch</button>
+        </div>
+        <form id="strings-url-form" class="strings-url-col" data-drawer-panel="strings-url">
+          <label for="strings-url-input" class="sr-only">Load test strings from URL or link-shared Google Doc</label>
+          <div class="strings-url-row">
+            <input
+              type="url"
+              id="strings-url-input"
+              class="text-input strings-url-input"
+              placeholder="https://… (.txt, .tsv, .json, or Google Docs link)"
+            >
+            <button type="submit" class="btn-primary btn-compact" id="btn-load-strings-url">Load URL</button>
+          </div>
+          <span class="url-status strings-status" id="strings-url-status" role="status" aria-live="polite">
+            Supports plain text, TSV (<code>string&#9;note</code>), JSON array, or Google Docs
+          </span>
+        </form>
+
+        <form id="strings-paste-form" class="strings-paste-col" data-drawer-panel="strings-paste" hidden>
+          <label for="strings-paste-input" class="sr-only">Paste a multi-line batch of test strings</label>
+          <div class="strings-paste-row">
+            <textarea
+              id="strings-paste-input"
+              class="strings-paste-textarea"
+              rows="2"
+              placeholder="0916 094D 200D 093E # right-stem spoof&#10;प्‍रख्‍ा&#9;mixed rakar + spoof"
+            ></textarea>
+            <button type="submit" class="btn-primary btn-compact" id="btn-add-batch-strings">Add Strings</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="table-scroll" id="table-scroll">
+        <table class="comp-table" id="comparison-table">
+          <thead id="comparison-thead"></thead>
+          <tbody id="comparison-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span class="footer-rule" aria-hidden="true"></span>
+      <span>Cibu Johny (<code>@cibu</code>) · Last updated 2026 December 6 · Exploratory prototype of the Unicode CLDR Orthographic Sequences Working Group (not an approved specification).</span>
+    </footer>
+  </div>
+
+  <!-- Keyboard Shortcuts & Click Gestures Popover -->
+  <div class="shortcuts-popover" id="shortcuts-popover" role="dialog" aria-labelledby="shortcuts-title" aria-hidden="true" hidden>
+    <div class="shortcuts-head">
+      <span class="shortcuts-title" id="shortcuts-title">Shortcuts &amp; Gestures</span>
+      <button type="button" class="popup-close" id="shortcuts-close" title="Close" aria-label="Close">×</button>
+    </div>
+    <dl class="shortcuts-list">
+      <div class="shortcut-row"><dt>Click result cell</dt><dd>Open step-by-step trace</dd></div>
+      <div class="shortcut-row"><dt>Click trace step</dt><dd>Dock trace &amp; jump to rule in XML</dd></div>
+      <div class="shortcut-row"><dt>Click glyph / name</dt><dd>Inspect code points &amp; fonts</dd></div>
+      <div class="shortcut-row"><dt><kbd>Alt</kbd> / <kbd>⌘</kbd>+Click (editing)</dt><dd>Inspect element or set inside focused XML</dd></div>
+      <div class="shortcut-row"><dt><kbd>Ctrl</kbd>+<kbd>Space</kbd></dt><dd>Open XML autocomplete</dd></div>
+      <div class="shortcut-row"><dt><kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>/</kbd></dt><dd>Toggle XML comment on selection</dd></div>
+      <div class="shortcut-row"><dt><kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>Z</kbd></dt><dd>Undo edit (<kbd>Shift</kbd>+<kbd>Z</kbd> redo)</dd></div>
+      <div class="shortcut-row"><dt><kbd>Alt</kbd>+<kbd>←</kbd></dt><dd>Jump back to previous editor location</dd></div>
+      <div class="shortcut-row"><dt><kbd>Esc</kbd></dt><dd>Close active popover or restore editor</dd></div>
+    </dl>
+  </div>
+
+  <!-- Click-to-open Element / Set / Range Inspector Popover -->
+  <div class="tooltip-popover" id="tooltip-popover" role="dialog" aria-labelledby="tooltip-title" aria-hidden="true">
+    <div class="tooltip-head">
+      <span class="tooltip-title" id="tooltip-title"></span>
+      <span class="tooltip-head-actions">
+        <span class="tooltip-badge" id="tooltip-badge"></span>
+        <button type="button" class="popup-close" id="tooltip-close" title="Close" aria-label="Close">×</button>
+      </span>
+    </div>
+    <p class="tooltip-body" id="tooltip-body"></p>
+    <div class="tooltip-example" id="tooltip-example"></div>
+    <div class="tooltip-chars" id="tooltip-chars" hidden></div>
+    <div class="tooltip-usages" id="tooltip-usages" hidden></div>
+  </div>
+
+  <!-- Step-by-step trace: floats beside the clicked cell, docks full-height in Rulesets sidebar when a step is clicked -->
+  <div class="trace-popover" id="trace-popover" role="dialog" aria-labelledby="trace-title" aria-hidden="true">
+    <div class="trace-head" id="trace-head" title="Drag to move">
+      <span class="trace-drag-grip" aria-hidden="true">⋮⋮</span>
+      <button type="button" class="trace-nav-btn" id="trace-back-rulesets" title="Return to Rulesets list">← Rulesets</button>
+      <span class="trace-heading">Trace</span>
+      <span class="trace-title" id="trace-title">Normalization Trace</span>
+      <button type="button" class="trace-nav-btn trace-row-btn" id="trace-back-row" hidden title="Scroll back to the traced row in the comparison table">↓ Row</button>
+      <button type="button" class="popup-close trace-close" id="trace-close" title="Close trace" aria-label="Close trace">×</button>
+    </div>
+    <div class="trace-steps" id="trace-steps"></div>
+  </div>
+
+  <!-- Multi-font visual fidelity & native-text codepoint inspector popover -->
+  <div class="font-popover" id="font-popover" role="dialog" aria-labelledby="font-popover-title" aria-hidden="true">
+    <div class="font-popover-head">
+      <span class="font-popover-title" id="font-popover-title">Displayed as:</span>
+      <span class="font-popover-actions">
+        <button type="button" class="font-popover-copy" id="font-popover-copy" title="Copy these characters">Copy</button>
+        <button type="button" class="popup-close font-popover-close" id="font-popover-close" title="Close" aria-label="Close">×</button>
+      </span>
+    </div>
+    <div class="font-popover-inspect" id="font-popover-inspect" hidden></div>
+    <div class="font-popover-status" id="font-popover-status" hidden></div>
+    <div class="font-popover-list" id="font-popover-list"></div>
+  </div>
+
+  <!-- Live XML Editor Autocomplete Suggestions -->
+  <div class="autocomplete-popover" id="autocomplete-popover" role="listbox" aria-label="Editor autocomplete suggestions" aria-hidden="true" hidden></div>
+
+  <script type="module">
+    import {Orthography} from './src/index.js?v=r70';
+    window.Orthography = Orthography;
+    const s = document.createElement('script');
+    s.src = 'app.js?v=r70';
+    document.body.appendChild(s);
+  </script>
+</body>
+</html>

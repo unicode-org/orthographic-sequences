@@ -1,0 +1,27 @@
+<orthography id="mr" parent="Deva">
+  <!-- Marathi (mr_Deva.xml), a child of und_Deva.xml: narrows the inherited repertoire to Marathi,
+       standardizes eyelash-RA on TUS §12.2 R5 ऱ + ◌् [RRA VIRAMA] (र्‍या → ऱ्या), and inherits the 4-virama bound for कार्त्स्न्य. -->
+
+  <definitions>
+    <!-- Marathi consonants: retains ळ [LLA] (बाळ, मराठी) and eyelash ऱ [RRA] (बऱ्याच, तऱ्हा); drops Dravidian ऩ ऴ [NNNA LLLA] and Sindhi ॸ—ॿ [MARWARI_DDA—BBA] -->
+    <set id="consonant" value="consonant - [NNNA LLLA MARWARI_DDA - BBA]"/>
+    <!-- Marathi & loanword nukta bases क ख ग च ज झ ड ढ फ [KA—GA, CA, JA, JHA, DDA—DDHA, PHA] (क़लम, ख़बर, ग़लत, च़मचा [CA NUKTA MA CA SIGN_AA], ज़मीन, झ़ाल [JHA NUKTA SIGN_AA LA], सड़क, गढ़, फ़िल्म); refuses छ़ [CHA NUKTA] and य़ [YA NUKTA] -->
+    <set id="nukta_consonant" value="nukta_consonant - [CHA YA]"/>
+    <!-- Marathi independent vowels: retains ॲ [CANDRA_A] & ऑ [CANDRA_O] (व्हॉट्सॲप, ऑगस्ट) and ऌ [VOCALIC_L] (ऌकार); drops ऄ ऎ ऒ [SHORT_A SHORT_E SHORT_O], ॠ ॡ [VOCALIC_RR VOCALIC_LL], ॳ—ॷ [OE—UUE] -->
+    <set id="independent_vowel" value="independent_vowel - [SHORT_A SHORT_E SHORT_O VOCALIC_RR VOCALIC_LL OE - UUE]"/>
+    <!-- Marathi vowel signs: retains ◌ॅ [SIGN_CANDRA_E] & ◌ॉ [SIGN_CANDRA_O] (बॅंक, डॉक्टर) and Sanskrit ◌ॢ ◌ॄ [SIGN_VOCALIC_L SIGN_VOCALIC_RR] (कॢप्ती [KA SIGN_VOCALIC_L PA VIRAMA TA SIGN_II], पितॄण); drops Kashmiri/Dravidian ◌ऺ ◌ऻ ◌ॆ ◌ॊ ◌ॎ ◌ॏ ◌ॕ—◌ॗ ◌ॣ -->
+    <set id="matra" value="matra - [SIGN_OE SIGN_OOE SIGN_SHORT_E SIGN_SHORT_O SIGN_PRISHTHAMATRA_E SIGN_AW SIGN_CANDRA_LONG_E - SIGN_UUE SIGN_VOCALIC_LL]"/>
+    <!-- Marathi syllable modifiers ◌ँ ◌ं ◌ः [CANDRABINDU—VISARGA], e.g. ◌ँ [CANDRABINDU] in अँड, ◌ं [ANUSVARA] in मुंबई, and ◌ः [VISARGA] in स्वतः; drops ◌ऀ [INVERTED_CANDRABINDU] -->
+    <set id="syllable_modifier" value="syllable_modifier - INVERTED_CANDRABINDU"/>
+  </definitions>
+
+  <validation>
+    <!-- Refuses legacy Unicode 2.0 eyelash-RA र + ◌् + ZWJ [RA VIRAMA ZWJ] in Marathi, where eyelash-RA uses R5 ऱ + ◌् [RRA VIRAMA] (बऱ्याच, तऱ्हा): र्‍य, र्‍र -->
+    <reject match="RA VIRAMA ZWJ"/>
+  </validation>
+
+  <visual>
+    <!-- Transcodes legacy Unicode 2.0 eyelash-RA र + ◌् + ZWJ [RA VIRAMA ZWJ] before consonant to Marathi R5 ऱ + ◌् [RRA VIRAMA]: र्‍या → ऱ्या and र्‍र [RA VIRAMA ZWJ RA] → ऱ्र -->
+    <replace match="RA VIRAMA ZWJ" lookahead="consonant" to="RRA VIRAMA"/>
+  </visual>
+</orthography>
