@@ -1,0 +1,32 @@
+<orthography id="sat" parent="Deva">
+  <!-- Santali in Devanagari (sat_Deva.xml), a child of und_Deva.xml: narrows the inherited repertoire to Santali.
+       Note: Santali vowel + nukta spellings आ़ ओ़ [AA NUKTA, O NUKTA] and का़ को़ [KA SIGN_AA NUKTA, KA SIGN_O NUKTA]
+       are refused until pan-Devanagari und_Deva.xml admits nukta on vowels (proposal §4.5). -->
+
+  <definitions>
+    <!-- Santali consonants: admits क—ह [KA—HA] as in संताली and glottal stop ॽ [GLOTTAL_STOP] in दाॽ [DA SIGN_AA GLOTTAL_STOP], while dropping ऩ ऱ ळ ऴ [NNNA RRA LLA LLLA] (refuses शाळा) and ॸ—ॼ ॾ ॿ [MARWARI_DDA—JJA DDDA BBA] -->
+    <set id="consonant" value="consonant - [NNNA RRA LLA LLLA MARWARI_DDA - JJA DDDA BBA]"/>
+    <!-- Santali nukta consonants क ख ग ज ड ढ फ [KA—GA, JA, DDA—DDHA, PHA], e.g. गड़ [GA DDA NUKTA] and फ़ल; refuses य़ [YA NUKTA] and च़ [CA NUKTA] -->
+    <set id="nukta_consonant" value="nukta_consonant - [CA CHA JHA YA]"/>
+    <!-- Santali independent vowels अ—ऊ, ए ऐ, ओ औ, plus CHD/AKSHAR Table 21 ॳ [OE] (e.g. ॳल); drops ऋ [VOCALIC_R], ऍ/ऑ [CANDRA_E/CANDRA_O], and ॲ [CANDRA_A] -->
+    <set id="independent_vowel" value="independent_vowel - [SHORT_A VOCALIC_R - SHORT_E CANDRA_O SHORT_O VOCALIC_RR VOCALIC_LL CANDRA_A OOE - UUE]"/>
+    <!-- Santali vowel signs ◌ा—◌ू, ◌े ◌ै, ◌ो ◌ौ, plus CHD/AKSHAR Table 21 ◌ऻ [SIGN_OOE] (e.g. कऻल [KA SIGN_OOE LA]); drops ◌ृ [SIGN_VOCALIC_R], ◌ॅ [SIGN_CANDRA_E], and ◌ॉ [SIGN_CANDRA_O] -->
+    <set id="matra" value="matra - [SIGN_OE SIGN_VOCALIC_R - SIGN_SHORT_E SIGN_CANDRA_O SIGN_SHORT_O SIGN_PRISHTHAMATRA_E SIGN_AW SIGN_CANDRA_LONG_E - SIGN_UUE SIGN_VOCALIC_L SIGN_VOCALIC_LL]"/>
+    <!-- Santali syllable modifiers ◌ँ ◌ं ◌ः [CANDRABINDU—VISARGA], e.g. ◌ँ [CANDRABINDU] in मुँह, ◌ं [ANUSVARA] in संताली, and ◌ः [VISARGA]; drops ◌ऀ [INVERTED_CANDRABINDU] -->
+    <set id="syllable_modifier" value="syllable_modifier - INVERTED_CANDRABINDU"/>
+    <!-- Dependent signs that may not follow ॽ [GLOTTAL_STOP]: ◌् [VIRAMA] in ॽ्, a matra such as ◌ा [SIGN_AA] in ॽा, or a syllable_modifier such as ◌ं [ANUSVARA] in ॽं -->
+    <set id="dependent_sign" value="VIRAMA | matra | syllable_modifier"/>
+
+    <!-- Santali syllable-closing modifier without Vedic pitch accents: admits संताली and मुँह, refuses अ॒ग्निमी॑ळे [A ANUDATTA GA VIRAMA NA SIGN_I MA SIGN_II UDATTA LLA SIGN_E] -->
+    <pattern id="tone_and_modifier" match="syllable_modifier"/>
+  </definitions>
+
+  <validation>
+    <!-- Shields ॽ [GLOTTAL_STOP] in syllable-coda position after an independent_vowel (अॽ), a non-glottal consonant क—ह [KA—HA] with optional ◌़ [NUKTA] (जमॽ, गड़ॽ), a matra (दाॽ, दाॽगे, ओड़ाॽ, चेॽ), or a syllable_modifier (मुँॽ) -->
+    <keep lookbehind="independent_vowel | [KA - HA] NUKTA? | matra | syllable_modifier" match="GLOTTAL_STOP"/>
+    <!-- Refuses ॽ [GLOTTAL_STOP] anywhere else: word-initially or after spaces/digits/punctuation (ॽ, ॽक, दा ॽक, १ॽ, ।ॽ), after ऽ/॰ (सोऽॽ, का॰ॽ), after another ॽ (दाॽॽ, कॽॽ), or after ◌्/joiners (क्ॽ) -->
+    <reject match="GLOTTAL_STOP"/>
+    <!-- Refuses dependent_sign or akshara_tail after ॽ [GLOTTAL_STOP]: ॽा, ॽ्, ॽं, दाॽऽ, दाॽ॰ -->
+    <reject lookbehind="GLOTTAL_STOP" match="dependent_sign | akshara_tail"/>
+  </validation>
+</orthography>

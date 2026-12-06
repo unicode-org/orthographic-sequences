@@ -1,0 +1,53 @@
+<orthography id="Deva" unicodeVersion="17.0">
+  <!-- Source: ICANN Root Zone Label Generation Rules RZ-LGR-5 for Devanagari (26 May 2022, RFC 7940):
+       83 repertoire code points + eyelash sequences ऱ्य and ऱ्ह, MSR-5 leading-combining-mark check, and WLE 1–7.
+       DNS root-zone labels forbid spaces, digits, hyphens, avagraha, ZWJ, and ZWNJ. -->
+
+  <definitions>
+    <!-- LGR class C (Consonant): admits क—ह (without ऩ ऱ ऴ) and Sindhi ॻ ॼ ॾ ॿ (ॻरु), while ऱ [RRA] is excluded here so bare ऱा fails -->
+    <set id="consonant" value="[KA - NA PA - RA LA LLA VA - HA GGA JJA DDDA BBA]"/>
+    <!-- LGR class C1: consonants permitted before ◌़ [NUKTA], admitting क़ ख़ ग़ च़ छ़ ज़ ड़ ढ़ फ़ (e.g. Kashmiri च़ाय) while refusing य़ [YA NUKTA] -->
+    <set id="nukta_consonant" value="[KA - GA CA - JA DDA DDHA PHA]"/>
+    <!-- LGR class V (Vowel): अ—ऋ, ऍ—औ, ॲ—ॷ, admitting व्हॉट्सॲप [ॲ CANDRA_A] and Kashmiri ॳ [OE], excluding ऌ [VOCALIC_L] and ॠ [VOCALIC_RR] -->
+    <set id="vowel" value="[A - VOCALIC_R CANDRA_E - AU CANDRA_A - UUE]"/>
+    <!-- LGR class V1: Santali vowels आ [AA] and ओ [O] permitted before ◌़ [NUKTA] in आ़ [AA NUKTA] and ओ़ [O NUKTA] -->
+    <set id="santali_nukta_vowel" value="[AA O]"/>
+    <!-- LGR class M (Matra): ◌ऺ ◌ऻ, ◌ा—◌ृ, ◌ॅ—◌ौ, ◌ॏ, ◌ॖ ◌ॗ, admitting Kashmiri कॖर [◌ॖ SIGN_UE], excluding ◌ॄ [SIGN_VOCALIC_RR] and ◌ॢ [SIGN_VOCALIC_L] -->
+    <set id="matra" value="[SIGN_OE SIGN_OOE SIGN_AA - SIGN_VOCALIC_R SIGN_CANDRA_E - SIGN_AU SIGN_AW SIGN_UE SIGN_UUE]"/>
+    <!-- LGR class M1: Santali matras ◌ा [SIGN_AA] and ◌ो [SIGN_O] permitted before ◌़ [NUKTA] in का़ [KA SIGN_AA NUKTA] and को़ [KA SIGN_O NUKTA] -->
+    <set id="santali_nukta_matra" value="[SIGN_AA SIGN_O]"/>
+    <!-- The 83 single code points in the RZ-LGR-5 Devanagari repertoire (excludes ऱ [RRA], ऽ [AVAGRAHA], digits ०—९, and ZWJ/ZWNJ) -->
+    <set id="repertoire" value="[CANDRABINDU - VISARGA A - VOCALIC_R CANDRA_E - NA PA - RA LA LLA VA - NUKTA SIGN_AA - SIGN_VOCALIC_R SIGN_CANDRA_E - VIRAMA SIGN_AW SIGN_UE SIGN_UUE CANDRA_A - UUE GGA JJA DDDA BBA]"/>
+    <!-- Repertoire combining marks (Mn + Mc), forbidden label-initially by MSR-5, e.g. ◌ाभारत [SIGN_AA ...] or ◌ंभारत [ANUSVARA ...] -->
+    <set id="combining_mark" value="[CANDRABINDU - VISARGA SIGN_OE - NUKTA SIGN_AA - SIGN_VOCALIC_R SIGN_CANDRA_E - VIRAMA SIGN_AW SIGN_UE SIGN_UUE]"/>
+    <!-- Multi-codepoint repertoire sequences ऱ + ◌् + य and ऱ + ◌् + ह: admits बऱ्याच [ऱ्य RRA VIRAMA YA] and तऱ्हा [ऱ्ह RRA VIRAMA HA], refuses ऱ्व -->
+    <pattern id="eyelash_ra_ya_ha" match="RRA VIRAMA YA | RRA VIRAMA HA"/>
+    <!-- One label unit: a repertoire code point (भ in भारत) or an eyelash_ra_ya_ha sequence (ऱ्य in बऱ्याच) -->
+    <pattern id="label_unit" match="repertoire | eyelash_ra_ya_ha"/>
+  </definitions>
+
+  <validation>
+    <!-- MSR-5 default check: refuses combining_mark at the start of a label (EDGE), e.g. ◌ाकमल [SIGN_AA KA MA LA] or ◌ंक [ANUSVARA KA] -->
+    <reject match="EDGE combining_mark"/>
+    <!-- WLE 1: shields ◌़ [NUKTA] after nukta_consonant (क़लम, च़ाय), santali_nukta_vowel (आ़ [AA NUKTA]), or santali_nukta_matra (का़ [KA SIGN_AA NUKTA]) -->
+    <keep lookbehind="nukta_consonant | santali_nukta_vowel | santali_nukta_matra" match="NUKTA"/>
+    <!-- Refuses every unshielded ◌़ [NUKTA], whether at the start of the label (◌़क) or after another character (य़ [YA NUKTA], इ़ [I NUKTA], कि़, क़्) -->
+    <reject match="NUKTA"/>
+    <!-- WLE 2: shields ◌् [VIRAMA] after consonant + optional ◌़ [NUKTA] (क्त, क़्ति [KA NUKTA VIRAMA TA SIGN_I]) or after ऱ [RRA] inside ऱ्य/ऱ्ह (बऱ्याच, तऱ्हा) -->
+    <keep lookbehind="consonant NUKTA? | RRA" match="VIRAMA"/>
+    <!-- Refuses every unshielded ◌् [VIRAMA], whether at the start of the label (◌्क), after matras/halant (का्, क््), or after vowel/matra + ◌़ (आ़् [AA NUKTA VIRAMA], का़्) -->
+    <reject match="VIRAMA"/>
+    <!-- WLE 3: shields matra after consonant + optional ◌़ [NUKTA] (कमल, क़ाबिल [KA NUKTA SIGN_AA BA SIGN_I LA]) -->
+    <keep lookbehind="consonant NUKTA?" match="matra"/>
+    <!-- Refuses every unshielded matra, whether at the start of the label (◌ाक), after vowels/matras/halant (आा, काु, क्ा), or after vowel/matra + ◌़ (आ़ा [AA NUKTA SIGN_AA], का़ा) -->
+    <reject match="matra"/>
+    <!-- WLE 4–6: shields ◌ँ ◌ं ◌ः [CANDRABINDU - VISARGA] after vowel (+ optional ◌़), consonant (+ optional ◌़), or matra (+ optional ◌़): अं, आ़ँ, कः, क़ं, काँ, का़ँ -->
+    <keep lookbehind="vowel NUKTA? | consonant NUKTA? | matra NUKTA?" match="[CANDRABINDU - VISARGA]"/>
+    <!-- Refuses every unshielded ◌ँ ◌ं ◌ः [CANDRABINDU - VISARGA], whether at the start of the label (◌ःक) or after halant/modifiers (क्ं, क्ँ, अंः) -->
+    <reject match="[CANDRABINDU - VISARGA]"/>
+    <!-- WLE 7: refuses vowel right after halant ◌् [VIRAMA], e.g. क्अ [KA VIRAMA A] or र्इ [RA VIRAMA I] -->
+    <reject match="VIRAMA vowel"/>
+    <!-- RFC 7940 whole-label check: admits repertoire (भारत, का़) and eyelash_ra_ya_ha (बऱ्याच, तऱ्हा); refuses spaces, ०—९, ऽ [AVAGRAHA], ZWJ/ZWNJ (प्‍र), or bare ऱा -->
+    <accept match="label_unit*"/>
+  </validation>
+</orthography>

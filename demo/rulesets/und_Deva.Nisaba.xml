@@ -1,0 +1,457 @@
+<orthography id="Deva" unicodeVersion="17.0">
+  <!-- Source: Google Nisaba, Brahmic Devanagari (script tag DEVA),
+       https://github.com/google-research/nisaba/tree/main/nisaba/scripts/brahmic
+       Files: wellformed.py (acceptor), visual_norm.py (pipeline),
+       char_util.py (dedup_marks_fst), ../utils/rule.py (rule partitions),
+       data/Deva/{consonant,vowel,vowel_sign,coda,standalone,nfc,visual_rewrite}.textproto
+       and shared data/{consonant,vowel,vowel_sign,coda,standalone,
+       virama,preserve}.textproto.
+       Scope: reference translation of Nisaba's Devanagari acceptor and visual pipeline.
+       Nisaba's visual normalization is NFC (its 11-item table) -> dedup_marks -> visual_rewrite
+       (in rule.py partitions) -> keep VIRAMA + ZWNJ between consonants -> delete every ZWNJ, ZWJ, ZWSP.
+       Because all <orthography> profiles run on Unicode NFC, Nisaba's 11-item NFC table and
+       canonical mark reordering (VIRAMA + NUKTA -> NUKTA + VIRAMA) happen automatically upstream,
+       and Nisaba's non-NFC right-hand targets (ख़ ग़ ज़ य़) are normalized to NFC (ख़ ग़ ज़ य़).
+       Approximations: (1) Nisaba applies all rules of one partition in a single simultaneous pass;
+       here they run one after another in file order, which differs only when two rules of one
+       partition overlap (such as ◌ा + ◌े and ◌े + ◌ा in ◌ा + ◌े + ◌ा). (2) Nisaba's acceptor does not
+       normalize: it rejects non-NFC input such as बड़े with precomposed ड़ [DDDHA], whereas
+       <validation> normalizes to NFC first. (3) Nisaba's FSTs reject strings with characters
+       outside the script's sigma; here such characters pass through. -->
+
+  <definitions>
+    <!-- अ—औ [A—AU], ॠ ॡ [VOCALIC_RR VOCALIC_LL], ॲ [CANDRA_A], e.g. आम and ॲप (excludes ऄ [SHORT_A] and ॳ—ॷ) -->
+    <set id="independent_vowel" value="[A - AU VOCALIC_RR VOCALIC_LL CANDRA_A]"/>
+    <!-- data/vowel_sign.textproto (shared) + data/Deva/vowel_sign.textproto:
+         ◌ा—◌ौ [SIGN_AA—SIGN_AU], ◌ॢ ◌ॣ [SIGN_VOCALIC_L SIGN_VOCALIC_LL] -->
+    <set id="vowel_sign" value="[SIGN_AA - SIGN_AU SIGN_VOCALIC_L SIGN_VOCALIC_LL]"/>
+    <!-- ◌ँ ◌ं ◌ः ◌़ ऽ [CANDRABINDU—VISARGA NUKTA AVAGRAHA], e.g. चाँद, हिंदी, अतः, सोऽहम् -->
+    <set id="coda" value="[CANDRABINDU - VISARGA NUKTA AVAGRAHA]"/>
+    <!-- ॐ [OM], ᳵ ᳶ [VEDIC_SIGN_JIHVAMULIYA VEDIC_SIGN_UPADHMANIYA], ऽ [AVAGRAHA], e.g. ॐ (spaces/digits/dandas are outside single-token acceptor) -->
+    <set id="standalone" value="[OM VEDIC_SIGN_JIHVAMULIYA VEDIC_SIGN_UPADHMANIYA AVAGRAHA]"/>
+
+    <!-- Plain consonant क—ह [KA - HA] (क [KA] in कमल, बऱ्याच; excludes Sindhi implosives ॻ—ॿ [GGA—BBA]) or Hindi nukta base क ख ग ज ड ढ फ य + ◌़ [NUKTA] (ड़ [DDA NUKTA] in सड़क, फ़ in फ़ायदा, य़ [YA NUKTA]; refuses च़ा [CA NUKTA SIGN_AA], though bare च़ passes with ◌़ read as a coda mark) -->
+    <pattern id="consonant" match="[KA - HA] | [KA KHA GA JA DDA DDHA PHA YA] NUKTA"/>
+    <!-- Cluster link: consonant + ◌् [VIRAMA] with optional ZWNJ, e.g. स् in स्त्र and क्‌ [KA VIRAMA ZWNJ] in क्‌ष -->
+    <pattern id="cluster_link" match="consonant VIRAMA ZWNJ?"/>
+    <!-- Cluster: single consonant (क), consonant + ◌् + consonant (स्त्र), or consonant + ◌् + ZWNJ + consonant (क्‌ष [KA VIRAMA ZWNJ SSA]; refuses ZWJ क्‍ष) -->
+    <pattern id="cluster" match="cluster_link* consonant"/>
+    <!-- Syllable: औं (independent_vowel + coda), क्‌ष (cluster), श्रीं & सोऽ (cluster + vowel_sign + coda), or जगत् & स्त्र् (cluster + virama) -->
+    <pattern id="akshara" match="independent_vowel coda? | cluster vowel_sign? coda? | cluster VIRAMA"/>
+    <!-- One token unit: an akshara (क in कमल, श्रीं) or a standalone sign (ॐ [OM]) -->
+    <pattern id="token" match="akshara | standalone"/>
+  </definitions>
+
+  <validation>
+    <!-- Single-token acceptor: admits akshara (सड़क, क्‌ष) and standalone (ॐ [OM], ऽ [AVAGRAHA], ᳵ [VEDIC_SIGN_JIHVAMULIYA]); refuses ZWJ (प्‍र) and spaces/digits (बड़े [DDDHA] passes here because validation normalizes to NFC first, whereas raw Nisaba refuses unnormalized ड़) -->
+    <accept match="token*"/>
+  </validation>
+
+  <visual>
+    <!-- Shields ZWNJ between consonant (plain क or nukta ड़) + ◌् and consonant or independent_vowel: क्‌ष [KA VIRAMA ZWNJ SSA], ड़्‌ग [DDA NUKTA VIRAMA ZWNJ GA], and पुनर्‌इच्छा [PA SIGN_U NA RA VIRAMA ZWNJ I CA VIRAMA CHA SIGN_AA] -->
+    <keep lookbehind="consonant VIRAMA" match="ZWNJ" lookahead="consonant | independent_vowel"/>
+
+    <!-- Step 1. char_util.dedup_marks_fst(): delete a repeat of the same nonspacing mark or joiner (Nisaba's nfc.textproto runs automatically via upstream Unicode NFC) -->
+    <replace lookbehind="COMBINING_CANDRABINDU" match="COMBINING_CANDRABINDU+"/> <!-- ◌̐ [COMBINING_CANDRABINDU]: e.g. क̐̐ [KA COMBINING_CANDRABINDU COMBINING_CANDRABINDU] → क̐ [KA COMBINING_CANDRABINDU] -->
+    <replace lookbehind="CANDRABINDU" match="CANDRABINDU+"/> <!-- ◌ँ [CANDRABINDU]: e.g. कँँ [KA CANDRABINDU CANDRABINDU] → कँ [KA CANDRABINDU] -->
+    <replace lookbehind="ANUSVARA" match="ANUSVARA+"/> <!-- ◌ं [ANUSVARA]: e.g. कंं [KA ANUSVARA ANUSVARA] → कं [KA ANUSVARA] -->
+    <replace lookbehind="SIGN_OE" match="SIGN_OE+"/> <!-- ◌ऺ [SIGN_OE]: e.g. कऺऺ [KA SIGN_OE SIGN_OE] → कऺ [KA SIGN_OE] -->
+    <replace lookbehind="NUKTA" match="NUKTA+"/> <!-- ◌़ [NUKTA]: e.g. ड़़ [DDA NUKTA NUKTA] → ड़ [DDA NUKTA] -->
+    <replace lookbehind="SIGN_U" match="SIGN_U+"/> <!-- ◌ु [SIGN_U]: e.g. कुु [KA SIGN_U SIGN_U] → कु [KA SIGN_U] -->
+    <replace lookbehind="SIGN_UU" match="SIGN_UU+"/> <!-- ◌ू [SIGN_UU]: e.g. कूू [KA SIGN_UU SIGN_UU] → कू [KA SIGN_UU] -->
+    <replace lookbehind="SIGN_VOCALIC_R" match="SIGN_VOCALIC_R+"/> <!-- ◌ृ [SIGN_VOCALIC_R]: e.g. कृृ [KA SIGN_VOCALIC_R SIGN_VOCALIC_R] → कृ [KA SIGN_VOCALIC_R] -->
+    <replace lookbehind="SIGN_VOCALIC_RR" match="SIGN_VOCALIC_RR+"/> <!-- ◌ॄ [SIGN_VOCALIC_RR]: e.g. कॄॄ [KA SIGN_VOCALIC_RR SIGN_VOCALIC_RR] → कॄ [KA SIGN_VOCALIC_RR] -->
+    <replace lookbehind="SIGN_CANDRA_E" match="SIGN_CANDRA_E+"/> <!-- ◌ॅ [SIGN_CANDRA_E]: e.g. कॅॅ [KA SIGN_CANDRA_E SIGN_CANDRA_E] → कॅ [KA SIGN_CANDRA_E] -->
+    <replace lookbehind="SIGN_SHORT_E" match="SIGN_SHORT_E+"/> <!-- ◌ॆ [SIGN_SHORT_E]: e.g. कॆॆ [KA SIGN_SHORT_E SIGN_SHORT_E] → कॆ [KA SIGN_SHORT_E] -->
+    <replace lookbehind="SIGN_E" match="SIGN_E+"/> <!-- ◌े [SIGN_E]: e.g. केे [KA SIGN_E SIGN_E] → के [KA SIGN_E] -->
+    <replace lookbehind="SIGN_AI" match="SIGN_AI+"/> <!-- ◌ै [SIGN_AI]: e.g. कैै [KA SIGN_AI SIGN_AI] → कै [KA SIGN_AI] -->
+    <replace lookbehind="VIRAMA" match="VIRAMA+"/> <!-- ◌् [VIRAMA]: e.g. क्् [KA VIRAMA VIRAMA] → क् [KA VIRAMA] -->
+    <replace lookbehind="ANUDATTA" match="ANUDATTA+"/> <!-- ◌॒ [ANUDATTA]: e.g. क॒॒ [KA ANUDATTA ANUDATTA] → क॒ [KA ANUDATTA] -->
+    <replace lookbehind="SIGN_UE" match="SIGN_UE+"/> <!-- ◌ॖ [SIGN_UE]: e.g. कॖॖ [KA SIGN_UE SIGN_UE] → कॖ [KA SIGN_UE] -->
+    <replace lookbehind="SIGN_UUE" match="SIGN_UUE+"/> <!-- ◌ॗ [SIGN_UUE]: e.g. कॗॗ [KA SIGN_UUE SIGN_UUE] → कॗ [KA SIGN_UUE] -->
+    <replace lookbehind="SIGN_VOCALIC_L" match="SIGN_VOCALIC_L+"/> <!-- ◌ॢ [SIGN_VOCALIC_L]: e.g. कॢॢ [KA SIGN_VOCALIC_L SIGN_VOCALIC_L] → कॢ [KA SIGN_VOCALIC_L] -->
+    <replace lookbehind="SIGN_VOCALIC_LL" match="SIGN_VOCALIC_LL+"/> <!-- ◌ॣ [SIGN_VOCALIC_LL]: e.g. कॣॣ [KA SIGN_VOCALIC_LL SIGN_VOCALIC_LL] → कॣ [KA SIGN_VOCALIC_LL] -->
+    <replace lookbehind="ZWSP" match="ZWSP+"/> <!-- ZWSP: e.g. क + ZWSP + ZWSP + ख → क + ZWSP + ख (before Step 3 clean_joiner) -->
+    <replace lookbehind="ZWNJ" match="ZWNJ+"/> <!-- ZWNJ: e.g. क + ◌् + ZWNJ + ZWNJ + ष → क्‌ष [KA VIRAMA ZWNJ SSA] -->
+    <replace lookbehind="ZWJ" match="ZWJ+"/> <!-- ZWJ: e.g. ख + ◌् + ZWJ + ZWJ + ◌ा → ख्‍ा (then → ख [KHA]) -->
+    <replace lookbehind="SIGN_AY" match="SIGN_AY+"/> <!-- ◌ꣿ [SIGN_AY]: e.g. कꣿꣿ [KA SIGN_AY SIGN_AY] → कꣿ [KA SIGN_AY] -->
+
+    <!-- Step 3. data/Deva/visual_rewrite.textproto (195 context-free rewrites), applied in the
+         3 partitions of utils/rule.py partition_unordered(): a rule whose source contains another
+         rule's source runs in an earlier partition -->
+    <!-- Partition 1 of 3 (171 rules) -->
+    <!-- visual_rewrite.textproto:11: अ + ◌ॆ [A SIGN_SHORT_E] -> ऄ [SHORT_A] -->
+    <replace match="A SIGN_SHORT_E" to="SHORT_A"/>
+    <!-- visual_rewrite.textproto:19: र + ◌् + इ [RA VIRAMA I] -> ई [II] -->
+    <replace match="RA VIRAMA I" to="II"/>
+    <!-- visual_rewrite.textproto:26: उ + ◌ु [U SIGN_U] -> ऊ [UU] -->
+    <replace match="U SIGN_U" to="UU"/>
+    <!-- visual_rewrite.textproto:84: अ + ◌ऺ [A SIGN_OE] -> ॳ [OE] -->
+    <replace match="A SIGN_OE" to="OE"/>
+    <!-- visual_rewrite.textproto:100: अ + ◌ॖ [A SIGN_UE] -> ॶ [UE] -->
+    <replace match="A SIGN_UE" to="UE"/>
+    <!-- visual_rewrite.textproto:104: अ + ◌ॗ [A SIGN_UUE] -> ॷ [UUE] -->
+    <replace match="A SIGN_UUE" to="UUE"/>
+    <!-- visual_rewrite.textproto:460: र + ◌् + ऋ [RA VIRAMA VOCALIC_R] -> र + ◌ृ [RA SIGN_VOCALIC_R] -->
+    <replace match="RA VIRAMA VOCALIC_R" to="RA SIGN_VOCALIC_R"/>
+    <!-- visual_rewrite.textproto:464: र + ◌् + ॠ [RA VIRAMA VOCALIC_RR] -> र + ◌ॄ [RA SIGN_VOCALIC_RR] -->
+    <replace match="RA VIRAMA VOCALIC_RR" to="RA SIGN_VOCALIC_RR"/>
+    <!-- visual_rewrite.textproto:468: र + ◌् + ऌ [RA VIRAMA VOCALIC_L] -> र + ◌ॢ [RA SIGN_VOCALIC_L] -->
+    <replace match="RA VIRAMA VOCALIC_L" to="RA SIGN_VOCALIC_L"/>
+    <!-- visual_rewrite.textproto:472: र + ◌् + ॡ [RA VIRAMA VOCALIC_LL] -> र + ◌ॣ [RA SIGN_VOCALIC_LL] -->
+    <replace match="RA VIRAMA VOCALIC_LL" to="RA SIGN_VOCALIC_LL"/>
+    <!-- visual_rewrite.textproto:489: अ + ◌े [A SIGN_E] -> ऄ [SHORT_A] -->
+    <replace match="A SIGN_E" to="SHORT_A"/>
+    <!-- visual_rewrite.textproto:495: अ + ZWJ + ◌ऺ [A ZWJ SIGN_OE] -> ॳ [OE] -->
+    <replace match="A ZWJ SIGN_OE" to="OE"/>
+    <!-- visual_rewrite.textproto:503: अ + ZWJ + ◌ॆ [A ZWJ SIGN_SHORT_E] -> ऄ [SHORT_A] -->
+    <replace match="A ZWJ SIGN_SHORT_E" to="SHORT_A"/>
+    <!-- visual_rewrite.textproto:507: अ + ZWJ + ◌ॖ [A ZWJ SIGN_UE] -> ॶ [UE] -->
+    <replace match="A ZWJ SIGN_UE" to="UE"/>
+    <!-- visual_rewrite.textproto:511: अ + ZWJ + ◌ॗ [A ZWJ SIGN_UUE] -> ॷ [UUE] -->
+    <replace match="A ZWJ SIGN_UUE" to="UUE"/>
+    <!-- visual_rewrite.textproto:521: ॲ + ◌ं [CANDRA_A ANUSVARA] -> अ + ◌ँ [A CANDRABINDU] -->
+    <replace match="CANDRA_A ANUSVARA" to="A CANDRABINDU"/>
+    <!-- visual_rewrite.textproto:525: ॲ + ◌ँ [CANDRA_A CANDRABINDU] -> अ + ◌ँ [A CANDRABINDU] -->
+    <replace match="CANDRA_A CANDRABINDU" to="A CANDRABINDU"/>
+    <!-- visual_rewrite.textproto:499: अ + ZWJ + ◌ॅ [A ZWJ SIGN_CANDRA_E] -> ॲ [CANDRA_A] -->
+    <replace match="A ZWJ SIGN_CANDRA_E" to="CANDRA_A"/>
+    <!-- visual_rewrite.textproto:531: अ + ◌ॅ + ◌ं [A SIGN_CANDRA_E ANUSVARA] -> अ + ◌ँ [A CANDRABINDU] -->
+    <replace match="A SIGN_CANDRA_E ANUSVARA" to="A CANDRABINDU"/>
+    <!-- visual_rewrite.textproto:535: अ + ◌ॅ + ◌ँ [A SIGN_CANDRA_E CANDRABINDU] -> अ + ◌ँ [A CANDRABINDU] -->
+    <replace match="A SIGN_CANDRA_E CANDRABINDU" to="A CANDRABINDU"/>
+    <!-- visual_rewrite.textproto:567: ऑ + ◌ं [CANDRA_O ANUSVARA] -> आ + ◌ँ [AA CANDRABINDU] -->
+    <replace match="CANDRA_O ANUSVARA" to="AA CANDRABINDU"/>
+    <!-- visual_rewrite.textproto:571: ऑ + ◌ँ [CANDRA_O CANDRABINDU] -> आ + ◌ँ [AA CANDRABINDU] -->
+    <replace match="CANDRA_O CANDRABINDU" to="AA CANDRABINDU"/>
+    <!-- visual_rewrite.textproto:577: अ + ◌ॉ + ◌ं [A SIGN_CANDRA_O ANUSVARA] -> आ + ◌ँ [AA CANDRABINDU] -->
+    <replace match="A SIGN_CANDRA_O ANUSVARA" to="AA CANDRABINDU"/>
+    <!-- visual_rewrite.textproto:581: अ + ◌ॉ + ◌ँ [A SIGN_CANDRA_O CANDRABINDU] -> आ + ◌ँ [AA CANDRABINDU] -->
+    <replace match="A SIGN_CANDRA_O CANDRABINDU" to="AA CANDRABINDU"/>
+    <!-- visual_rewrite.textproto:587: आ + ◌ॅ + ◌ं [AA SIGN_CANDRA_E ANUSVARA] -> आ + ◌ँ [AA CANDRABINDU] -->
+    <replace match="AA SIGN_CANDRA_E ANUSVARA" to="AA CANDRABINDU"/>
+    <!-- visual_rewrite.textproto:591: आ + ◌ॅ + ◌ँ [AA SIGN_CANDRA_E CANDRABINDU] -> आ + ◌ँ [AA CANDRABINDU] -->
+    <replace match="AA SIGN_CANDRA_E CANDRABINDU" to="AA CANDRABINDU"/>
+    <!-- visual_rewrite.textproto:597: अ + ◌ा + ◌ॅ + ◌ं [A SIGN_AA SIGN_CANDRA_E ANUSVARA] -> आ + ◌ँ [AA CANDRABINDU] -->
+    <replace match="A SIGN_AA SIGN_CANDRA_E ANUSVARA" to="AA CANDRABINDU"/>
+    <!-- visual_rewrite.textproto:601: अ + ◌ा + ◌ॅ + ◌ँ [A SIGN_AA SIGN_CANDRA_E CANDRABINDU] -> आ + ◌ँ [AA CANDRABINDU] -->
+    <replace match="A SIGN_AA SIGN_CANDRA_E CANDRABINDU" to="AA CANDRABINDU"/>
+    <!-- visual_rewrite.textproto:618: ऍ + ◌ं [CANDRA_E ANUSVARA] -> ए + ◌ँ [E CANDRABINDU] -->
+    <replace match="CANDRA_E ANUSVARA" to="E CANDRABINDU"/>
+    <!-- visual_rewrite.textproto:622: ऍ + ◌ँ [CANDRA_E CANDRABINDU] -> ए + ◌ँ [E CANDRABINDU] -->
+    <replace match="CANDRA_E CANDRABINDU" to="E CANDRABINDU"/>
+    <!-- visual_rewrite.textproto:628: ए + ◌ॅ + ◌ं [E SIGN_CANDRA_E ANUSVARA] -> ए + ◌ँ [E CANDRABINDU] -->
+    <replace match="E SIGN_CANDRA_E ANUSVARA" to="E CANDRABINDU"/>
+    <!-- visual_rewrite.textproto:632: ए + ◌ॅ + ◌ँ [E SIGN_CANDRA_E CANDRABINDU] -> ए + ◌ँ [E CANDRABINDU] -->
+    <replace match="E SIGN_CANDRA_E CANDRABINDU" to="E CANDRABINDU"/>
+    <!-- visual_rewrite.textproto:640: ◌̐ [COMBINING_CANDRABINDU] -> ◌ँ [CANDRABINDU] (e.g. क̐ → कँ) -->
+    <replace match="COMBINING_CANDRABINDU" to="CANDRABINDU"/>
+    <!-- visual_rewrite.textproto:741: ◌ं + ◌ॅ [ANUSVARA SIGN_CANDRA_E] -> ◌ँ [CANDRABINDU] (e.g. कंॅ → कँ) -->
+    <replace match="ANUSVARA SIGN_CANDRA_E" to="CANDRABINDU"/>
+    <!-- visual_rewrite.textproto:808: ऍ + ◌ॅ [CANDRA_E SIGN_CANDRA_E] -> ऍ [CANDRA_E] -->
+    <replace match="CANDRA_E SIGN_CANDRA_E" to="CANDRA_E"/>
+    <!-- visual_rewrite.textproto:812: ऎ + ◌ॆ [SHORT_E SIGN_SHORT_E] -> ऎ [SHORT_E] -->
+    <replace match="SHORT_E SIGN_SHORT_E" to="SHORT_E"/>
+    <!-- visual_rewrite.textproto:35: ए + ◌ॆ [E SIGN_SHORT_E] -> ऎ [SHORT_E] -->
+    <replace match="E SIGN_SHORT_E" to="SHORT_E"/>
+    <!-- visual_rewrite.textproto:816: ऐ + ◌े [AI SIGN_E] -> ऐ [AI] -->
+    <replace match="AI SIGN_E" to="AI"/>
+    <!-- visual_rewrite.textproto:39: ए + ◌े [E SIGN_E] -> ऐ [AI] -->
+    <replace match="E SIGN_E" to="AI"/>
+    <!-- visual_rewrite.textproto:820: ꣾ + ◌ꣿ [AY SIGN_AY] -> ꣾ [AY] -->
+    <replace match="AY SIGN_AY" to="AY"/>
+    <!-- visual_rewrite.textproto:612: ए + ◌ꣿ [E SIGN_AY] -> ꣾ [AY] -->
+    <replace match="E SIGN_AY" to="AY"/>
+    <!-- visual_rewrite.textproto:826: ◌ॉ + ◌ॅ [SIGN_CANDRA_O SIGN_CANDRA_E] -> ◌ॉ [SIGN_CANDRA_O] (e.g. कॉॅ → कॉ) -->
+    <replace match="SIGN_CANDRA_O SIGN_CANDRA_E" to="SIGN_CANDRA_O"/>
+    <!-- visual_rewrite.textproto:852: ऑ + ◌ॅ [CANDRA_O SIGN_CANDRA_E] -> ऑ [CANDRA_O] -->
+    <replace match="CANDRA_O SIGN_CANDRA_E" to="CANDRA_O"/>
+    <!-- visual_rewrite.textproto:856: ऒ + ◌ॆ [SHORT_O SIGN_SHORT_E] -> ऒ [SHORT_O] -->
+    <replace match="SHORT_O SIGN_SHORT_E" to="SHORT_O"/>
+    <!-- visual_rewrite.textproto:53: अ + ◌ॊ [A SIGN_SHORT_O] -> ऒ [SHORT_O] -->
+    <replace match="A SIGN_SHORT_O" to="SHORT_O"/>
+    <!-- visual_rewrite.textproto:57: आ + ◌ॆ [AA SIGN_SHORT_E] -> ऒ [SHORT_O] -->
+    <replace match="AA SIGN_SHORT_E" to="SHORT_O"/>
+    <!-- visual_rewrite.textproto:545: अ + ◌ा + ◌ॆ [A SIGN_AA SIGN_SHORT_E] -> ऒ [SHORT_O] -->
+    <replace match="A SIGN_AA SIGN_SHORT_E" to="SHORT_O"/>
+    <!-- visual_rewrite.textproto:830: ◌ॊ + ◌ॆ [SIGN_SHORT_O SIGN_SHORT_E] -> ◌ॊ [SIGN_SHORT_O] (e.g. कॊॆ → कॊ) -->
+    <replace match="SIGN_SHORT_O SIGN_SHORT_E" to="SIGN_SHORT_O"/>
+    <!-- visual_rewrite.textproto:860: ओ + ◌े [O SIGN_E] -> ओ [O] -->
+    <replace match="O SIGN_E" to="O"/>
+    <!-- visual_rewrite.textproto:62: अ + ◌ो [A SIGN_O] -> ओ [O] -->
+    <replace match="A SIGN_O" to="O"/>
+    <!-- visual_rewrite.textproto:66: आ + ◌े [AA SIGN_E] -> ओ [O] -->
+    <replace match="AA SIGN_E" to="O"/>
+    <!-- visual_rewrite.textproto:549: अ + ◌ा + ◌े [A SIGN_AA SIGN_E] -> ओ [O] -->
+    <replace match="A SIGN_AA SIGN_E" to="O"/>
+    <!-- visual_rewrite.textproto:834: ◌ो + ◌े [SIGN_O SIGN_E] -> ◌ो [SIGN_O] (e.g. कोे → को) -->
+    <replace match="SIGN_O SIGN_E" to="SIGN_O"/>
+    <!-- visual_rewrite.textproto:868: ॴ + ◌ऺ [OOE SIGN_OE] -> ॴ [OOE] -->
+    <replace match="OOE SIGN_OE" to="OOE"/>
+    <!-- visual_rewrite.textproto:88: अ + ◌ऻ [A SIGN_OOE] -> ॴ [OOE] -->
+    <replace match="A SIGN_OOE" to="OOE"/>
+    <!-- visual_rewrite.textproto:92: आ + ◌ऺ [AA SIGN_OE] -> ॴ [OOE] -->
+    <replace match="AA SIGN_OE" to="OOE"/>
+    <!-- visual_rewrite.textproto:557: अ + ◌ा + ◌ऺ [A SIGN_AA SIGN_OE] -> ॴ [OOE] -->
+    <replace match="A SIGN_AA SIGN_OE" to="OOE"/>
+    <!-- visual_rewrite.textproto:842: ◌ऻ + ◌ऺ [SIGN_OOE SIGN_OE] -> ◌ऻ [SIGN_OOE] (e.g. कऻऺ → कऻ) -->
+    <replace match="SIGN_OOE SIGN_OE" to="SIGN_OOE"/>
+    <!-- visual_rewrite.textproto:872: ॵ + ◌ꣿ [AW SIGN_AY] -> ॵ [AW] -->
+    <replace match="AW SIGN_AY" to="AW"/>
+    <!-- visual_rewrite.textproto:96: अ + ◌ॏ [A SIGN_AW] -> ॵ [AW] -->
+    <replace match="A SIGN_AW" to="AW"/>
+    <!-- visual_rewrite.textproto:561: अ + ◌ा + ◌ꣿ [A SIGN_AA SIGN_AY] -> ॵ [AW] -->
+    <replace match="A SIGN_AA SIGN_AY" to="AW"/>
+    <!-- visual_rewrite.textproto:608: आ + ◌ꣿ [AA SIGN_AY] -> ॵ [AW] -->
+    <replace match="AA SIGN_AY" to="AW"/>
+    <!-- visual_rewrite.textproto:846: ◌ॏ + ◌ꣿ [SIGN_AW SIGN_AY] -> ◌ॏ [SIGN_AW] (e.g. कॏꣿ → कॏ) -->
+    <replace match="SIGN_AW SIGN_AY" to="SIGN_AW"/>
+    <!-- visual_rewrite.textproto:883: ऱ + ◌़ [RRA NUKTA] -> ऱ [RRA] -->
+    <replace match="RRA NUKTA" to="RRA"/>
+    <!-- visual_rewrite.textproto:887: ऴ + ◌़ [LLLA NUKTA] -> ऴ [LLLA] -->
+    <replace match="LLLA NUKTA" to="LLLA"/>
+    <!-- visual_rewrite.textproto:71: अ + ◌ौ [A SIGN_AU] -> औ [AU] -->
+    <replace match="A SIGN_AU" to="AU"/>
+    <!-- visual_rewrite.textproto:838: ◌ौ + ◌ै [SIGN_AU SIGN_AI] -> ◌ौ [SIGN_AU] (e.g. कौै → कौ) -->
+    <replace match="SIGN_AU SIGN_AI" to="SIGN_AU"/>
+    <!-- visual_rewrite.textproto:75: आ + ◌ै [AA SIGN_AI] -> औ [AU] -->
+    <replace match="AA SIGN_AI" to="AU"/>
+    <!-- visual_rewrite.textproto:515: अ + ZWJ + ◌ा [A ZWJ SIGN_AA] -> आ [AA] -->
+    <replace match="A ZWJ SIGN_AA" to="AA"/>
+    <!-- visual_rewrite.textproto:112: ख + ◌् + ◌ा [KHA VIRAMA SIGN_AA] -> ख [KHA] (e.g. स्ख्ा → स्ख) -->
+    <replace match="KHA VIRAMA SIGN_AA" to="KHA"/>
+    <!-- visual_rewrite.textproto:116: ख + ◌् + ZWJ + ◌ा [KHA VIRAMA ZWJ SIGN_AA] -> ख [KHA] (e.g. स्ख्‍ा → स्ख) -->
+    <replace match="KHA VIRAMA ZWJ SIGN_AA" to="KHA"/>
+    <!-- visual_rewrite.textproto:120: ग + ◌् + ◌ा [GA VIRAMA SIGN_AA] -> ग [GA] (e.g. स्ग्ा → स्ग) -->
+    <replace match="GA VIRAMA SIGN_AA" to="GA"/>
+    <!-- visual_rewrite.textproto:124: ग + ◌् + ZWJ + ◌ा [GA VIRAMA ZWJ SIGN_AA] -> ग [GA] (e.g. स्ग्‍ा → स्ग) -->
+    <replace match="GA VIRAMA ZWJ SIGN_AA" to="GA"/>
+    <!-- visual_rewrite.textproto:128: घ + ◌् + ◌ा [GHA VIRAMA SIGN_AA] -> घ [GHA] (e.g. स्घ्ा → स्घ) -->
+    <replace match="GHA VIRAMA SIGN_AA" to="GHA"/>
+    <!-- visual_rewrite.textproto:132: घ + ◌् + ZWJ + ◌ा [GHA VIRAMA ZWJ SIGN_AA] -> घ [GHA] (e.g. स्घ्‍ा → स्घ) -->
+    <replace match="GHA VIRAMA ZWJ SIGN_AA" to="GHA"/>
+    <!-- visual_rewrite.textproto:144: ज + ◌् + ◌ा [JA VIRAMA SIGN_AA] -> ज [JA] (e.g. स्ज्ा → स्ज) -->
+    <replace match="JA VIRAMA SIGN_AA" to="JA"/>
+    <!-- visual_rewrite.textproto:148: ज + ◌् + ZWJ + ◌ा [JA VIRAMA ZWJ SIGN_AA] -> ज [JA] (e.g. स्ज्‍ा → स्ज) -->
+    <replace match="JA VIRAMA ZWJ SIGN_AA" to="JA"/>
+    <!-- visual_rewrite.textproto:152: झ + ◌् + ◌ा [JHA VIRAMA SIGN_AA] -> झ [JHA] (e.g. स्झ्ा → स्झ) -->
+    <replace match="JHA VIRAMA SIGN_AA" to="JHA"/>
+    <!-- visual_rewrite.textproto:156: झ + ◌् + ZWJ + ◌ा [JHA VIRAMA ZWJ SIGN_AA] -> झ [JHA] (e.g. स्झ्‍ा → स्झ) -->
+    <replace match="JHA VIRAMA ZWJ SIGN_AA" to="JHA"/>
+    <!-- visual_rewrite.textproto:160: ञ + ◌् + ◌ा [NYA VIRAMA SIGN_AA] -> ञ [NYA] (e.g. स्ञ्ा → स्ञ) -->
+    <replace match="NYA VIRAMA SIGN_AA" to="NYA"/>
+    <!-- visual_rewrite.textproto:164: ञ + ◌् + ZWJ + ◌ा [NYA VIRAMA ZWJ SIGN_AA] -> ञ [NYA] (e.g. स्ञ्‍ा → स्ञ) -->
+    <replace match="NYA VIRAMA ZWJ SIGN_AA" to="NYA"/>
+    <!-- visual_rewrite.textproto:168: ण + ◌् + ◌ा [NNA VIRAMA SIGN_AA] -> ण [NNA] (e.g. स्ण्ा → स्ण) -->
+    <replace match="NNA VIRAMA SIGN_AA" to="NNA"/>
+    <!-- visual_rewrite.textproto:172: ण + ◌् + ZWJ + ◌ा [NNA VIRAMA ZWJ SIGN_AA] -> ण [NNA] (e.g. स्ण्‍ा → स्ण) -->
+    <replace match="NNA VIRAMA ZWJ SIGN_AA" to="NNA"/>
+    <!-- visual_rewrite.textproto:184: थ + ◌् + ◌ा [THA VIRAMA SIGN_AA] -> थ [THA] (e.g. स्थ्ा → स्थ) -->
+    <replace match="THA VIRAMA SIGN_AA" to="THA"/>
+    <!-- visual_rewrite.textproto:188: थ + ◌् + ZWJ + ◌ा [THA VIRAMA ZWJ SIGN_AA] -> थ [THA] (e.g. स्थ्‍ा → स्थ) -->
+    <replace match="THA VIRAMA ZWJ SIGN_AA" to="THA"/>
+    <!-- visual_rewrite.textproto:192: ध + ◌् + ◌ा [DHA VIRAMA SIGN_AA] -> ध [DHA] (e.g. स्ध्ा → स्ध) -->
+    <replace match="DHA VIRAMA SIGN_AA" to="DHA"/>
+    <!-- visual_rewrite.textproto:196: ध + ◌् + ZWJ + ◌ा [DHA VIRAMA ZWJ SIGN_AA] -> ध [DHA] (e.g. स्ध्‍ा → स्ध) -->
+    <replace match="DHA VIRAMA ZWJ SIGN_AA" to="DHA"/>
+    <!-- visual_rewrite.textproto:200: न + ◌् + ◌ा [NA VIRAMA SIGN_AA] -> न [NA] (e.g. स्न्ा → स्न) -->
+    <replace match="NA VIRAMA SIGN_AA" to="NA"/>
+    <!-- visual_rewrite.textproto:204: न + ◌् + ZWJ + ◌ा [NA VIRAMA ZWJ SIGN_AA] -> न [NA] (e.g. स्न्‍ा → स्न) -->
+    <replace match="NA VIRAMA ZWJ SIGN_AA" to="NA"/>
+    <!-- visual_rewrite.textproto:208: ऩ + ◌् + ◌ा [NNNA VIRAMA SIGN_AA] -> ऩ [NNNA] (e.g. स्ऩ्ा → स्ऩ) -->
+    <replace match="NNNA VIRAMA SIGN_AA" to="NNNA"/>
+    <!-- visual_rewrite.textproto:212: ऩ + ◌् + ZWJ + ◌ा [NNNA VIRAMA ZWJ SIGN_AA] -> ऩ [NNNA] (e.g. स्ऩ्‍ा → स्ऩ) -->
+    <replace match="NNNA VIRAMA ZWJ SIGN_AA" to="NNNA"/>
+    <!-- visual_rewrite.textproto:879: ऩ + ◌़ [NNNA NUKTA] -> ऩ [NNNA] -->
+    <replace match="NNNA NUKTA" to="NNNA"/>
+    <!-- visual_rewrite.textproto:224: प + ◌् + ◌ा [PA VIRAMA SIGN_AA] -> प [PA] (e.g. स्प्ा → स्प) -->
+    <replace match="PA VIRAMA SIGN_AA" to="PA"/>
+    <!-- visual_rewrite.textproto:228: प + ◌् + ZWJ + ◌ा [PA VIRAMA ZWJ SIGN_AA] -> प [PA] (e.g. स्प्‍ा → स्प) -->
+    <replace match="PA VIRAMA ZWJ SIGN_AA" to="PA"/>
+    <!-- visual_rewrite.textproto:232: ब + ◌् + ◌ा [BA VIRAMA SIGN_AA] -> ब [BA] (e.g. स्ब्ा → स्ब) -->
+    <replace match="BA VIRAMA SIGN_AA" to="BA"/>
+    <!-- visual_rewrite.textproto:236: ब + ◌् + ZWJ + ◌ा [BA VIRAMA ZWJ SIGN_AA] -> ब [BA] (e.g. स्ब्‍ा → स्ब) -->
+    <replace match="BA VIRAMA ZWJ SIGN_AA" to="BA"/>
+    <!-- visual_rewrite.textproto:240: भ + ◌् + ◌ा [BHA VIRAMA SIGN_AA] -> भ [BHA] (e.g. स्भ्ा → स्भ) -->
+    <replace match="BHA VIRAMA SIGN_AA" to="BHA"/>
+    <!-- visual_rewrite.textproto:244: भ + ◌् + ZWJ + ◌ा [BHA VIRAMA ZWJ SIGN_AA] -> भ [BHA] (e.g. स्भ्‍ा → स्भ) -->
+    <replace match="BHA VIRAMA ZWJ SIGN_AA" to="BHA"/>
+    <!-- visual_rewrite.textproto:248: म + ◌् + ◌ा [MA VIRAMA SIGN_AA] -> म [MA] (e.g. स्म्ा → स्म) -->
+    <replace match="MA VIRAMA SIGN_AA" to="MA"/>
+    <!-- visual_rewrite.textproto:252: म + ◌् + ZWJ + ◌ा [MA VIRAMA ZWJ SIGN_AA] -> म [MA] (e.g. स्म्‍ा → स्म) -->
+    <replace match="MA VIRAMA ZWJ SIGN_AA" to="MA"/>
+    <!-- visual_rewrite.textproto:256: य + ◌् + ◌ा [YA VIRAMA SIGN_AA] -> य [YA] (e.g. स्य्ा → स्य) -->
+    <replace match="YA VIRAMA SIGN_AA" to="YA"/>
+    <!-- visual_rewrite.textproto:260: य + ◌् + ZWJ + ◌ा [YA VIRAMA ZWJ SIGN_AA] -> य [YA] (e.g. स्य्‍ा → स्य) -->
+    <replace match="YA VIRAMA ZWJ SIGN_AA" to="YA"/>
+    <!-- visual_rewrite.textproto:264: ल + ◌् + ◌ा [LA VIRAMA SIGN_AA] -> ल [LA] (e.g. स्ल्ा → स्ल) -->
+    <replace match="LA VIRAMA SIGN_AA" to="LA"/>
+    <!-- visual_rewrite.textproto:268: ल + ◌् + ZWJ + ◌ा [LA VIRAMA ZWJ SIGN_AA] -> ल [LA] (e.g. स्ल्‍ा → स्ल) -->
+    <replace match="LA VIRAMA ZWJ SIGN_AA" to="LA"/>
+    <!-- visual_rewrite.textproto:272: व + ◌् + ◌ा [VA VIRAMA SIGN_AA] -> व [VA] (e.g. स्व्ा → स्व) -->
+    <replace match="VA VIRAMA SIGN_AA" to="VA"/>
+    <!-- visual_rewrite.textproto:276: व + ◌् + ZWJ + ◌ा [VA VIRAMA ZWJ SIGN_AA] -> व [VA] (e.g. स्व्‍ा → स्व) -->
+    <replace match="VA VIRAMA ZWJ SIGN_AA" to="VA"/>
+    <!-- visual_rewrite.textproto:280: श + ◌् + ◌ा [SHA VIRAMA SIGN_AA] -> श [SHA] (e.g. स्श्ा → स्श) -->
+    <replace match="SHA VIRAMA SIGN_AA" to="SHA"/>
+    <!-- visual_rewrite.textproto:284: श + ◌् + ZWJ + ◌ा [SHA VIRAMA ZWJ SIGN_AA] -> श [SHA] (e.g. स्श्‍ा → स्श) -->
+    <replace match="SHA VIRAMA ZWJ SIGN_AA" to="SHA"/>
+    <!-- visual_rewrite.textproto:296: स + ◌् + ◌ा [SA VIRAMA SIGN_AA] -> स [SA] (e.g. स्स्ा → स्स) -->
+    <replace match="SA VIRAMA SIGN_AA" to="SA"/>
+    <!-- visual_rewrite.textproto:300: स + ◌् + ZWJ + ◌ा [SA VIRAMA ZWJ SIGN_AA] -> स [SA] (e.g. स्स्‍ा → स्स) -->
+    <replace match="SA VIRAMA ZWJ SIGN_AA" to="SA"/>
+    <!-- visual_rewrite.textproto:312: ख + ◌़ + ◌् + ◌ा [KHA NUKTA VIRAMA SIGN_AA] -> ख + ◌़ [KHA NUKTA] (e.g. स्ख़्ा → स्ख़) -->
+    <replace match="KHA NUKTA VIRAMA SIGN_AA" to="KHA NUKTA"/>
+    <!-- visual_rewrite.textproto:316: ख + ◌़ + ◌् + ZWJ + ◌ा [KHA NUKTA VIRAMA ZWJ SIGN_AA] -> ख + ◌़ [KHA NUKTA] (e.g. स्ख़्‍ा → स्ख़) -->
+    <replace match="KHA NUKTA VIRAMA ZWJ SIGN_AA" to="KHA NUKTA"/>
+    <!-- visual_rewrite.textproto:328: ग + ◌़ + ◌् + ◌ा [GA NUKTA VIRAMA SIGN_AA] -> ग + ◌़ [GA NUKTA] (e.g. स्ग़्ा → स्ग़) -->
+    <replace match="GA NUKTA VIRAMA SIGN_AA" to="GA NUKTA"/>
+    <!-- visual_rewrite.textproto:332: ग + ◌़ + ◌् + ZWJ + ◌ा [GA NUKTA VIRAMA ZWJ SIGN_AA] -> ग + ◌़ [GA NUKTA] (e.g. स्ग़्‍ा → स्ग़) -->
+    <replace match="GA NUKTA VIRAMA ZWJ SIGN_AA" to="GA NUKTA"/>
+    <!-- visual_rewrite.textproto:344: ज + ◌़ + ◌् + ◌ा [JA NUKTA VIRAMA SIGN_AA] -> ज + ◌़ [JA NUKTA] (e.g. स्ज़्ा → स्ज़) -->
+    <replace match="JA NUKTA VIRAMA SIGN_AA" to="JA NUKTA"/>
+    <!-- visual_rewrite.textproto:348: ज + ◌़ + ◌् + ZWJ + ◌ा [JA NUKTA VIRAMA ZWJ SIGN_AA] -> ज + ◌़ [JA NUKTA] (e.g. स्ज़्‍ा → स्ज़) -->
+    <replace match="JA NUKTA VIRAMA ZWJ SIGN_AA" to="JA NUKTA"/>
+    <!-- visual_rewrite.textproto:360: य + ◌़ + ◌् + ◌ा [YA NUKTA VIRAMA SIGN_AA] -> य + ◌़ [YA NUKTA] (e.g. स्य़्ा → स्य़) -->
+    <replace match="YA NUKTA VIRAMA SIGN_AA" to="YA NUKTA"/>
+    <!-- visual_rewrite.textproto:364: य + ◌़ + ◌् + ZWJ + ◌ा [YA NUKTA VIRAMA ZWJ SIGN_AA] -> य + ◌़ [YA NUKTA] (e.g. स्य़्‍ा → स्य़) -->
+    <replace match="YA NUKTA VIRAMA ZWJ SIGN_AA" to="YA NUKTA"/>
+    <!-- visual_rewrite.textproto:480: र + ◌् + ZWJ [RA VIRAMA ZWJ] -> ऱ + ◌् [RRA VIRAMA] (e.g. ब + र + ◌् + ZWJ + या → बऱ्या) -->
+    <replace match="RA VIRAMA ZWJ" to="RRA VIRAMA"/>
+    <!-- visual_rewrite.textproto:368: ॹ + ◌् + ◌ा [ZHA VIRAMA SIGN_AA] -> ॹ [ZHA] (e.g. स्ॹ्ा → स्ॹ) -->
+    <replace match="ZHA VIRAMA SIGN_AA" to="ZHA"/>
+    <!-- visual_rewrite.textproto:372: ॹ + ◌् + ZWJ + ◌ा [ZHA VIRAMA ZWJ SIGN_AA] -> ॹ [ZHA] (e.g. स्ॹ्‍ा → स्ॹ) -->
+    <replace match="ZHA VIRAMA ZWJ SIGN_AA" to="ZHA"/>
+    <!-- visual_rewrite.textproto:376: ॺ + ◌् + ◌ा [HEAVY_YA VIRAMA SIGN_AA] -> ॺ [HEAVY_YA] (e.g. स्ॺ्ा → स्ॺ) -->
+    <replace match="HEAVY_YA VIRAMA SIGN_AA" to="HEAVY_YA"/>
+    <!-- visual_rewrite.textproto:380: ॺ + ◌् + ZWJ + ◌ा [HEAVY_YA VIRAMA ZWJ SIGN_AA] -> ॺ [HEAVY_YA] (e.g. स्ॺ्‍ा → स्ॺ) -->
+    <replace match="HEAVY_YA VIRAMA ZWJ SIGN_AA" to="HEAVY_YA"/>
+    <!-- visual_rewrite.textproto:384: ॻ + ◌् + ◌ा [GGA VIRAMA SIGN_AA] -> ॻ [GGA] (e.g. स्ॻ्ा → स्ॻ) -->
+    <replace match="GGA VIRAMA SIGN_AA" to="GGA"/>
+    <!-- visual_rewrite.textproto:388: ॻ + ◌् + ZWJ + ◌ा [GGA VIRAMA ZWJ SIGN_AA] -> ॻ [GGA] (e.g. स्ॻ्‍ा → स्ॻ) -->
+    <replace match="GGA VIRAMA ZWJ SIGN_AA" to="GGA"/>
+    <!-- visual_rewrite.textproto:767: ग + ◌॒ [GA ANUDATTA] -> ॻ [GGA] -->
+    <replace match="GA ANUDATTA" to="GGA"/>
+    <!-- visual_rewrite.textproto:392: ॼ + ◌् + ◌ा [JJA VIRAMA SIGN_AA] -> ॼ [JJA] (e.g. स्ॼ्ा → स्ॼ) -->
+    <replace match="JJA VIRAMA SIGN_AA" to="JJA"/>
+    <!-- visual_rewrite.textproto:396: ॼ + ◌् + ZWJ + ◌ा [JJA VIRAMA ZWJ SIGN_AA] -> ॼ [JJA] (e.g. स्ॼ्‍ा → स्ॼ) -->
+    <replace match="JJA VIRAMA ZWJ SIGN_AA" to="JJA"/>
+    <!-- visual_rewrite.textproto:771: ज + ◌॒ [JA ANUDATTA] -> ॼ [JJA] -->
+    <replace match="JA ANUDATTA" to="JJA"/>
+    <!-- visual_rewrite.textproto:400: ॾ + ◌् + ◌ा [DDDA VIRAMA SIGN_AA] -> ॾ [DDDA] (e.g. स्ॾ्ा → स्ॾ) -->
+    <replace match="DDDA VIRAMA SIGN_AA" to="DDDA"/>
+    <!-- visual_rewrite.textproto:404: ॾ + ◌् + ZWJ + ◌ा [DDDA VIRAMA ZWJ SIGN_AA] -> ॾ [DDDA] (e.g. स्ॾ्‍ा → स्ॾ) -->
+    <replace match="DDDA VIRAMA ZWJ SIGN_AA" to="DDDA"/>
+    <!-- visual_rewrite.textproto:775: ड + ◌॒ [DDA ANUDATTA] -> ॾ [DDDA] -->
+    <replace match="DDA ANUDATTA" to="DDDA"/>
+    <!-- visual_rewrite.textproto:408: ॿ + ◌् + ◌ा [BBA VIRAMA SIGN_AA] -> ॿ [BBA] (e.g. स्ॿ्ा → स्ॿ) -->
+    <replace match="BBA VIRAMA SIGN_AA" to="BBA"/>
+    <!-- visual_rewrite.textproto:412: ॿ + ◌् + ZWJ + ◌ा [BBA VIRAMA ZWJ SIGN_AA] -> ॿ [BBA] (e.g. स्ॿ्‍ा → स्ॿ) -->
+    <replace match="BBA VIRAMA ZWJ SIGN_AA" to="BBA"/>
+    <!-- visual_rewrite.textproto:779: ब + ◌॒ [BA ANUDATTA] -> ॿ [BBA] -->
+    <replace match="BA ANUDATTA" to="BBA"/>
+    <!-- visual_rewrite.textproto:420: क + ◌् + च + ◌् + ◌ा [KA VIRAMA CA VIRAMA SIGN_AA] -> क + ◌् + च [KA VIRAMA CA] (e.g. स्क्च्ा → स्क्च) -->
+    <replace match="KA VIRAMA CA VIRAMA SIGN_AA" to="KA VIRAMA CA"/>
+    <!-- visual_rewrite.textproto:424: क + ◌् + च + ◌् + ZWJ + ◌ा [KA VIRAMA CA VIRAMA ZWJ SIGN_AA] -> क + ◌् + च [KA VIRAMA CA] (e.g. स्क्च्‍ा → स्क्च) -->
+    <replace match="KA VIRAMA CA VIRAMA ZWJ SIGN_AA" to="KA VIRAMA CA"/>
+    <!-- visual_rewrite.textproto:429: क + ◌् + ष + ◌् + ◌ा [KA VIRAMA SSA VIRAMA SIGN_AA] -> क + ◌् + ष [KA VIRAMA SSA] (e.g. स्क्ष्ा → स्क्ष) -->
+    <replace match="KA VIRAMA SSA VIRAMA SIGN_AA" to="KA VIRAMA SSA"/>
+    <!-- visual_rewrite.textproto:433: क + ◌् + ष + ◌् + ZWJ + ◌ा [KA VIRAMA SSA VIRAMA ZWJ SIGN_AA] -> क + ◌् + ष [KA VIRAMA SSA] (e.g. स्क्ष्‍ा → स्क्ष) -->
+    <replace match="KA VIRAMA SSA VIRAMA ZWJ SIGN_AA" to="KA VIRAMA SSA"/>
+    <!-- visual_rewrite.textproto:438: त + ◌् + त + ◌् + ◌ा [TA VIRAMA TA VIRAMA SIGN_AA] -> त + ◌् + त [TA VIRAMA TA] (e.g. स्त्त्ा → स्त्त) -->
+    <replace match="TA VIRAMA TA VIRAMA SIGN_AA" to="TA VIRAMA TA"/>
+    <!-- visual_rewrite.textproto:442: त + ◌् + त + ◌् + ZWJ + ◌ा [TA VIRAMA TA VIRAMA ZWJ SIGN_AA] -> त + ◌् + त [TA VIRAMA TA] (e.g. स्त्त्‍ा → स्त्त) -->
+    <replace match="TA VIRAMA TA VIRAMA ZWJ SIGN_AA" to="TA VIRAMA TA"/>
+    <!-- visual_rewrite.textproto:447: न + ◌् + त + ◌् + ◌ा [NA VIRAMA TA VIRAMA SIGN_AA] -> न + ◌् + त [NA VIRAMA TA] (e.g. स्न्त्ा → स्न्त) -->
+    <replace match="NA VIRAMA TA VIRAMA SIGN_AA" to="NA VIRAMA TA"/>
+    <!-- visual_rewrite.textproto:451: न + ◌् + त + ◌् + ZWJ + ◌ा [NA VIRAMA TA VIRAMA ZWJ SIGN_AA] -> न + ◌् + त [NA VIRAMA TA] (e.g. स्न्त्‍ा → स्न्त) -->
+    <replace match="NA VIRAMA TA VIRAMA ZWJ SIGN_AA" to="NA VIRAMA TA"/>
+    <!-- visual_rewrite.textproto:553: अ + ◌ा + ◌ै [A SIGN_AA SIGN_AI] -> औ [AU] -->
+    <replace match="A SIGN_AA SIGN_AI" to="AU"/>
+    <!-- visual_rewrite.textproto:703: ◌ॅ + ◌ा [SIGN_CANDRA_E SIGN_AA] -> ◌ॉ [SIGN_CANDRA_O] (e.g. कॅा → कॉ) -->
+    <replace match="SIGN_CANDRA_E SIGN_AA" to="SIGN_CANDRA_O"/>
+    <!-- visual_rewrite.textproto:707: ◌ॆ + ◌ा [SIGN_SHORT_E SIGN_AA] -> ◌ॊ [SIGN_SHORT_O] (e.g. कॆा → कॊ) -->
+    <replace match="SIGN_SHORT_E SIGN_AA" to="SIGN_SHORT_O"/>
+    <!-- visual_rewrite.textproto:711: ◌े + ◌ा [SIGN_E SIGN_AA] -> ◌ो [SIGN_O] (e.g. केा → को) -->
+    <replace match="SIGN_E SIGN_AA" to="SIGN_O"/>
+    <!-- visual_rewrite.textproto:715: ◌ै + ◌ा [SIGN_AI SIGN_AA] -> ◌ौ [SIGN_AU] (e.g. कैा → कौ) -->
+    <replace match="SIGN_AI SIGN_AA" to="SIGN_AU"/>
+    <!-- visual_rewrite.textproto:719: ◌ऺ + ◌ा [SIGN_OE SIGN_AA] -> ◌ऻ [SIGN_OOE] (e.g. कऺा → कऻ) -->
+    <replace match="SIGN_OE SIGN_AA" to="SIGN_OOE"/>
+    <!-- visual_rewrite.textproto:723: ◌ꣿ + ◌ा [SIGN_AY SIGN_AA] -> ◌ॏ [SIGN_AW] (e.g. कꣿा → कॏ) -->
+    <replace match="SIGN_AY SIGN_AA" to="SIGN_AW"/>
+    <!-- visual_rewrite.textproto:745: ◌ं + ◌ॆ [ANUSVARA SIGN_SHORT_E] -> ◌ॆ + ◌ं [SIGN_SHORT_E ANUSVARA] (e.g. कंॆ → कॆं) -->
+    <replace match="ANUSVARA SIGN_SHORT_E" to="SIGN_SHORT_E ANUSVARA"/>
+    <!-- visual_rewrite.textproto:749: ◌ं + ◌े [ANUSVARA SIGN_E] -> ◌े + ◌ं [SIGN_E ANUSVARA] (e.g. कंे → कें) -->
+    <replace match="ANUSVARA SIGN_E" to="SIGN_E ANUSVARA"/>
+    <!-- visual_rewrite.textproto:753: ◌ं + ◌ै [ANUSVARA SIGN_AI] -> ◌ै + ◌ं [SIGN_AI ANUSVARA] (e.g. कंै → कैं) -->
+    <replace match="ANUSVARA SIGN_AI" to="SIGN_AI ANUSVARA"/>
+    <!-- visual_rewrite.textproto:757: ◌ं + ◌ऺ [ANUSVARA SIGN_OE] -> ◌ऺ + ◌ं [SIGN_OE ANUSVARA] (e.g. कंऺ → कऺं) -->
+    <replace match="ANUSVARA SIGN_OE" to="SIGN_OE ANUSVARA"/>
+    <!-- visual_rewrite.textproto:761: ◌ं + ◌ꣿ [ANUSVARA SIGN_AY] -> ◌ꣿ + ◌ं [SIGN_AY ANUSVARA] (e.g. कंꣿ → कꣿं) -->
+    <replace match="ANUSVARA SIGN_AY" to="SIGN_AY ANUSVARA"/>
+    <!-- visual_rewrite.textproto:786: ◌े + ◌ि [SIGN_E SIGN_I] -> ◌ि [SIGN_I] (e.g. केि → कि) -->
+    <replace match="SIGN_E SIGN_I" to="SIGN_I"/>
+    <!-- visual_rewrite.textproto:790: ◌े + ◌ॅ [SIGN_E SIGN_CANDRA_E] -> ◌ॅ [SIGN_CANDRA_E] (e.g. केॅ → कॅ) -->
+    <replace match="SIGN_E SIGN_CANDRA_E" to="SIGN_CANDRA_E"/>
+    <!-- visual_rewrite.textproto:794: ◌े + ◌ै [SIGN_E SIGN_AI] -> ◌ै [SIGN_AI] (e.g. केै → कै) -->
+    <replace match="SIGN_E SIGN_AI" to="SIGN_AI"/>
+    <!-- visual_rewrite.textproto:800: औ + ◌े [AU SIGN_E] -> औ [AU] -->
+    <replace match="AU SIGN_E" to="AU"/>
+    <!-- visual_rewrite.textproto:864: औ + ◌ै [AU SIGN_AI] -> औ [AU] -->
+    <replace match="AU SIGN_AI" to="AU"/>
+    <!-- Partition 2 of 3 (20 rules) -->
+    <!-- visual_rewrite.textproto:31: ए + ◌ॅ [E SIGN_CANDRA_E] -> ऍ [CANDRA_E] -->
+    <replace match="E SIGN_CANDRA_E" to="CANDRA_E"/>
+    <!-- visual_rewrite.textproto:44: अ + ◌ॉ [A SIGN_CANDRA_O] -> ऑ [CANDRA_O] -->
+    <replace match="A SIGN_CANDRA_O" to="CANDRA_O"/>
+    <!-- visual_rewrite.textproto:48: आ + ◌ॅ [AA SIGN_CANDRA_E] -> ऑ [CANDRA_O] -->
+    <replace match="AA SIGN_CANDRA_E" to="CANDRA_O"/>
+    <!-- visual_rewrite.textproto:80: अ + ◌ॅ [A SIGN_CANDRA_E] -> ॲ [CANDRA_A] -->
+    <replace match="A SIGN_CANDRA_E" to="CANDRA_A"/>
+    <!-- visual_rewrite.textproto:541: अ + ◌ा + ◌ॅ [A SIGN_AA SIGN_CANDRA_E] -> ऑ [CANDRA_O] -->
+    <replace match="A SIGN_AA SIGN_CANDRA_E" to="CANDRA_O"/>
+    <!-- visual_rewrite.textproto:136: च + ◌् + ◌ा [CA VIRAMA SIGN_AA] -> च [CA] (e.g. स्च्ा → स्च) -->
+    <replace match="CA VIRAMA SIGN_AA" to="CA"/>
+    <!-- visual_rewrite.textproto:140: च + ◌् + ZWJ + ◌ा [CA VIRAMA ZWJ SIGN_AA] -> च [CA] (e.g. स्च्‍ा → स्च) -->
+    <replace match="CA VIRAMA ZWJ SIGN_AA" to="CA"/>
+    <!-- visual_rewrite.textproto:176: त + ◌् + ◌ा [TA VIRAMA SIGN_AA] -> त [TA] (e.g. स्त्ा → स्त) -->
+    <replace match="TA VIRAMA SIGN_AA" to="TA"/>
+    <!-- visual_rewrite.textproto:180: त + ◌् + ZWJ + ◌ा [TA VIRAMA ZWJ SIGN_AA] -> त [TA] (e.g. स्त्‍ा → स्त) -->
+    <replace match="TA VIRAMA ZWJ SIGN_AA" to="TA"/>
+    <!-- visual_rewrite.textproto:288: ष + ◌् + ◌ा [SSA VIRAMA SIGN_AA] -> ष [SSA] (e.g. स्ष्ा → स्ष) -->
+    <replace match="SSA VIRAMA SIGN_AA" to="SSA"/>
+    <!-- visual_rewrite.textproto:292: ष + ◌् + ZWJ + ◌ा [SSA VIRAMA ZWJ SIGN_AA] -> ष [SSA] (e.g. स्ष्‍ा → स्ष) -->
+    <replace match="SSA VIRAMA ZWJ SIGN_AA" to="SSA"/>
+    <!-- visual_rewrite.textproto:656: ◌ॉ + ◌ं [SIGN_CANDRA_O ANUSVARA] -> ◌ा + ◌ँ [SIGN_AA CANDRABINDU] (e.g. कॉं → काँ) -->
+    <replace match="SIGN_CANDRA_O ANUSVARA" to="SIGN_AA CANDRABINDU"/>
+    <!-- visual_rewrite.textproto:660: ◌ॉ + ◌ँ [SIGN_CANDRA_O CANDRABINDU] -> ◌ा + ◌ँ [SIGN_AA CANDRABINDU] (e.g. कॉँ → काँ) -->
+    <replace match="SIGN_CANDRA_O CANDRABINDU" to="SIGN_AA CANDRABINDU"/>
+    <!-- visual_rewrite.textproto:666: ◌ा + ◌ॅ + ◌ं [SIGN_AA SIGN_CANDRA_E ANUSVARA] -> ◌ा + ◌ँ [SIGN_AA CANDRABINDU] (e.g. काॅं → काँ) -->
+    <replace match="SIGN_AA SIGN_CANDRA_E ANUSVARA" to="SIGN_AA CANDRABINDU"/>
+    <!-- visual_rewrite.textproto:670: ◌ा + ◌ॅ + ◌ँ [SIGN_AA SIGN_CANDRA_E CANDRABINDU] -> ◌ा + ◌ँ [SIGN_AA CANDRABINDU] (e.g. काॅँ → काँ) -->
+    <replace match="SIGN_AA SIGN_CANDRA_E CANDRABINDU" to="SIGN_AA CANDRABINDU"/>
+    <!-- visual_rewrite.textproto:680: ◌ा + ◌ॆ [SIGN_AA SIGN_SHORT_E] -> ◌ॊ [SIGN_SHORT_O] (e.g. काॆ → कॊ) -->
+    <replace match="SIGN_AA SIGN_SHORT_E" to="SIGN_SHORT_O"/>
+    <!-- visual_rewrite.textproto:684: ◌ा + ◌े [SIGN_AA SIGN_E] -> ◌ो [SIGN_O] (e.g. काे → को) -->
+    <replace match="SIGN_AA SIGN_E" to="SIGN_O"/>
+    <!-- visual_rewrite.textproto:688: ◌ा + ◌ै [SIGN_AA SIGN_AI] -> ◌ौ [SIGN_AU] (e.g. काै → कौ) -->
+    <replace match="SIGN_AA SIGN_AI" to="SIGN_AU"/>
+    <!-- visual_rewrite.textproto:692: ◌ा + ◌ऺ [SIGN_AA SIGN_OE] -> ◌ऻ [SIGN_OOE] (e.g. काऺ → कऻ) -->
+    <replace match="SIGN_AA SIGN_OE" to="SIGN_OOE"/>
+    <!-- visual_rewrite.textproto:696: ◌ा + ◌ꣿ [SIGN_AA SIGN_AY] -> ◌ॏ [SIGN_AW] (e.g. काꣿ → कॏ) -->
+    <replace match="SIGN_AA SIGN_AY" to="SIGN_AW"/>
+    <!-- Partition 3 of 3 (4 rules) -->
+    <!-- visual_rewrite.textproto:15: अ + ◌ा [A SIGN_AA] -> आ [AA] -->
+    <replace match="A SIGN_AA" to="AA"/>
+    <!-- visual_rewrite.textproto:676: ◌ा + ◌ॅ [SIGN_AA SIGN_CANDRA_E] -> ◌ॉ [SIGN_CANDRA_O] (e.g. काॅ → कॉ) -->
+    <replace match="SIGN_AA SIGN_CANDRA_E" to="SIGN_CANDRA_O"/>
+    <!-- visual_rewrite.textproto:650: ◌ॅ + ◌ँ [SIGN_CANDRA_E CANDRABINDU] -> ◌ँ [CANDRABINDU] (e.g. कॅँ → कँ) -->
+    <replace match="SIGN_CANDRA_E CANDRABINDU" to="CANDRABINDU"/>
+    <!-- visual_rewrite.textproto:646: ◌ॅ + ◌ं [SIGN_CANDRA_E ANUSVARA] -> ◌ँ [CANDRABINDU] (e.g. कॅं → कँ) -->
+    <replace match="SIGN_CANDRA_E ANUSVARA" to="CANDRABINDU"/>
+
+    <!-- Step 3 (clean_joiner): strips unshielded invisibles [ZWSP - ZWJ]+ (ZWSP in क + ZWSP → क, ZWNJ in क्‌ → क्, ZWJ in प्‍र → प्र; keeps क्‌ष) -->
+    <replace match="[ZWSP - ZWJ]+"/>
+  </visual>
+</orthography>

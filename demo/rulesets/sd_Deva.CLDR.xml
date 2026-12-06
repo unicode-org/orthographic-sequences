@@ -1,0 +1,45 @@
+<orthography id="sd" parent="Deva">
+  <!-- Sindhi in Devanagari (sd_Deva.xml), a child of und_Deva.xml: repairs look-alike consonant + ◌॒ [ANUDATTA] sequences into atomic Sindhi implosive letters. -->
+
+  <definitions>
+    <!-- Sindhi implosive consonants: ॻ ॼ ॾ ॿ [GGA JJA DDDA BBA], e.g. ॻरु, ॼाणु, ॾिणु, ॿारु -->
+    <set id="sindhi_implosive" value="[GGA JJA DDDA BBA]"/>
+    <!-- Bases that an underbar can pass off as an implosive: plain ग ज ड ब [GA JA DDA BA] as in ग॒रु, or a sindhi_implosive such as ॻ [GGA] in ॻो॒ठ -->
+    <set id="implosive_base" value="[GA JA DDA BA] | sindhi_implosive"/>
+    <!-- Marks that can occur between a base and anudatta (implosive_spoof_mark): ◌् [VIRAMA], ◌ा [SIGN_AA], ◌ं [ANUSVARA], e.g. ग्॒र → ॻ्र, जा॒णु → ॼाणु, बं॒ → ॿं -->
+    <set id="implosive_spoof_mark" value="VIRAMA | matra | syllable_modifier"/>
+    <!-- Consonants that are not implosive bases (non_implosive_consonant), e.g. क [KA] -->
+    <set id="non_implosive_consonant" value="consonant - implosive_base"/>
+    <!-- Marks after implosive base (implosive_postbase): ◌् [VIRAMA], ◌ा [SIGN_AA], ◌ं [ANUSVARA], e.g. ग्॒र → ॻ्र, ॻो॒ठ → ॻोठ, बीं॒ → ॿीं -->
+    <pattern id="implosive_postbase" match="VIRAMA syllable_modifier? | matra syllable_modifier? | syllable_modifier"/>
+    <!-- Rakar or postbase marks between an implosive base and ◌॒ [ANUDATTA] (implosive_tail): ◌् + र [VIRAMA RA] with optional matra / syllable_modifier, or implosive_postbase, e.g. ग्र॒ → ॻ्र, ब्रा॒ → ॿ्रा, ब्रीं॒ → ॿ्रीं, ग्॒र → ॻ्र -->
+    <pattern id="implosive_tail" match="VIRAMA RA matra? syllable_modifier? | implosive_postbase"/>
+    <!-- Conjunct continuation after an implosive base: ◌् [VIRAMA], optional joiner (ZWNJ or ZWJ), a non_implosive_consonant, and optional ◌़ [NUKTA], e.g. ्‍र [VIRAMA ZWJ RA] in ग्‍र॒ [GA VIRAMA ZWJ RA ANUDATTA] -->
+    <pattern id="conjunct_link" match="VIRAMA joiner? non_implosive_consonant NUKTA?"/>
+    <!-- Extends und_Deva's joiner_host so visual also shields ZWNJ and ZWJ after implosive_base + ◌् + ◌॒ [VIRAMA ANUDATTA] when NFC orders ◌् (CCC 9) before ◌॒ (CCC 220): क्‌ष, फ़्‌त, पुनर्‌इच्छा, प्‍र, फ़्‍र, ग्॒‌इ → ॻ्‌इ, ॻ्॒‌इ → ॻ्‌इ [GA VIRAMA ANUDATTA ZWNJ I], ग्॒‌क → ॻ्‌क, ग्॒‍र → ॻ्‍र, and ॻ्॒‍र → ॻ्‍र [GA VIRAMA ANUDATTA ZWJ RA → GGA VIRAMA ZWJ RA] -->
+    <pattern id="joiner_host" match="joiner_host | implosive_base VIRAMA ANUDATTA"/>
+  </definitions>
+
+  <validation>
+    <!-- Refuses Sindhi implosive underbar spoofs ग॒ ज॒ ड॒ ब॒ [GA/JA/DDA/BA + ANUDATTA] directly or after NUKTA / VIRAMA / matra / syllable_modifier:
+         e.g. ग॒रु [GA ANUDATTA RA SIGN_U], ग़॒ [GA NUKTA ANUDATTA], ग्‍र॒ [GA VIRAMA ZWJ RA ANUDATTA], जा॒णु [JA SIGN_AA ANUDATTA NNA SIGN_U], डि॒णु [DDA SIGN_I ANUDATTA NNA SIGN_U], बा॒रु [BA SIGN_AA ANUDATTA RA SIGN_U], बं॒ [BA ANUSVARA ANUDATTA] (admits अ॒ग्नि [A ANUDATTA GA VIRAMA NA SIGN_I]) -->
+    <reject match="implosive_base NUKTA? conjunct_link* implosive_spoof_mark* ANUDATTA"/>
+  </validation>
+
+  <visual>
+    <!-- Replaces ग [GA] → ॻ [GGA] before implosive_tail? ◌॒ [ANUDATTA] (◌॒ stripped by the ANUDATTA+ rule below): ग॒रु → ॻ॒रु → ॻरु, ग्र॒ → ॻ्र॒ → ॻ्र, ग्॒र → ॻ्॒र → ॻ्र, ग॒ → ॻ॒ → ॻ -->
+    <replace match="GA" lookahead="implosive_tail? ANUDATTA" to="GGA"/>
+    <!-- Replaces ज [JA] → ॼ [JJA] before implosive_tail? ◌॒ [ANUDATTA] (◌॒ stripped below): जा॒णु → ॼा॒णु → ॼाणु, ज्र॒ → ॼ्र॒ → ॼ्र, ज॒ → ॼ॒ → ॼ -->
+    <replace match="JA" lookahead="implosive_tail? ANUDATTA" to="JJA"/>
+    <!-- Replaces ड [DDA] → ॾ [DDDA] before implosive_tail? ◌॒ [ANUDATTA] (◌॒ stripped below): डि॒णु → ॾि॒णु → ॾिणु, ड्र॒ → ॾ्र॒ → ॾ्र, ड॒ → ॾ॒ → ॾ -->
+    <replace match="DDA" lookahead="implosive_tail? ANUDATTA" to="DDDA"/>
+    <!-- Replaces ब [BA] → ॿ [BBA] before implosive_tail? ◌॒ [ANUDATTA] (◌॒ stripped below): बा॒रु → ॿा॒रु → ॿारु, ब्रा॒ → ॿ्रा॒ → ॿ्रा, बु॒ → ॿु॒ → ॿु, बीं॒ → ॿीं॒ → ॿीं -->
+    <replace match="BA" lookahead="implosive_tail? ANUDATTA" to="BBA"/>
+    <!-- Strips ◌॒+ [ANUDATTA] after any sindhi_implosive (+ optional implosive_tail), completing the compositions above (ॻ॒रु → ॻरु) and cleaning already-composed ॻो॒ठ → ॻोठ, ॻ्रा॒ → ॻ्रा -->
+    <replace lookbehind="sindhi_implosive implosive_tail?" match="ANUDATTA+"/>
+    <!-- Strips forged virama_aa+ (◌् + ◌ा) after right-stem implosives ॻ ॼ ॿ [GGA JJA BBA] (excluding stemless ॾ [DDDA]): ग्॒ा → ॻ्॒ा → ॻ्ा → ॻ, ज्॒ा → ॼ्॒ा → ॼ्ा → ॼ, ब्॒ा → ॿ्॒ा → ॿ्ा → ॿ -->
+    <replace lookbehind="[GGA JJA BBA]" match="virama_aa+"/>
+    <!-- Strips only trailing ◌॒+ [ANUDATTA] (virama_aa* is lookbehind, not deleted): 0 virama_aa catches ◌॒ newly exposed after the rule above stripped virama_aa+ (ग्॒ा॒ → ॻ्ा॒ → ॻ॒ → ॻ, ब्॒ा॒ → ॿ्ा॒ → ॿ॒ → ॿ); 1+ virama_aa strips ◌॒ while keeping ◌् + ◌ा on stemless ॾ (ड्॒ा॒ → ॾ्ा॒ → ॾ्ा) -->
+    <replace lookbehind="sindhi_implosive virama_aa* implosive_tail?" match="ANUDATTA+"/>
+  </visual>
+</orthography>

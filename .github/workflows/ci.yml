@@ -1,0 +1,41 @@
+name: Demo Tests & Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24 (ICU 78+ / Unicode 17.0)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Validate JSON and Wrangler config
+        run: |
+          node -e "
+            const fs = require('fs');
+            for (const f of ['wrangler.jsonc', 'demo/rulesets/index.json', 'demo/testdata/test_strings.json']) {
+              JSON.parse(fs.readFileSync(f, 'utf8'));
+              console.log('Valid JSON:', f);
+            }
+          "
+
+      - name: Run integration test suite
+        run: node demo/orthography_test.js
+
+      - name: Run ES module unit tests
+        run: |
+          for f in demo/src/*_test.js demo/src/backends/*_test.js; do
+            echo "=== $f ==="
+            node "$f"
+          done

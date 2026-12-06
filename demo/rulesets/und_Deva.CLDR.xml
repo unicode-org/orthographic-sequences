@@ -1,0 +1,117 @@
+<orthography id="Deva" unicodeVersion="17.0">
+  <definitions>
+    <!-- Right-stem consonants valid in NFC whose half-form + ◌ा [SIGN_AA] visually fuses into the base letter:
+         स्ख्‍ा [SA VIRAMA KHA VIRAMA ZWJ SIGN_AA] looks like स्ख [SA VIRAMA KHA], whereas stemless द्‍ा [DA VIRAMA ZWJ SIGN_AA] and ॾ [DDDA] stay distinct -->
+    <set id="right_stem_consonant" value="[KHA - GHA CA JA - NYA NNA - THA DHA - PA BA - YA LA VA - SA ZHA - JJA BBA]"/>
+    <!-- Pan-Devanagari consonant letters क—ह [KA—HA] and extensions ॸ—ॿ [MARWARI_DDA—BBA], e.g. क [KA] in कमल, ळ [LLA] in बाळ, and ॻ [GGA] in ॻरु -->
+    <set id="consonant" value="[KA - HA MARWARI_DDA - BBA]"/>
+    <!-- Consonants that fuse into combined ligatures without ZWJ, so C + ◌् + ZWJ visually contrasts:
+         क्‍ष [KA VIRAMA ZWJ SSA] vs क्ष, च्‍च [CA VIRAMA ZWJ CA] vs च्च, द्‍व vs द्व, न्‍न [NA VIRAMA ZWJ NA] vs न्न, प्‍त vs प्त, श्‍व vs श्व, ष्‍ट vs ष्ट, ह्‍म vs ह्म, ॸ्य [MARWARI_DDA VIRAMA YA] vs ॸ्‍य -->
+    <set id="ligating_consonant" value="[KA NGA CA CHA JA NYA TTA - DDHA TA DA NA PA SHA - HA MARWARI_DDA]"/>
+    <!-- Nukta-bearing bases क, ज, ड, ढ [KA, JA, DDA, DDHA] where ZWJ after C + ◌़ + ◌् is preserved, e.g. ज़्‍यादा [JA NUKTA VIRAMA ZWJ YA SIGN_AA DA SIGN_AA] -->
+    <set id="ligating_nukta_base" value="[KA JA DDA DDHA]"/>
+    <!-- Consonants that take ◌़ [NUKTA] in common or academic Devanagari usage: क़ ख़ ग़ (क़लम, ख़बर, ग़लत), Kashmiri च़ छ़ (च़ाय), ज़ झ़ (ज़मीन, झ़ाल), flaps ड़ ढ़ (सड़क, गढ़), फ़ (फ़िल्म), य़ [YA NUKTA]; न+◌़, र+◌़, ळ+◌़ compose in NFC to ऩ ऱ ऴ -->
+    <set id="nukta_consonant" value="[KA - GA CA - JHA DDA DDHA PHA YA]"/>
+    <!-- Orthographic joiners ZWNJ and ZWJ permitted inside clusters such as क्‌ष and क्‍ष -->
+    <set id="joiner" value="[ZWNJ ZWJ]"/>
+    <!-- Any character in the Devanagari block ◌ऀ—ॿ [INVERTED_CANDRABINDU—BBA], scoping invisible stripping to Devanagari runs (so Emoji ZWJ sequences stay untouched) -->
+    <set id="deva_char" value="[INVERTED_CANDRABINDU - BBA]"/>
+    <!-- Independent vowel letters ऄ—औ [SHORT_A—AU], ॠ ॡ [VOCALIC_RR VOCALIC_LL], ॲ—ॷ [CANDRA_A—UUE], e.g. अ [A] in अनार, ऋ [VOCALIC_R] in ऋषि, and ॲ [CANDRA_A] in ॲप -->
+    <set id="independent_vowel" value="[SHORT_A - AU VOCALIC_RR VOCALIC_LL CANDRA_A - UUE]"/>
+    <!-- Dependent vowel signs (matras), e.g. ◌ा [SIGN_AA] in काम, ◌ि [SIGN_I] in दिन, ◌ृ [SIGN_VOCALIC_R] in कृपा, and Kashmiri ◌ॖ [SIGN_UE] in कॖर -->
+    <set id="matra" value="[SIGN_OE SIGN_OOE SIGN_AA - SIGN_AU SIGN_PRISHTHAMATRA_E SIGN_AW SIGN_CANDRA_LONG_E - SIGN_UUE SIGN_VOCALIC_L SIGN_VOCALIC_LL]"/>
+    <!-- Syllable-closing modifiers ◌ऀ—◌ः [INVERTED_CANDRABINDU—VISARGA], e.g. ◌ँ [CANDRABINDU] in चाँद, ◌ं [ANUSVARA] in हिंदी, and ◌ः [VISARGA] in अतः -->
+    <set id="syllable_modifier" value="[INVERTED_CANDRABINDU - VISARGA]"/>
+    <!-- Word separators, digits, punctuation, and standalone signs, e.g. ॐ [OM], । [DANDA], ॰ [ABBREVIATION_SIGN], ₹ [INDIAN_RUPEE_SIGN], hyphen - [HYPHEN_MINUS] / ‐ [HYPHEN] in हिंदी-अंग्रेजी, – [EN_DASH] in सोम–शुक्र, and ९ [NINE] in “₹९०।” -->
+    <set id="standalone" value="[TAB LF CR SPACE - SEMICOLON QUESTION_MARK LEFT_SQUARE_BRACKET RIGHT_SQUARE_BRACKET NBSP DEGREE_SIGN OM DANDA DOUBLE_DANDA ZERO - NINE ABBREVIATION_SIGN HYPHEN NON_BREAKING_HYPHEN EN_DASH EM_DASH LEFT_SINGLE_QUOTATION_MARK - RIGHT_DOUBLE_QUOTATION_MARK HORIZONTAL_ELLIPSIS PER_MILLE_SIGN RUPEE_SIGN INDIAN_RUPEE_SIGN]"/>
+
+    <!-- Consonant with optional ◌़ [NUKTA]: e.g. क [KA] in कमल, क़ [KA NUKTA] in वक़्त, or फ़ [PHA NUKTA] in रफ़्तार (disallowed nukta bases caught in <validation>) -->
+    <pattern id="full_consonant" match="consonant NUKTA?"/>
+    <!-- Consonant + ◌् [VIRAMA] link: e.g. स् in स्त्र [SA VIRAMA TA VIRAMA RA], फ़् in रफ़्तार, or word-final त् in जगत् [JA GA TA VIRAMA] -->
+    <pattern id="dead_consonant" match="full_consonant VIRAMA"/>
+    <!-- Cluster onset link (dead_consonant + optional joiner): plain त् in स्त्र, explicit halant क्‌ [KA VIRAMA ZWNJ] in क्‌ष, or half-form क्‍ [KA VIRAMA ZWJ] in क्‍ष and प्‍ in प्‍र -->
+    <pattern id="cluster_onset" match="dead_consonant joiner?"/>
+    <!-- Consonant cluster: zero or more cluster_onset links before a full_consonant, e.g. क, स्त्र, क्‍ष, न्‍न, प्‍र (unshielded ZWJ caught in <validation>) -->
+    <pattern id="consonant_cluster" match="cluster_onset* full_consonant"/>
+    <!-- Ligating nukta base + ◌़ [NUKTA] or ligating consonant where ◌् + ZWJ contrasts half-form vs ligature: e.g. ज़ in ज़्‍यादा, क in क्‍ष, and न in न्‍न -->
+    <pattern id="contrastive_half_base" match="ligating_nukta_base NUKTA | ligating_consonant"/>
+    <!-- Optional syllable-closing modifier and/or Vedic pitch accent ◌॑ [UDATTA] or ◌॒ [ANUDATTA]: e.g. ◌ं in हिंदी, ◌॒ in अ॒ग्नि, अ॒ग्निमी॑ळे, य॒ज्ञं॑ [◌ं + ◌॑], or गाव॒ः [◌॒ + ◌ः] -->
+    <pattern id="tone_and_modifier" match="syllable_modifier [UDATTA ANUDATTA]? | [UDATTA ANUDATTA] syllable_modifier?"/>
+    <!-- Word-final vowelless coda: single dead_consonant जगत् [JA GA TA VIRAMA] or Sanskrit final cluster इत्य् [I TA VIRAMA YA VIRAMA] -->
+    <pattern id="word_coda" match="cluster_onset* dead_consonant"/>
+    <!-- Word-internal coda held apart from a following vowel by ZWNJ: र्‌ [RA VIRAMA ZWNJ] in पुनर्‌इच्छा and फ्‌ [PHA VIRAMA ZWNJ] in सीएफ्‌ए -->
+    <pattern id="coda_break" match="word_coda ZWNJ"/>
+    <!-- Repha र् [RA VIRAMA] written before a vocalic vowel: र्ऋ [RA VIRAMA VOCALIC_R] in नैर्ऋती -->
+    <pattern id="repha" match="RA VIRAMA"/>
+    <!-- Akshara base: independent_vowel with optional coda_break and repha (अ, इ in पुनर्‌इच्छा, र्ऋ in नैर्ऋती) or consonant_cluster with optional matra (क, स्त्री) -->
+    <pattern id="akshara_base" match="coda_break? repha? independent_vowel | consonant_cluster matra?"/>
+    <!-- Sign closing an akshara: ॰ [ABBREVIATION_SIGN] in डॉ॰ or one or more ऽ [AVAGRAHA] in सोऽहम् and कोऽऽ -->
+    <pattern id="akshara_tail" match="ABBREVIATION_SIGN | AVAGRAHA+"/>
+    <!-- Orthographic akshara: vowel syllable (अ, आँ, पुनर्‌इच्छा, or Sanskrit repha र्ऋ in नैर्ऋती) or consonant syllable (कमल, स्त्री, में, डॉ॰, सोऽहम्) -->
+    <pattern id="akshara" match="akshara_base tone_and_modifier? akshara_tail?"/>
+    <!-- Orthographic word: one or more aksharas with optional word_coda (भारत, जगत्, इत्य्) or standalone dead coda (क् [KA VIRAMA]) -->
+    <pattern id="word" match="akshara+ word_coda? | word_coda"/>
+    <!-- Word followed by one or more standalone separators: “कमल ” in “कमल ₹९०।” and “हिंदी-” in हिंदी-अंग्रेजी -->
+    <pattern id="separated_word" match="word standalone+"/>
+    <!-- Forged right-stem pair ◌् + ◌ा [VIRAMA SIGN_AA], which redraws a consonant's own stem: ्ा in ख्ा [KHA VIRAMA SIGN_AA], which looks like ख [KHA] -->
+    <pattern id="virama_aa" match="VIRAMA SIGN_AA"/>
+    <!-- Consonant cluster with 5 or more viramas (overridden in child locales such as hi_Deva): refuses 5-virama क्ख्ग्घ्ङ्च [KA VIRAMA KHA VIRAMA GA VIRAMA GHA VIRAMA NGA VIRAMA CA], while admitting 4-virama कार्त्स्न्य [KA SIGN_AA RA VIRAMA TA VIRAMA SA VIRAMA NA VIRAMA YA] -->
+    <pattern id="excess_cluster_viramas" match="cluster_onset cluster_onset cluster_onset cluster_onset dead_consonant"/>
+    <!-- Left context where a contrastive joiner is shielded in visual (extended in child locales such as sd_Deva): क् [KA VIRAMA] before ZWNJ in क्‌ष [KA VIRAMA ZWNJ SSA], फ़् [PHA NUKTA VIRAMA] in फ़्‌त, र् [RA VIRAMA] in पुनर्‌इच्छा, and प् [PA VIRAMA] before ZWJ in प्‍र [PA VIRAMA ZWJ RA] -->
+    <pattern id="joiner_host" match="dead_consonant"/>
+  </definitions>
+
+  <validation>
+    <!-- Shields ◌़ [NUKTA] on valid nukta_consonant bases: क़लम, च़ाय, सड़क, फ़िल्म, and य़ -->
+    <keep lookbehind="nukta_consonant" match="NUKTA"/>
+    <!-- Refuses every unshielded ◌़ [NUKTA], e.g. ट़ [TTA NUKTA], ङ़ [NGA NUKTA], or double-nukta ऱ़ [RRA NUKTA] -->
+    <reject match="NUKTA"/>
+    <!-- Shields contrastive ZWJ after contrastive_half_base + ◌् before consonant: क्‍ष [KA VIRAMA ZWJ SSA], न्‍न [NA VIRAMA ZWJ NA], ष्‍ट, and ज़्‍यादा -->
+    <keep lookbehind="contrastive_half_base VIRAMA" match="ZWJ" lookahead="consonant"/>
+    <!-- Shields TUS §12.2 R5a eyelash-RA र + ◌् + ZWJ [RA VIRAMA ZWJ] before consonant (standard Nepali गर्‍यो [GA RA VIRAMA ZWJ YA SIGN_O] and र्‍र) so L(ne_Deva) ⊆ L(und_Deva) holds; hi_Deva and mr_Deva refuse it and <skeleton> folds it to ऱ् for UTS #39 skeletons -->
+    <keep lookbehind="RA VIRAMA" match="ZWJ" lookahead="consonant"/>
+    <!-- Shields ZWJ after dead_consonant before र [RA]: प्‍र [PA VIRAMA ZWJ RA] and फ़्‍र [PHA NUKTA VIRAMA ZWJ RA] -->
+    <keep lookbehind="dead_consonant" match="ZWJ" lookahead="RA"/>
+    <!-- Refuses every other unshielded ZWJ: non-contrastive ख्‍क [KHA VIRAMA ZWJ KA], फिल्‍म, ख़्‍त, and र्‍अ [RA VIRAMA ZWJ A] -->
+    <reject match="ZWJ"/>
+    <!-- Shields vocalic ऋ and ॠ [VOCALIC_R VOCALIC_RR] after repha र् [RA VIRAMA]: निर्ऋति [NA SIGN_I RA VIRAMA VOCALIC_R TA SIGN_I] and नैर्ॠत्य (Noto draws reph on ऋ while FreeSerif draws subscript रृ, so visual keeps र्ऋ and रृ distinct) -->
+    <keep lookbehind="RA VIRAMA" match="[VOCALIC_R VOCALIC_RR]"/>
+    <!-- Refuses every other independent_vowel after repha र् [RA VIRAMA], blocking visual spoof र्इ [RA VIRAMA I] for ई [II] -->
+    <reject lookbehind="RA VIRAMA" match="independent_vowel"/>
+    <!-- Caps consonant clusters via excess_cluster_viramas (4 viramas in und_Deva, tightened to 3 in hi_Deva): admits कार्त्स्न्य, refuses 5-virama क्ख्ग्घ्ङ्च -->
+    <reject match="excess_cluster_viramas"/>
+    <!-- Accepts Devanagari words separated by standalone whitespace, digits, or punctuation, e.g. “कमल ₹९०।” -->
+    <accept match="standalone* separated_word* word?"/>
+  </validation>
+
+  <visual>
+    <!-- Shields ZWNJ after joiner_host before consonant or independent_vowel: क्‌ष [KA VIRAMA ZWNJ SSA], फ़्‌त [PHA NUKTA VIRAMA ZWNJ TA], and पुनर्‌इच्छा [PA SIGN_U NA RA VIRAMA ZWNJ I CA VIRAMA CHA SIGN_AA] -->
+    <keep lookbehind="joiner_host" match="ZWNJ" lookahead="consonant | independent_vowel"/>
+    <!-- Shields ZWJ after contrastive_half_base + ◌् before consonant: क्‍ष [KA VIRAMA ZWJ SSA], न्‍न [NA VIRAMA ZWJ NA], ष्‍ट, and ज़्‍यादा -->
+    <keep lookbehind="contrastive_half_base VIRAMA" match="ZWJ" lookahead="consonant"/>
+    <!-- Shields TUS §12.2 R5a eyelash-RA र + ◌् + ZWJ [RA VIRAMA ZWJ] before consonant so und_Deva display preserves Nepali गर्‍यो unchanged (Visual_und(S) == S); <skeleton> folds र्‍य → ऱ्य for UTS #39 skeletons -->
+    <keep lookbehind="RA VIRAMA" match="ZWJ" lookahead="consonant"/>
+    <!-- Shields ZWJ after joiner_host before र [RA]: प्‍र [PA VIRAMA ZWJ RA] and फ़्‍र [PHA NUKTA VIRAMA ZWJ RA] -->
+    <keep lookbehind="joiner_host" match="ZWJ" lookahead="RA"/>
+
+    <!-- Step 1a: Strip ZWSP after any Devanagari character, e.g. क + ZWSP + ष [KA ZWSP SSA] → कष -->
+    <replace lookbehind="deva_char" match="ZWSP+"/>
+    <!-- Step 1b: Strip ZWSP before any Devanagari character, e.g. ZWSP + कमल [ZWSP KA MA LA] → कमल -->
+    <replace match="ZWSP+" lookahead="deva_char"/>
+    <!-- Step 1c: Collapse repeated ZWJ to one so <keep> still shields accidentally doubled क्‍‍ष [KA VIRAMA ZWJ ZWJ SSA] → क्‍ष -->
+    <replace lookbehind="ZWJ" match="ZWJ+"/>
+    <!-- Step 1d: Collapse repeated ZWNJ to one so <keep> still shields क्‌‌ष [KA VIRAMA ZWNJ ZWNJ SSA] → क्‌ष -->
+    <replace lookbehind="ZWNJ" match="ZWNJ+"/>
+    <!-- Step 2a: Strip remaining unshielded invisibles [ZWSP - ZWJ]+ (ZWSP, ZWNJ, ZWJ) after Devanagari, e.g. क + ZWSP → क, ख्‍क [KHA VIRAMA ZWJ KA] → ख्क, क‌ [KA ZWNJ] → क, and फिल्‍म → फिल्म (Emoji ZWJ untouched) -->
+    <replace lookbehind="deva_char" match="[ZWSP - ZWJ]+"/>
+    <!-- Step 2b: Strip remaining unshielded invisibles [ZWSP - ZWJ]+ (ZWSP, ZWNJ, ZWJ) before Devanagari, e.g. ZWSP + कमल [ZWSP KA MA LA] → कमल, ZWJ + कमल [ZWJ KA MA LA] → कमल, and ZWNJ + कमल [ZWNJ KA MA LA] → कमल -->
+    <replace match="[ZWSP - ZWJ]+" lookahead="deva_char"/>
+    <!-- Step 3: Reconstruct right-stem consonants forged via one or more virama_aa pairs (◌् + ◌ा): स्ख्‍ा → स्ख, ख़्‍ा [KHA NUKTA VIRAMA ZWJ SIGN_AA] → ख़, ख्ा्ा → ख (excludes द in द्‍ा) -->
+    <replace lookbehind="right_stem_consonant NUKTA*" match="virama_aa+"/>
+  </visual>
+
+  <skeleton>
+    <!-- Folds TUS §12.2 R5a eyelash-RA र + ◌् + ZWJ [RA VIRAMA ZWJ] before consonant to R5 ऱ + ◌् [RRA VIRAMA] so global UTS #39 identifier skeletons unify Nepali गर्‍यो and Marathi गऱ्यो: र्‍या → ऱ्या and र्‍र [RA VIRAMA ZWJ RA] → ऱ्र -->
+    <replace match="RA VIRAMA ZWJ" lookahead="consonant" to="RRA VIRAMA"/>
+  </skeleton>
+</orthography>
