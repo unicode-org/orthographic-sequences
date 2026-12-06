@@ -1,4 +1,5 @@
 {
+  // https://developers.cloudflare.com/workers/wrangler/configuration/
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "orthographic-sequences",
   "compatibility_date": "2026-12-06",

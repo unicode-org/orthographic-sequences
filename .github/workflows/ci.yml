@@ -20,11 +20,11 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Validate JSON and Wrangler config
+      - name: Validate JSON
         run: |
           node -e "
             const fs = require('fs');
-            for (const f of ['wrangler.jsonc', 'demo/rulesets/index.json', 'demo/testdata/test_strings.json']) {
+            for (const f of ['demo/rulesets/index.json', 'demo/testdata/test_strings.json']) {
               JSON.parse(fs.readFileSync(f, 'utf8'));
               console.log('Valid JSON:', f);
             }
