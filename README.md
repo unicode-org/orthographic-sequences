@@ -27,9 +27,10 @@ cd demo && python3 -m http.server 8792
 
 Then open `http://localhost:8792/` in a browser.
 
-### Live Previews (Cloudflare Workers)
+### Live Demo & Previews
 
-[wrangler.jsonc](wrangler.jsonc) configures Cloudflare Workers static assets to serve `demo/` directly for automatic `main` and per-PR preview deployments once connected to Unicode's Cloudflare Workers account.
+- **GitHub Pages (`main`):** https://unicode-org.github.io/orthographic-sequences/ (deployed automatically from `demo/` via [.github/workflows/pages.yml](.github/workflows/pages.yml)).
+- **Cloudflare Workers (per-PR & `main` previews):** [wrangler.jsonc](wrangler.jsonc) configures Cloudflare Workers static assets to serve `demo/` directly for automatic `main` and per-PR preview deployments once connected to Unicode's Cloudflare Workers account.
 
 ### Run Tests
 
@@ -49,6 +50,7 @@ orthographic-sequences/
 ├── LICENSE                      # Unicode License v3
 ├── wrangler.jsonc               # Cloudflare Workers static assets config serving demo/
 ├── .github/workflows/ci.yml     # Automated Node.js 24 test suite on push and pull requests
+├── .github/workflows/pages.yml  # GitHub Pages deployment of demo/ from main
 └── demo/                        # Zero-build browser & Node.js proposal demo
     ├── README.md                # Demo architecture, bundled rulesets, and Node.js API guide
     ├── index.html               # Interactive workbench UI
