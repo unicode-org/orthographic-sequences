@@ -3,8 +3,9 @@
   "name": "orthographic-sequences",
   "compatibility_date": "2026-12-06",
   "assets": {
-    "directory": "./demo/"
+    "directory": "./demo/",
   },
   "preview_urls": true,
-  "workers_dev": true
+  "workers_dev": true,
+  "previews": {},
 }
