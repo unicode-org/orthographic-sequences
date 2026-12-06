@@ -17,8 +17,7 @@ optional web fonts from `fonts.googleapis.com` in the browser UI).
 
 | Resource | Link | Purpose |
 | :--- | :--- | :--- |
-| **Live Demo (GitHub Pages)** | https://unicode-org.github.io/orthographic-sequences/ | Interactive browser workbench deployed from `main` |
-| **Live Previews (Cloudflare Workers)** | Configured via root [wrangler.jsonc](../wrangler.jsonc) | Static preview deployment serving `demo/` on `main` and per-PR branches once connected to Unicode's Cloudflare Workers |
+| **Live Demo (Cloudflare Workers)** | https://orthographic-sequences.unicode.workers.dev/ | Interactive browser workbench deployed from `main`, with automatic per-PR preview URLs via root [wrangler.jsonc](../wrangler.jsonc) |
 | **Local Preview** | `http://localhost:8792/` | Local workbench preview when serving this `demo/` directory |
 | **CLDR Proposal Document** | [WG Proposal Document](https://docs.google.com/document/d/1H6EpG6Ry6oCcZQ9ZGOFdYBraUjAubYFFXGZx7rY-9PE/edit) | Proposed `<orthography>` schema, inheritance, and compiler design |
 | **Companion Slide Deck** | [WG Presentation Slides](https://docs.google.com/presentation/d/1oh79h0PdfQegJxHvcFPnKSTU9e6zd6Mn1KoTVJFvID0/edit?resourcekey=0-giATI9TwQyRpgOgnKNs_sQ) | Visual walkthrough of primitives, reference comparisons, and lowering |
