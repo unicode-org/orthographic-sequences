@@ -53,7 +53,7 @@ clear operational profiles layered on top of Unicode NFC and UCD
 
 ## What Is in This Repository Today
 
-- **Interactive Proposal Demo ([demo/](demo/README.md)):** A zero-build
+- **Interactive Proposal Demo ([live demo](https://orthographic-sequences.unicode.workers.dev/), [demo/](demo/README.md)):** A zero-build
   browser and Node.js workbench for editing candidate `<orthography>` XML
   rulesets, comparing CLDR proposals side by side against reference systems
   (Google Nisaba, C-DAC BIS AKSHAR, ICANN Root Zone LGR-5), tracing rule
@@ -83,9 +83,10 @@ complex-script implementers to evaluate the prototypes, challenge design
 assumptions, and contribute rules or test corpora for additional scripts and
 languages:
 
-1. **Experiment locally or via preview:** Run the browser demo in one command
-   (see [README.md](README.md)) or share modified rulesets using the built-in
-   `Permalink` button.
+1. **Try the live demo or run locally:** Open the
+   [live demo](https://orthographic-sequences.unicode.workers.dev/) in your
+   browser (or run it locally in one command; see [README.md](README.md)) and
+   share modified rulesets using the built-in `Permalink` button.
 2. **Propose changes or new scripts:** Open an issue or pull request on
    [unicode-org/orthographic-sequences](https://github.com/unicode-org/orthographic-sequences)
    to submit alternative ruleset files, engine prototypes, or benchmark test
