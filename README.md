@@ -29,8 +29,10 @@ Then open `http://localhost:8792/` in a browser.
 
 ### Live Demo & Previews (Cloudflare Workers)
 
+As configured in [wrangler.jsonc](wrangler.jsonc), `demo/` is automatically deployed to Cloudflare Workers, with isolated URLs for every push of commits. In particular:
+
 - **Main branch (`main`):** https://orthographic-sequences.unicode.workers.dev/
-- **Pull request previews:** [wrangler.jsonc](wrangler.jsonc) serves `demo/` via Cloudflare Workers static assets so every push and pull request gets an isolated preview URL (for example, `https://<branch>-orthographic-sequences.unicode.workers.dev/`).
+- **Pull request previews:** See Cloudflare's [automatic comment](https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/github-integration/) for the URLs
 
 ### Run Tests
 
