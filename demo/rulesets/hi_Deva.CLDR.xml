@@ -1,4 +1,4 @@
-<orthography id="hi" parent="Grek">
+<orthography id="hi" parent="Deva">
   <!-- Modern Standard Hindi (hi_Deva.xml), inheriting pan-Devanagari und_Deva.xml:
        narrows repertoire & cluster depth, folds homorganic nasals & constrained candrabindu in reading, and folds loanword nukta & final halant in matching. -->
 
