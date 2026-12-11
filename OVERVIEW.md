@@ -7,6 +7,36 @@
 > by the Unicode Technical Committee (UTC) and CLDR Technical Committee
 > (CLDR-TC).
 
+## Executive Summary
+
+Across writing systems worldwide, and most acutely in complex scripts such as
+Indic, Southeast Asian, and Perso-Arabic used by billions of people,
+identical-looking text can often be encoded in multiple ways that standard
+Unicode normalization (NFC) does not unify. Those invisible variations and
+inconsistent conventions degrade AI training data, reduce search recall, create
+visual spoofing risks, and force engineering teams to maintain incompatible,
+ad-hoc text cleaners.
+
+The Unicode CLDR Orthographic Sequences Working Group (SEQ) is exploring a
+shared, machine-readable standard that defines how valid character sequences
+should be checked, repaired, and normalized for specific scripts and languages,
+giving platforms one common specification across client, server, and registry
+software:
+
+- **AI and language models:** Reduces invisible encoding fragmentation and
+  inconsistent spellings in training and evaluation data for complex scripts,
+  supporting better vocabulary efficiency and more consistent model output
+  (complementing tokenizer design and vocabulary allocation).
+- **Search and retrieval:** Supports recall-oriented folding for optional marks
+  and spelling variants during indexing without altering what users see on
+  screen.
+- **Security and identifiers:** Catches structurally invalid or visually
+  misleading multi-character sequences that single-character filters miss,
+  strengthening defenses against spoofing in usernames and domain identifiers.
+- **Shared industry foundation:** Replaces duplicated, incompatible hand-rolled
+  rules with a single open, declarative specification maintained through
+  Unicode.
+
 ## Why This Project Exists
 
 Standard Unicode normalization (NFC) and context-free tables such as UCD
